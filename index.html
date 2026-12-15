@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Randy · Natal Chart Analysis</title>
+<meta name="claude:search" content="A long-form natal chart analysis page with a drawn chart wheel, tables of planetary positions, houses, aspects and dignities, and written interpretation. Dark night-sky styling with gold accents and a sticky section menu. Also called a birth chart reading or horoscope report.">
+<meta name="description" content="A full natal chart analysis: placements, houses, aspects, dignities, patterns, rare signatures and timing.">
+<style>
+:root{color-scheme:dark;
+  --bg:#0c0e16; --bg2:#12151f; --panel:#161a26; --line:#262b3b;
+  --ink:#ece7dc; --ink2:#b9b4a9; --muted:#8a8797;
+  --gold:#d2ad62; --gold2:#a9884a; --teal:#73bdb1; --rose:#d48a8a; --violet:#a796d8;
+  --earth:#b79a6a; --air:#8fb6d8; --water:#6e9fc4; --fire:#d98763;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --glyph:"Segoe UI Symbol","Noto Sans Symbols 2","Noto Sans Symbols","Apple Symbols","DejaVu Sans",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--serif);
+  background-image:radial-gradient(ellipse at 20% -10%,#1b2034 0%,transparent 55%),radial-gradient(ellipse at 100% 30%,#161a2b 0%,transparent 45%);}
+a{color:var(--gold)}
+nav{position:sticky;top:0;z-index:10;background:rgba(12,14,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1100px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+nav a{font:500 13px/1 var(--sans);letter-spacing:.04em;color:var(--ink2);text-decoration:none;padding:8px 10px;border-radius:999px;white-space:nowrap}
+nav a:hover{color:var(--ink);background:var(--panel)}
+header{max-width:1100px;margin:0 auto;padding:64px 20px 24px;text-align:center}
+.eyebrow{font:600 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+h1{font-weight:400;font-size:clamp(34px,6vw,58px);line-height:1.08;margin:14px 0 10px;letter-spacing:-.01em}
+.sub{color:var(--ink2);font-size:18px;max-width:720px;margin:0 auto}
+.birth{display:inline-flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-top:22px;font:500 14px/1.4 var(--sans);color:var(--ink2)}
+.birth span b{color:var(--ink);font-weight:600}
+main{max-width:1100px;margin:0 auto;padding:0 20px 80px}
+section{padding:56px 0 8px;border-top:1px solid var(--line);margin-top:40px}
+section:first-of-type{border-top:0;margin-top:0}
+h2{font-weight:400;font-size:clamp(28px,4vw,38px);margin:6px 0 18px;line-height:1.15}
+h3{font-weight:600;font-size:21px;margin:30px 0 8px;color:var(--ink)}
+h4{font:600 13px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:22px 0 6px}
+p{margin:0 0 14px}
+.lead{font-size:20px;line-height:1.6;color:var(--ink)}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.g{font-family:var(--glyph);font-variant-emoji:text}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.card h3{margin-top:0}
+.big3 .card{text-align:center}
+.big3 .sign{font-size:30px;margin:4px 0}
+.big3 .lbl{font:600 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.big3 .deg{font:500 14px var(--sans);color:var(--ink2)}
+.tagrow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.tag{font:500 12px/1 var(--sans);padding:6px 9px;border-radius:999px;border:1px solid var(--line);color:var(--ink2);background:var(--bg2)}
+.tag.gold{border-color:var(--gold2);color:var(--gold)}
+.tag.teal{border-color:#3e6a63;color:var(--teal)}
+.tag.rose{border-color:#6e4545;color:var(--rose)}
+.wheelwrap{display:flex;justify-content:center}
+#wheel{width:100%;max-width:560px;height:auto}
+table{width:100%;border-collapse:collapse;font:14px/1.45 var(--sans)}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+td.n{white-space:nowrap}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.planet{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin:22px 0}
+.planet .ph{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.planet .ph .pg{font-size:34px;color:var(--gold);font-family:var(--glyph)}
+.planet .ph h3{margin:0;font-size:26px;font-weight:400}
+.planet .ph .pos{font:500 14px var(--sans);color:var(--ink2)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px 18px;margin:14px 0 16px;font:14px/1.45 var(--sans);color:var(--ink2)}
+.facts b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+ul.tight{margin:0 0 14px;padding-left:20px}
+ul.tight li{margin:4px 0}
+.callout{border-left:3px solid var(--gold);padding:4px 0 4px 16px;margin:18px 0;color:var(--ink)}
+.bar{height:10px;border-radius:6px;background:var(--bg2);overflow:hidden;margin:6px 0 12px;border:1px solid var(--line)}
+.bar i{display:block;height:100%}
+.balrow{display:grid;grid-template-columns:90px 1fr 34px;gap:10px;align-items:center;font:14px var(--sans)}
+.rare{counter-reset:r}
+.rare .card{position:relative;padding-left:58px;margin:12px 0}
+.rare .card:before{counter-increment:r;content:counter(r,decimal-leading-zero);position:absolute;left:20px;top:20px;font:600 14px var(--sans);color:var(--gold)}
+.timeline{border-left:1px solid var(--line);margin-left:8px;padding-left:22px}
+.timeline .t{position:relative;margin:0 0 22px}
+.timeline .t:before{content:"";position:absolute;left:-28px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--gold)}
+.timeline .when{font:600 13px var(--sans);color:var(--gold);letter-spacing:.04em}
+footer{max-width:1100px;margin:0 auto;padding:30px 20px 60px;color:var(--muted);font:13px/1.6 var(--sans);border-top:1px solid var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;font:12px var(--sans);color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:18px;height:2px;vertical-align:middle;margin-right:6px}
+</style>
+</head>
+<body>
+
+<nav><div class="in">
+  <a href="#overview">Overview</a><a href="#story">The story</a><a href="#data">Positions</a><a href="#condition">Sect &amp; dignity</a><a href="#planets">Planets</a><a href="#angles">Angles</a><a href="#points">Nodes &amp; points</a><a href="#aspects">Aspects</a><a href="#balance">Balance</a><a href="#rare">Rare signatures</a><a href="#themes">Themes</a><a href="#timing">Timing</a><a href="#confusions">Common confusions</a><a href="#method">Method</a>
+</div></nav>
+
+<header>
+  <div class="eyebrow">Natal chart · full analysis</div>
+  <h1>Randy</h1>
+  <p class="sub">Capricorn Sun, Capricorn Moon, Taurus rising. A day chart ruled by a Venus–Saturn mutual reception, with both of the eclipses that framed the birth landing in Capricorn at the top of the chart.</p>
+  <div class="birth">
+    <span><b>27 December 2000</b></span><span><b>1:24 PM EST</b> (18:24 UT)</span><span><b>Towson, Maryland</b> · 39°24′N 76°36′W</span><span>Tropical · Placidus, with whole sign noted</span>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ OVERVIEW ============ -->
+<section id="overview">
+  <div class="eyebrow">Overview</div>
+  <h2>The chart at a glance</h2>
+  <div class="grid2">
+    <div class="wheelwrap"><svg id="wheel" viewBox="0 0 600 600" role="img" aria-label="Natal chart wheel"></svg></div>
+    <div>
+      <div class="grid3 big3">
+        <div class="card"><div class="lbl">Sun</div><div class="sign"><span class="g">♑︎</span> Capricorn</div><div class="deg">6°19′ · 9th house</div></div>
+        <div class="card"><div class="lbl">Moon</div><div class="sign"><span class="g">♑︎</span> Capricorn</div><div class="deg">28°31′ · 10th house</div></div>
+        <div class="card"><div class="lbl">Rising</div><div class="sign"><span class="g">♉︎</span> Taurus</div><div class="deg">11°16′ · ruler Venus</div></div>
+      </div>
+      <h4>Seven defining signatures</h4>
+      <ul class="tight">
+        <li><b>Venus and Saturn in mutual reception</b> (Venus in Aquarius, Saturn in Taurus), square to each other. The chart ruler and the planet that rules seven of the chart's major factors are locked together.</li>
+        <li><b>Sun on the star Kaus Borealis to the arc-minute</b>, in the 9th house, which is the Sun's joy.</li>
+        <li><b>Both prenatal lunations were eclipses in Capricorn.</b> The solar eclipse sits 2° behind the Sun. The total lunar eclipse of July 2000, the longest since 1859, sits 17′ from the Midheaven.</li>
+        <li><b>Mars in Scorpio in its own sign, term and face</b>, the strongest planet in the chart by essential dignity and the only one outside the Saturn–Venus loop.</li>
+        <li><b>Mercury out of bounds</b> at 24°58′ south declination, combust the Sun.</li>
+        <li><b>Moon conjunct the Midheaven, void of course by sign</b>, in the last degrees of Capricorn.</li>
+        <li><b>No traditional planet in fire.</b> Drive comes through Spirit in Aries and a dignified Mars, not through impulse.</li>
+      </ul>
+      <div class="legend"><span><i style="background:#d48a8a"></i>square / opposition</span><span><i style="background:#73bdb1"></i>trine / sextile</span><span><i style="background:#d2ad62"></i>quincunx</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STORY ============ -->
+<section id="story">
+  <div class="eyebrow">Synthesis</div>
+  <h2>The story of the chart</h2>
+  <p class="lead">In one line: a Saturnine builder whose materials are beauty and meaning. Capricorn authority is aimed at ninth-house questions. It is expressed through an Aquarian Venus that wants to make something new, held steady by a Taurus Saturn that wants it to last, and driven by a Scorpio Mars that works in private and does not quit.</p>
+
+  <h3>Born in the light, between two eclipses</h3>
+  <p>The birth falls at 1:24 in the afternoon, so this is a day chart. The Sun is the sect light, Jupiter and Saturn are the planets of the sect, and Mars is the malefic contrary to sect. The Sun stands in the 9th house in both house systems. Hellenistic astrologers called the 9th the house of God and gave it to the Sun as its joy, the place where it works most naturally. Before any interpretation of sign or aspect, the chart says that this person's light is meant to shine through belief, learning, teaching, travel, publishing and the search for what things mean.</p>
+  <p>The two lunations before the birth were both eclipses, and both fell in Capricorn. The new moon two days earlier was the partial solar eclipse of 25 December 2000 at 4°14′ Capricorn, 2°05′ behind the natal Sun. The full moon before that was the total lunar eclipse of 16 July 2000, whose 106 minutes of totality made it the longest since 1859. It fell at 24°19′ Capricorn, 17′ from the natal Midheaven. The prenatal syzygy describes the conditions a life is born out of. Here both lunations point to the same place: vocation, authority and the public meaning of a life.</p>
+
+  <h3>A self built from Venus and Saturn</h3>
+  <p>Taurus rises, so Venus rules the chart. Venus sits in Aquarius, Saturn's sign, and Saturn sits in Taurus, Venus's sign. That is a mutual reception by domicile, and it is the spine of the chart. The self (Ascendant, Venus) and the structure (Saturn) are welded together. Beauty is something built. Discipline shows up as taste, and taste is held to an exacting standard. The two planets square each other (2°32′, applying), so the relationship is active and demanding rather than easy. Because each sits in the other's home, they can trade places and help each other. The square becomes a productive engine and not a deadlock: the old form and the new form keep correcting each other.</p>
+  <p>Saturn sits in the 1st house in its own term and face, retrograde, within orb of Algol. The presence is weighty, contained and adult early, and the standards are self-imposed. Venus is conjunct Uranus and Vesta in Aquarius. The aesthetic is unconventional and devoted, and it is aimed outward at an audience, a community or a public: Venus is in the 10th by whole sign and the 11th by Placidus.</p>
+
+  <h3>The Capricorn core and its ruler</h3>
+  <p>The Sun, Mercury and Moon are all in Capricorn, along with the Midheaven and the South Node. Saturn rules all of them, and it also rules Venus, Uranus and Neptune in Aquarius. Saturn therefore disposes seven of the chart's major factors. With Venus in reception, the chart has a single governing axis: almost everything in this chart reports to Saturn, and Saturn reports to Venus.</p>
+  <p>The Sun has no essential dignity in Capricorn. It is peregrine and borrows its strength from its well-placed ruler. Identity is made, not given, and it is earned through work that lasts. Mercury rides with the Sun, combust and out of bounds. The mind is strategic and long-range, and it also runs past conventional limits. The Moon sits in its detriment near the top of the chart, conjunct the Midheaven. Feeling is processed through competence and responsibility, and the inner life has public consequences.</p>
+
+  <h3>The one planet that answers to no one</h3>
+  <p>Mars in Scorpio stands outside the Saturn–Venus loop. It is in its own sign, term and face, which makes it the most essentially dignified planet in the chart and its own final dispositor. It falls in the 6th house by Placidus, Mars's joy, and in the 7th by whole sign. Because it is contrary to sect in a day chart, its strength is real but sharp: intensity, strategic drive, endurance, private ambition. It is used best when aimed deliberately at work, at craft, and at one-to-one relationships where the stakes are real. Mars forms an exact quincunx to Jupiter (0°06′). Drive and opportunity never line up on their own; the adjustment between them is lifelong work.</p>
+
+  <h3>Fortune through many doors</h3>
+  <p>Jupiter, the benefic of the sect, is in Gemini, its detriment, and retrograde. It sits conjunct the Lot of Fortune (0°55′) on the Ascendant side of the chart. Good fortune comes plural, through curiosity, language, networks, side ventures and learning. The detriment is the catch: luck scatters unless it is curated. Jupiter is also moving back toward Saturn, an echo of the May 2000 Great Conjunction in Taurus that marked this birth year. The generational signature of building new material structures is written into the 1st house.</p>
+
+  <h3>The direction of growth</h3>
+  <p>The South Node is in Capricorn in the 9th, the same sign as the Sun, Moon and Mercury. The familiar mode is Capricorn: self-reliance, achievement, doctrine, carrying weight alone. The North Node is in Cancer in the 3rd, and the Moon, its ruler, is in detriment in Capricorn. The growth edge is letting yourself be nourished, belonging, speaking plainly about feeling, everyday connection with siblings, neighbors and peers, and writing and voice. The chart's growth comes from bringing Cancer's warmth into Capricorn's competence, not from abandoning that competence.</p>
+  <div class="callout">The arc: early weight and self-reliance become authority. Authority becomes a platform for unusual, carefully made beauty and meaning. The deepest work is allowing that authority to be warm.</div>
+</section>
+
+<!-- ============ DATA ============ -->
+<section id="data">
+  <div class="eyebrow">Technical data</div>
+  <h2>Every placement</h2>
+  <p class="muted small">Houses are given as Placidus / whole sign. Dignity uses domicile, exaltation, Dorothean triplicity, Egyptian terms and Chaldean faces. Declinations past 23°26′ are out of bounds.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Body</th><th>Position</th><th>House</th><th>Motion</th><th>Essential condition</th><th>Decl.</th></tr></thead>
+    <tbody>
+      <tr><td class="n"><span class="g">☉</span> Sun</td><td class="n">6°19′04″ Capricorn</td><td>9 / 9</td><td>Direct</td><td>Peregrine (Mercury's term, Jupiter's face). In its joy. Sect light.</td><td class="n">23°17′S</td></tr>
+      <tr><td class="n"><span class="g">☽</span> Moon</td><td class="n">28°30′50″ Capricorn</td><td>10 / 9</td><td>Fast (11°48′/day)</td><td>Detriment. Mars's term, Sun's face. Night triplicity lord of earth. Received by Saturn.</td><td class="n">21°38′S</td></tr>
+      <tr><td class="n"><span class="g">☿</span> Mercury</td><td class="n">7°26′56″ Capricorn</td><td>9 / 9</td><td>Direct, fast</td><td>Peregrine (Jupiter's term and face). Combust. <b>Out of bounds.</b></td><td class="n">24°58′S</td></tr>
+      <tr><td class="n"><span class="g">♀</span> Venus</td><td class="n">22°15′19″ Aquarius</td><td>11 / 10</td><td>Direct</td><td>Peregrine (Mars's term, Moon's face). <b>Mutual reception with Saturn.</b> Chart ruler.</td><td class="n">15°45′S</td></tr>
+      <tr><td class="n"><span class="g">♂</span> Mars</td><td class="n">2°27′14″ Scorpio</td><td>6 / 7</td><td>Direct</td><td><b>Domicile + own term + own face</b> (+ night triplicity of water). Contrary to sect.</td><td class="n">11°08′S</td></tr>
+      <tr><td class="n"><span class="g">♃</span> Jupiter</td><td class="n">2°33′21″ Gemini</td><td>1 / 2</td><td><b>Retrograde</b></td><td>Detriment. Own face. Participating triplicity of air. Benefic of sect.</td><td class="n">19°52′N</td></tr>
+      <tr><td class="n"><span class="g">♄</span> Saturn</td><td class="n">24°47′17″ Taurus</td><td>1 / 1</td><td><b>Retrograde</b></td><td>Own term + own face. <b>Mutual reception with Venus.</b> Malefic of sect, angular.</td><td class="n">16°49′N</td></tr>
+      <tr><td class="n"><span class="g">♅</span> Uranus</td><td class="n">18°26′55″ Aquarius</td><td>10 / 10</td><td>Direct</td><td>Modern domicile</td><td class="n">15°57′S</td></tr>
+      <tr><td class="n"><span class="g">♆</span> Neptune</td><td class="n">5°10′49″ Aquarius</td><td>10 / 10</td><td>Direct</td><td>—</td><td class="n">18°49′S</td></tr>
+      <tr><td class="n"><span class="g">♇</span> Pluto</td><td class="n">13°36′57″ Sagittarius</td><td>8 / 8</td><td>Direct</td><td>—</td><td class="n">12°11′S</td></tr>
+      <tr><td class="n"><span class="g">☊</span> North Node</td><td class="n">15°28′ Cancer (true) · 15°55′ (mean)</td><td>3 / 3</td><td>—</td><td>South Node 15°28′ Capricorn, 9th</td><td class="n">22°32′N</td></tr>
+      <tr><td class="n"><span class="g">⚷</span> Chiron</td><td class="n">22°03′ Sagittarius</td><td>8 / 8</td><td>Direct</td><td>On Rasalhague</td><td class="n">18°14′S</td></tr>
+      <tr><td class="n"><span class="g">⚸</span> Lilith</td><td class="n">3°32′ Aquarius (mean) · 7°03′ (true)</td><td>10 / 10</td><td>—</td><td>Conjunct Neptune</td><td class="n">20°53′S</td></tr>
+      <tr><td class="n"><span class="g">⚳</span> Ceres</td><td class="n">14°43′ Sagittarius</td><td>8 / 8</td><td>Direct</td><td>Conjunct Pluto</td><td class="n">20°43′S</td></tr>
+      <tr><td class="n"><span class="g">⚴</span> Pallas</td><td class="n">20°56′ Scorpio</td><td>7 / 7</td><td>Direct</td><td>Opposite Saturn</td><td class="n">1°37′N</td></tr>
+      <tr><td class="n"><span class="g">⚵</span> Juno</td><td class="n">4°17′ Pisces</td><td>11 / 11</td><td>Direct</td><td>Trine Mars</td><td class="n">11°05′S</td></tr>
+      <tr><td class="n"><span class="g">⚶</span> Vesta</td><td class="n">24°26′ Aquarius</td><td>11 / 10</td><td>Direct</td><td>Conjunct Venus, square Saturn</td><td class="n">18°04′S</td></tr>
+      <tr><td class="n">Lot of Fortune</td><td class="n">3°28′ Gemini</td><td>1 / 2</td><td>—</td><td>Day formula. Conjunct Jupiter. Ruler Mercury.</td><td></td></tr>
+      <tr><td class="n">Lot of Spirit</td><td class="n">19°04′ Aries</td><td>12 / 12</td><td>—</td><td>Ruler Mars (domicile)</td><td></td></tr>
+      <tr><td class="n">Lot of Eros</td><td class="n">14°27′ Pisces</td><td>11 / 11</td><td>—</td><td>Valens: Asc + Venus − Spirit</td><td></td></tr>
+      <tr><td class="n">Vertex</td><td class="n">18°28′ Libra</td><td>6 / 6</td><td>—</td><td>Anti-Vertex 18°28′ Aries</td><td></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>House cusps (Placidus)</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>House</th><th>Cusp</th><th>Ruler</th><th>House</th><th>Cusp</th><th>Ruler</th></tr></thead>
+    <tbody>
+      <tr><td>1 · Ascendant</td><td>11°16′ Taurus</td><td>Venus</td><td>7 · Descendant</td><td>11°16′ Scorpio</td><td>Mars (Pluto)</td></tr>
+      <tr><td>2</td><td>10°28′ Gemini</td><td>Mercury</td><td>8</td><td>10°28′ Sagittarius</td><td>Jupiter</td></tr>
+      <tr><td>3</td><td>2°38′ Cancer</td><td>Moon</td><td>9</td><td>2°38′ Capricorn</td><td>Saturn</td></tr>
+      <tr><td>4 · IC</td><td>24°02′ Cancer</td><td>Moon</td><td>10 · Midheaven</td><td>24°02′ Capricorn</td><td>Saturn</td></tr>
+      <tr><td>5</td><td>19°15′ Leo</td><td>Sun</td><td>11</td><td>19°15′ Aquarius</td><td>Saturn (Uranus)</td></tr>
+      <tr><td>6</td><td>24°11′ Virgo</td><td>Mercury</td><td>12</td><td>24°11′ Pisces</td><td>Jupiter (Neptune)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted" style="margin-top:10px">Aries is intercepted in the 12th and Libra in the 6th. Cancer and Capricorn each hold two cusps.</p>
+</section>
+
+<!-- ============ CONDITION ============ -->
+<section id="condition">
+  <div class="eyebrow">Hellenistic and medieval condition</div>
+  <h2>Sect, dignity and who rules whom</h2>
+
+  <div class="grid2">
+    <div>
+      <h3>Sect</h3>
+      <p>Day chart. The Sun is above the horizon, in the 9th.</p>
+      <ul class="tight">
+        <li><b>Sect light:</b> Sun, peregrine but in its joy.</li>
+        <li><b>Benefic of sect:</b> Jupiter. It is in detriment and retrograde, so its help is real but comes with conditions and needs focus.</li>
+        <li><b>Malefic of sect:</b> Saturn. It is angular, in its own term and face, and in reception with the chart ruler. In a day chart Saturn is constructive, and here it is the chart's most important planet.</li>
+        <li><b>Benefic contrary to sect:</b> Venus, peregrine but received by Saturn.</li>
+        <li><b>Malefic contrary to sect:</b> Mars, triply dignified. It is the most capable and the least gentle planet in the chart.</li>
+      </ul>
+      <p>The pattern is classic. The malefic of sect is well placed and doing the building. The out-of-sect malefic is extremely strong and needs a deliberate outlet. The benefics both need structure to deliver what they promise.</p>
+    </div>
+    <div>
+      <h3>Dispositor tree</h3>
+      <p><b>Traditional rulers:</b> the Sun, Moon and Mercury (Capricorn), Uranus and Neptune (Aquarius), and Venus all report to <b>Saturn</b>. Saturn reports to <b>Venus</b>, and Venus back to Saturn: a closed mutual reception. Jupiter reports to Mercury, and so does the Lot of Fortune; Mercury reports to Saturn. Pluto, Chiron and Ceres in Sagittarius report to Jupiter. <b>Mars rules itself</b> and stands alone.</p>
+      <p><b>Modern rulers:</b> the chain runs Mars → Pluto → Jupiter → Mercury → Saturn → Venus → <b>Uranus</b>, which is the final dispositor in Aquarius, conjunct Venus.</p>
+      <p>Both systems agree on the core: the Saturn–Venus pair governs the chart, with Uranus as the modern end point beside Venus. Mars is the one independent engine.</p>
+    </div>
+  </div>
+
+  <h3>Joys and receptions</h3>
+  <ul class="tight">
+    <li><b>Sun in the 9th</b> (its joy) in both systems.</li>
+    <li><b>Mars in the 6th</b> (its joy) by Placidus. By whole sign it is in the 7th.</li>
+    <li><b>Venus ⇄ Saturn</b> mutual reception by domicile, in aspect by square. This is the strongest kind of reception, an exchange of houses between planets that see each other.</li>
+    <li><b>Moon received by Saturn:</b> the Moon is in Saturn's sign and trines Saturn (3°44′, separating). The ruler of its detriment supports it, which softens the detriment considerably.</li>
+  </ul>
+</section>
+
+<!-- ============ PLANETS ============ -->
+<section id="planets">
+  <div class="eyebrow">Planet by planet</div>
+  <h2>Each planet in sign, house, condition and aspect</h2>
+
+  <div class="planet">
+    <div class="ph"><span class="pg">☉</span><h3>Sun in Capricorn</h3><span class="pos">6°19′ · 9th house · peregrine · in its joy</span></div>
+    <div class="facts"><div><b>Aspects</b>☌ Mercury 1°08′ · ⚹ Mars 3°52′ · △ Asc 4°57′ · ⚹ Juno 2°02′ · semisquare Venus 0°56′, Pallas 0°23′</div><div><b>Rules</b>Leo, the 5th house cusp</div><div><b>Fixed star</b>Kaus Borealis, 0′ orb</div><div><b>Sabian (7° Cap)</b>"A veiled prophet speaks, seized by the power of a god"</div></div>
+    <p>The identity organizes around mastering a field of meaning. In the 9th that can be education, philosophy, publishing, law, spiritual practice, travel, or any work that turns experience into a coherent view of the world. Capricorn makes that mastery practical. The 9th-house Sun does not want to believe things; it wants to build a body of knowledge that holds weight and is useful to others.</p>
+    <p>Being peregrine matters. The Sun has no dignity of its own in Capricorn, so its strength comes from its ruler, Saturn, which is strong. Self-worth tends to arrive through accomplishment. Early on that can feel like having to earn the right to take up space. Later it becomes earned authority that does not need to announce itself.</p>
+    <p>The trine to the Ascendant means the inner identity and the outer presence agree, so people tend to read this person accurately. The sextile to a dignified Mars backs the will with stamina. The exact conjunction with Kaus Borealis, the star in the bow of the Archer, is a rare signature. Ptolemy gives the star a Jupiter–Mars nature. Tradition ties it to aim, leadership and ideals pursued with force, and also to a righteous streak that can harden into doctrine. The Sabian image points the same way: vision delivered with authority, and the work of making sure it is the vision speaking and not only the ego.</p>
+    <p><b>Growth edge:</b> keeping identity separate from output. The Sun is the 5th-house ruler, so joy, play and creative self-expression are meant to be part of who you are, not a reward for finishing the work first.</p>
+  </div>
+
+  <div class="planet">
+    <div class="ph"><span class="pg">☽</span><h3>Moon in Capricorn</h3><span class="pos">28°31′ · 10th (Placidus) / 9th (whole sign) · detriment · conjunct MC</span></div>
+    <div class="facts"><div><b>Aspects</b>☌ MC 4°28′ · △ Saturn 3°44′ (separating) · semisquare Pluto 0°06′ · ∥ MC 0°20′</div><div><b>Next contacts</b>after entering Aquarius: □ Mars, △ Jupiter, ☌ Lilith, ☌ Neptune</div><div><b>Phase</b>New Moon phase (22°), 2 days after the eclipse</div><div><b>Sabian (29° Cap)</b>"A woman reading tea leaves"</div></div>
+    <p>Emotional security comes from competence. Feelings get processed by doing something about them, and care tends to show up as provision, reliability and responsibility rather than display. Detriment does not mean an absence of feeling. It means the Moon has to work in a sign whose priorities are endurance and outcome, so emotional needs are often handled with the same discipline as everything else. There is a tendency to take care of everything except one's own need to be taken care of.</p>
+    <p>Three things soften and sharpen this. First, Saturn receives the Moon by trine. The ruler of its sign supports it, so the detriment is managed and not chaotic; the emotional nature is steady under pressure. Second, the Moon is conjunct the Midheaven, and the July 2000 lunar eclipse fell right on that point. The inner life is unusually visible. Moods register with other people, public life carries emotional weight, and the vocation wants to involve caring for, holding or moving an audience. Third, the Moon rules the IC (Cancer) and sits at the MC. Home and career are fused, so the private foundation and the public role draw on each other.</p>
+    <p><b>Void of course.</b> By the modern definition the Moon makes no further major aspect before leaving Capricorn at 4:26 PM that afternoon. Folklore says such natives run on their own instincts, are hard to predict, and do not get emotional closure through the usual channels. The Hellenistic definition is different: the Moon is not running in the void, because within the next 30° it squares Mars, trines Jupiter and conjoins Neptune. Read together, the emotional story starts in Capricorn self-containment and moves toward Aquarian detachment. Its next contacts are intensity (Mars), generosity (Jupiter) and imagination (Neptune).</p>
+    <p>At 28° the Moon is late in its sign, which often goes with a sense of being older than one's age and of having finished a chapter early. The exact semisquare to Pluto adds intensity under the controlled surface. The Sabian image of reading tea leaves describes the intuitive style well: reading meaning from small, ordinary signs.</p>
+  </div>
+
+  <div class="planet">
+    <div class="ph"><span class="pg">☿</span><h3>Mercury in Capricorn</h3><span class="pos">7°27′ · 9th house · combust · out of bounds</span></div>
+    <div class="facts"><div><b>Aspects</b>☌ Sun 1°08′ · ⚹ Mars 5°00′ · △ Asc 3°49′ · semisquare Venus 0°11′ · biquintile Jupiter 1°07′ · novile Uranus 1°00′</div><div><b>Rules</b>2nd (Gemini), 6th cusp (Virgo), Lot of Fortune, Jupiter</div><div><b>Declination</b>24°58′S, out of bounds</div><div><b>Sabian (8° Cap)</b>"Birds in the house singing happily"</div></div>
+    <p>A structured, strategic and long-range mind with a dry wit. Capricorn Mercury thinks in systems, sequences and consequences, and the 9th house aims it at philosophy, teaching and big-picture questions.</p>
+    <p><b>Out of bounds</b> means Mercury's declination went past the Sun's maximum. The mind works beyond consensus limits. It is original and self-taught, and it is capable of real leaps. At times it is hard for others to follow, and it is restless when it is bored. <b>Combust</b> (within 8° but not cazimi) means thinking is fused with identity. Opinions are felt as part of the self, which gives them authority and makes it harder to examine them from outside.</p>
+    <p>Mercury rules the 2nd house and the Lot of Fortune, and through Gemini it rules Jupiter. So money, material fortune and the benefic all route through this ninth-house mind: knowledge products, teaching, writing, media, consulting and travel. The biquintile to Jupiter and the novile to Uranus are talent aspects, giving a gift for language and sudden insight. Chiron's antiscion falls on Mercury (0°30′), which links the mind to the wounded-healer theme: what was hard to learn becomes what you can teach.</p>
+  </div>
+
+  <div class="planet">
+    <div class="ph"><span class="pg">♀</span><h3>Venus in Aquarius</h3><span class="pos">22°15′ · 11th (Placidus) / 10th (whole sign) · chart ruler · in reception with Saturn</span></div>
+    <div class="facts"><div><b>Aspects</b>☌ Uranus 3°49′ (∥ 0°12′) · ☌ Vesta 2°11′ · □ Saturn 2°32′ · □ Pallas 1°19′ · ⚹ Chiron 0°12′ · biquintile Node 0°47′</div><div><b>Rules</b>Ascendant (Taurus), Libra (intercepted, 6th)</div><div><b>Fixed stars</b>Nashira 0°28′, Sadalsuud 1°08′, Deneb Algedi 1°17′</div><div><b>Sabian (23° Aqu)</b>"A big bear sitting down and waving all its paws"</div></div>
+    <p>As the chart ruler, Venus describes the direction of the whole life. By whole sign it is in the 10th: the life aims at visibility, vocation and a public body of work. By Placidus it is in the 11th, which brings that work through networks, collaborators, audiences and community. Both readings hold. Venus's work is public, and its success comes through other people.</p>
+    <p>Aquarius Venus values originality, intellectual chemistry and freedom. The aesthetic is modern, architectural and sometimes electric. The conjunction with Uranus, tightened by an exact parallel, gives a distinct look and taste and magnetism through difference. It brings sudden attractions, impatience with predictable love, and art that takes risks. In traditional terms Venus–Uranus is a signature of innovative art and electronic sound. Vesta on Venus makes beauty a devotional practice. Craft is treated as sacred, and focus can be total, sometimes at the cost of relationships.</p>
+    <p>The square to Saturn, with mutual reception, makes love and art serious undertakings. There are high standards, slow trust, loyalty once given, and a fear of rejection that becomes the fuel for mastery. Saturn's reception means Venus's experiments get structure and Saturn's structures get beauty. Pallas squares Venus too, so strategy and pattern recognition are built into the creative process. The exact sextile to Chiron (0°12′) is the healing note of the chart: beauty and relationship are where old wounds get repaired, for you and for the people your work reaches.</p>
+    <p>Venus also squares the degree of the May 2000 Jupiter–Saturn Great Conjunction (22°43′ Taurus) within 28′. The chart ruler is tied to the defining generational event of the birth year.</p>
+  </div>
+
+  <div class="planet">
+    <div class="ph"><span class="pg">♂</span><h3>Mars in Scorpio</h3><span class="pos">2°27′ · 6th (Placidus) / 7th (whole sign) · domicile, own term, own face · contrary to sect</span></div>
+    <div class="facts"><div><b>Aspects</b>⚻ Jupiter 0°06′ (applying) · □ Neptune 2°44′ · □ Lilith 1°04′ · ⚹ Sun 3°52′ · ⚹ Mercury 5°00′ · △ Juno 1°50′ (∥ 0°03′)</div><div><b>Rules</b>Descendant (Scorpio), Aries (intercepted, 12th), Lot of Spirit</div><div><b>Fixed star</b>Princeps 0°43′</div><div><b>Sabian (3° Sco)</b>"A house-raising party in a small village enlists the neighbors' cooperation"</div></div>
+    <p>This is the strongest planet in the chart by essential dignity: in its own sign, its own term (Scorpio 0–7°) and its own face (the first decan). Scorpio Mars works below the surface. It is focused, strategic, private and enduring. It does not waste energy on display, it remembers, and it finishes. In the 6th house by Placidus, which is Mars's joy, the drive goes into work, craft, training and the discipline of daily practice. In the 7th by whole sign the same intensity goes into partnerships and rivalries: one-to-one relationships are where passion, power and conflict live.</p>
+    <p>Being contrary to sect sharpens this. In a day chart Mars is the least comfortable planet. Anger tends to be held and then expressed decisively, and the intensity can read as more than the situation called for. The answer is aim, not suppression: Mars with a deliberate outlet (physical training, hard projects, competition, research) turns into the chart's best tool.</p>
+    <p>The exact quincunx to Jupiter means drive and expansion constantly need adjusting. Overcommitting, then pruning, is a recurring pattern. The square to Neptune puts action and ideals in tension. Energy can dip when the work feels meaningless and surge for a cause or a vision; it also calls for care with substances and with unclear agreements. The square to Lilith adds a refusal to be controlled. Princeps, a star in Boötes, is linked to a studious, penetrating mind suited to research.</p>
+  </div>
+
+  <div class="planet">
+    <div class="ph"><span class="pg">♃</span><h3>Jupiter in Gemini</h3><span class="pos">2°33′ ℞ · 1st (Placidus) / 2nd (whole sign) · detriment · benefic of sect</span></div>
+    <div class="facts"><div><b>Aspects</b>☌ Lot of Fortune 0°55′ · ⚻ Mars 0°06′ · △ Neptune 2°37′ · △ Lilith 0°58′ · □ Juno 1°43′ · ☌ Saturn 7°46′ (out of sign, applying)</div><div><b>Rules</b>8th (Sagittarius), 12th (Pisces)</div><div><b>Dignity</b>Detriment, but in its own face and participating triplicity</div><div><b>Sabian (3° Gem)</b>"The garden of the Tuileries in Paris"</div></div>
+    <p>Growth and faith come through many channels. This is a generalist's luck: information, conversation, languages, media, teaching, networks and side ventures. In the 1st house by Placidus it adds generosity and size to the presence. In the 2nd by whole sign it ties resources and income to versatility.</p>
+    <p>Detriment is the important qualifier. Jupiter in Gemini scatters, collects options and overextends. The benefit of the sect is real, and it is sitting on the Lot of Fortune, but it pays out in proportion to focus. Retrograde, it builds a personal belief system rather than adopting one, and it often returns to earlier ideas with better judgment. The trine to Neptune gives imagination and spiritual generosity. The quincunx to Mars is the main friction, between wanting to do everything and having the force to do a few things completely.</p>
+    <p>Jupiter is moving backward toward Saturn. The two met in the Great Conjunction of 28 May 2000 at 22°43′ Taurus, the last conjunction of their long series in earth signs before the shift to air in 2020. A version of that conjunction sits in this 1st house.</p>
+  </div>
+
+  <div class="planet">
+    <div class="ph"><span class="pg">♄</span><h3>Saturn in Taurus</h3><span class="pos">24°47′ ℞ · 1st house · own term and face · in reception with Venus</span></div>
+    <div class="facts"><div><b>Aspects</b>△ MC 0°44′ · △ Moon 3°44′ · □ Venus 2°32′ · □ Vesta 0°22′ · □ Uranus 6°20′ · ☍ Pallas 3°51′ · septile Node 0°45′</div><div><b>Rules</b>9th and 10th (Capricorn), 11th (Aquarius). Disposes 7 major factors.</div><div><b>Fixed star</b>Algol 1°23′</div><div><b>Sabian (25° Tau)</b>"A vast public park"</div></div>
+    <p>Saturn is the chart's governing planet by rulership. It is angular, essentially dignified by term and face, in mutual reception with the chart ruler, and of the sect. In the 1st house in Taurus it gives a serious, substantial, grounded presence: early responsibility, self-discipline, patience, and success that builds slowly and lasts. It gives physical stamina, and it can also bring periods of heaviness and self-criticism, especially around worth and security (Taurus).</p>
+    <p>Retrograde Saturn sets its own rules. Authority is self-authored, approval from outside never quite satisfies, and the internal critic can be harsher than any real one. The near-exact trine to the Midheaven is one of the chart's best features. The long game works: effort accumulates into reputation, and Saturn as the MC's ruler sitting in the 1st means the career is self-made.</p>
+    <p>Algol, the most notorious star in the sky, is 1°23′ from Saturn, inside the usual 2° orb. Medieval tradition called it dangerous. Modern readings (Brady) see raw, primal intensity that has to be mastered rather than denied. Treat it as an intensifier of Saturn's weight, not as a verdict.</p>
+    <p>The squares to Venus, Vesta and Uranus, and the opposition to Pallas, make Saturn the anchor of the fixed T-square described under Aspects.</p>
+  </div>
+
+  <div class="planet">
+    <div class="ph"><span class="pg">♅</span><h3>Uranus in Aquarius</h3><span class="pos">18°27′ · 10th house · modern domicile</span></div>
+    <p>Uranus in its own sign in the house of career makes the vocation unconventional by design: independent, technology-forward, innovative, and sometimes disrupted in ways that turn out to be liberating. Conjunct the chart ruler, it is personal rather than generational. The originality is part of how you love, create and show up. The square to Saturn (6°20′) is the 1999–2001 generational square of old structure against new. Here it lands on the 1st and 10th, so the personal life rehearses it: build the structure, then change it. The sextile to Pluto (4°50′), the generational sextile of the late 1990s and 2000s, supports reinvention.</p>
+  </div>
+
+  <div class="planet">
+    <div class="ph"><span class="pg">♆</span><h3>Neptune in Aquarius</h3><span class="pos">5°11′ · 10th house</span></div>
+    <p>Neptune at the top of the chart adds imagination, glamour and some ambiguity to the public image. Others project onto you. The career wants an ideal, whether artistic, spiritual or humanitarian, and it can drift when it lacks one. Neptune is conjunct Lilith (1°39′), which makes the public persona hard to pin down and resistant to definition by others. It trines Jupiter (2°37′), which gives creative generosity and faith in a vision. It squares Mars (2°44′), already covered, and squares the Ascendant (6°05′, wide), which can blur how people see you at first. Transiting Pluto is sitting on this Neptune through 2026 and 2027 (see Timing).</p>
+  </div>
+
+  <div class="planet">
+    <div class="ph"><span class="pg">♇</span><h3>Pluto in Sagittarius</h3><span class="pos">13°37′ · 8th house</span></div>
+    <p>Pluto in the 8th describes transformation through intimacy, shared resources, crisis and what others hold. It is investigative and drawn to what is hidden. Conjunct Ceres (1°07′), it links nurture with loss and renewal: cycles where something precious is surrendered and comes back changed. The quincunx to the Ascendant (2°20′) asks you to keep recalibrating how you present yourself under deep pressure. The novile to the Midheaven (0°26′) and the septile to Neptune (0°08′) are fine-grained links between depth, vocation and imagination.</p>
+  </div>
+</section>
+
+<!-- ============ ANGLES ============ -->
+<section id="angles">
+  <div class="eyebrow">Angles and houses</div>
+  <h2>Ascendant, Midheaven, Descendant, IC</h2>
+  <div class="grid2">
+    <div class="card"><h3>Ascendant 11°16′ Taurus</h3><p>The presence is steady, sensual, composed and deliberate. It is loyal and aesthetically aware, and it does not rush. Venus-ruled, it is oriented toward beauty and comfort. Saturn in the 1st adds gravity and a sense of structure in the body and bearing. Jupiter in the 1st (by Placidus) adds size and warmth. The Ascendant is in Mercury's term and the Moon's decan, which adds articulateness and responsiveness to the Taurus calm. Sabian 12° Taurus: "Window-shoppers strolling on a busy street", an eye for value and display.</p></div>
+    <div class="card"><h3>Midheaven 24°02′ Capricorn</h3><p>The career is a long climb to recognized authority, ruled by Saturn from the 1st and supported by Saturn's near-exact trine, so the career is self-made. The Moon is on the MC and the July 2000 lunar eclipse fell here (0°17′), so the public role carries emotional weight and visibility. By whole sign the 10th is Aquarius, holding Venus, Uranus and Neptune: an unusual, creative, tech-imaginative and audience-facing vocation. Sabian 25° Capricorn: "An Oriental rug dealer", trading in beauty and craftsmanship.</p></div>
+    <div class="card"><h3>Descendant 11°16′ Scorpio</h3><p>Partners are intense, loyal, private and powerful, and relationships go deep or not at all. The ruler Mars is triply dignified in the Descendant's sign, so partners tend to be strong-willed and capable. Pallas in the 7th favors strategic, intellectually matched partnerships and collaborations.</p></div>
+    <div class="card"><h3>IC 24°02′ Cancer</h3><p>The emotional foundation is Cancerian: family, belonging and a protected home. Its ruler, the Moon, sits at the opposite angle. Home is carried into public life, and building a secure home base is part of the career's purpose.</p></div>
+  </div>
+  <h3>Interceptions and the Vertex</h3>
+  <p>At this latitude Placidus intercepts Aries in the 12th and Libra in the 6th. Mars and Venus, the rulers of the intercepted signs, are also the rulers of the Descendant and Ascendant. Some astrologers read interceptions as qualities that take longer to express openly. Here that points to Aries directness (12th) and Libran ease in daily routines (6th). The Lot of Spirit falls in that intercepted Aries, ruled by Mars, so intention and will run partly behind the scenes. The Vertex is at 18°28′ Libra in the 6th: fated encounters through work and daily routines.</p>
+</section>
+
+<!-- ============ POINTS ============ -->
+<section id="points">
+  <div class="eyebrow">Points and minor bodies</div>
+  <h2>Nodes, Chiron, Lilith, asteroids and lots</h2>
+
+  <h3>The lunar nodes: Cancer North Node in the 3rd, Capricorn South Node in the 9th</h3>
+  <p>The true node is at 15°28′ Cancer and the mean node at 15°55′, so both give the same reading. The South Node sits in the sign of the Sun, Moon and Mercury, so the past-skills reservoir is enormous: competence, self-reliance, authority and big-picture doctrine. The North Node in Cancer in the 3rd asks for the opposite muscles: warmth, belonging, receiving care, everyday connection with siblings, neighbors and peers, and plain, emotionally honest speech and writing. The Node's ruler, the Moon, is in Capricorn, so the path to Cancer runs through Capricorn. The work is not to drop competence but to warm it. Sabian for the North Node (16° Cancer): "A man studying a mandala in front of him, with the help of a very ancient book."</p>
+
+  <h3>Chiron in Sagittarius, 8th house</h3>
+  <p>At 22°03′ Sagittarius, Chiron sits on Rasalhague (0°24′), the head of Ophiuchus, the constellation of the healer. The mythic healer sits on the healer's star, a striking symbolic coincidence. In the 8th the wound concerns belief, meaning and trust in shared or intimate life. The exact sextile to Venus (0°12′) makes beauty, art and relationship the medicine. Chiron's antiscion falls on Mercury, which ties the healing to words and teaching. The sextile to Vesta points to devoted practice as the way through.</p>
+
+  <h3>Black Moon Lilith in Aquarius, 10th house</h3>
+  <p>Mean Lilith is at 3°32′ Aquarius and true (osculating) Lilith at 7°03′. Both are conjunct Neptune. Lilith in the 10th refuses to be defined by outside authority and gives a public image that is magnetic and slightly unsettling. The square to Mars (1°04′) brings anger at being controlled. The trine to Jupiter (0°58′) gives faith in one's own unconventional way.</p>
+
+  <h3>Asteroids</h3>
+  <ul class="tight">
+    <li><b>Ceres 14°43′ Sagittarius, 8th:</b> conjunct Pluto. Nurture through depth, loss and regeneration; feeding others with meaning.</li>
+    <li><b>Pallas 20°56′ Scorpio, 7th:</b> opposite Saturn and square Venus and Uranus, completing the fixed T-square. Strategic intelligence, pattern recognition, and partnerships built on shared craft or strategy.</li>
+    <li><b>Juno 4°17′ Pisces, 11th:</b> trine Mars (1°50′, with an exact parallel), sextile the Sun, square Jupiter. Commitment is devotional and compassionate, and the partner is ideally also a friend. Desire and commitment are tightly aligned.</li>
+    <li><b>Vesta 24°26′ Aquarius:</b> conjunct Venus and square Saturn (0°22′). Sacred focus on craft and beauty, held to a strict standard.</li>
+  </ul>
+
+  <h3>Hellenistic lots</h3>
+  <ul class="tight">
+    <li><b>Fortune 3°28′ Gemini</b> (body, circumstance, material luck). It is conjunct Jupiter, and its ruler Mercury is in the 9th. Material fortune and wellbeing move through versatility, information and learning, and they pay off best when focused.</li>
+    <li><b>Spirit 19°04′ Aries, 12th</b> (intention, mind, action). Its ruler Mars is in domicile. The will is forceful and private, and intentions are worked out internally before they show.</li>
+    <li><b>Eros 14°27′ Pisces, 11th:</b> desire runs through ideals, compassion and friendship.</li>
+  </ul>
+</section>
+
+<!-- ============ ASPECTS ============ -->
+<section id="aspects">
+  <div class="eyebrow">Geometry</div>
+  <h2>Aspects and patterns</h2>
+
+  <h3>Aspect patterns</h3>
+  <div class="card" style="margin:14px 0">
+    <h4 style="margin-top:0">1 · Fixed T-square: Saturn ☍ Pallas, both □ Venus–Uranus–Vesta</h4>
+    <p>Saturn (24°47′ Taurus) opposes Pallas (20°56′ Scorpio), and both square the Aquarius cluster of Venus 22°15′, Vesta 24°26′ and Uranus 18°27′. The apex is the chart ruler, conjunct Uranus, in the 10th by whole sign. Fixed T-squares are the signature of persistence under pressure: they do not let go, they build, and they can be stubborn. The empty leg is Leo, the 5th house by Placidus. The release valve is creative self-expression, performance, play and pleasure. Counting planets only, the core is Saturn □ Venus–Uranus, the defining square of the chart.</p>
+    <h4>2 · Capricorn stellium in the 9th and 10th</h4>
+    <p>Sun, Mercury and Moon, with the Midheaven and South Node in the same sign, all ruled by Saturn. The chart's center of gravity is Capricorn vocation.</p>
+    <h4>3 · Mars as the focal point of Jupiter and Neptune</h4>
+    <p>Jupiter trines Neptune (2°37′), giving vision and generosity. Mars squares Neptune (2°44′) and is quincunx Jupiter (0°06′). The easy imaginative flow between Jupiter and Neptune has to pass through Mars to become real, and Mars keeps having to adjust its aim to carry it.</p>
+    <h4>4 · Earth support</h4>
+    <p>Saturn trines the MC (0°44′) and the Moon (3°44′). The Sun and Mercury trine the Ascendant (4°57′, 3°49′). The earth trines between Taurus and Capricorn are what make the chart's ambitions achievable.</p>
+    <h4>5 · Chart shape: Bucket</h4>
+    <p>Eight of the ten planets fall within 110°, from Mars at 2° Scorpio to Venus at 22° Aquarius. Jupiter and Saturn, both retrograde and close together in the 1st, stand apart as the handle. A bucket pours its energy through the handle, which here is the self-directed structure-building of the 1st house: personal discipline, self-made value and the body.</p>
+  </div>
+
+  <h3>Full aspect list</h3>
+  <p class="small muted">Orbs: conjunction and opposition 8°, trine and square 7°, sextile 5°, quincunx 3°, minor aspects 1–2°. Points and asteroids use tighter orbs. A = applying, S = separating.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Aspect</th><th>Orb</th><th>What it adds</th></tr></thead>
+    <tbody>
+      <tr><td>☉ ☌ ☿ Sun conjunct Mercury</td><td>1°08′ S</td><td>Mind and identity fused; authority of voice</td></tr>
+      <tr><td>☉ ⚹ ♂ Sun sextile Mars</td><td>3°52′ S</td><td>Will backed by stamina</td></tr>
+      <tr><td>☉ △ Asc Sun trine Ascendant</td><td>4°57′</td><td>Inner and outer self agree</td></tr>
+      <tr><td>☽ ☌ MC Moon conjunct Midheaven</td><td>4°28′ S</td><td>Feelings visible; public role with emotional weight</td></tr>
+      <tr><td>☽ △ ♄ Moon trine Saturn</td><td>3°44′ S</td><td>Reception; emotional steadiness</td></tr>
+      <tr><td>☽ □ ♂ Moon square Mars</td><td>3°56′ A (out of sign)</td><td>Emotional intensity, quick protective reactions</td></tr>
+      <tr><td>☽ △ ♃ Moon trine Jupiter</td><td>4°02′ A (out of sign)</td><td>Generosity, emotional resilience</td></tr>
+      <tr><td>☽ ☌ ♆ Moon conjunct Neptune</td><td>6°40′ A (out of sign)</td><td>Sensitivity, imagination, porous moods</td></tr>
+      <tr><td>☽ semisquare ♇</td><td>0°06′</td><td>Intensity beneath control</td></tr>
+      <tr><td>☿ ⚹ ♂ Mercury sextile Mars</td><td>5°00′ S</td><td>Incisive, decisive thinking</td></tr>
+      <tr><td>☿ △ Asc Mercury trine Ascendant</td><td>3°49′</td><td>Articulate presence</td></tr>
+      <tr><td>☿ biquintile ♃</td><td>1°07′</td><td>Talent with language and ideas</td></tr>
+      <tr><td>☿ novile ♅</td><td>1°00′</td><td>Flashes of insight</td></tr>
+      <tr><td>♀ □ ♄ Venus square Saturn</td><td>2°32′ A</td><td>Serious love, disciplined art; mutual reception</td></tr>
+      <tr><td>♀ ☌ ♅ Venus conjunct Uranus</td><td>3°49′ S</td><td>Original beauty, freedom in love</td></tr>
+      <tr><td>♀ ⚹ ⚷ Venus sextile Chiron</td><td>0°12′ S</td><td>Beauty as healing</td></tr>
+      <tr><td>♀ □ ⚴ Venus square Pallas</td><td>1°19′ S</td><td>Strategy inside creativity</td></tr>
+      <tr><td>♀ ☌ ⚶ Venus conjunct Vesta</td><td>2°11′ A</td><td>Devotion to craft</td></tr>
+      <tr><td>♂ ⚻ ♃ Mars quincunx Jupiter</td><td>0°06′ A</td><td>Drive and expansion need constant adjustment</td></tr>
+      <tr><td>♂ □ ♆ Mars square Neptune</td><td>2°44′ A</td><td>Action vs ideal; energy follows meaning</td></tr>
+      <tr><td>♂ □ ⚸ Mars square Lilith</td><td>1°04′ A</td><td>Will not be controlled</td></tr>
+      <tr><td>♂ △ ⚵ Mars trine Juno</td><td>1°50′ A</td><td>Desire and commitment aligned</td></tr>
+      <tr><td>♃ △ ♆ Jupiter trine Neptune</td><td>2°37′ S</td><td>Imagination, spiritual generosity</td></tr>
+      <tr><td>♃ ☌ ♄ Jupiter conjunct Saturn</td><td>7°46′ A (out of sign)</td><td>Echo of the 2000 Great Conjunction</td></tr>
+      <tr><td>♄ △ MC Saturn trine Midheaven</td><td>0°44′ A</td><td>Self-made career, long game pays</td></tr>
+      <tr><td>♄ □ ♅ Saturn square Uranus</td><td>6°20′ A</td><td>Generational: structure vs change</td></tr>
+      <tr><td>♄ □ ⚶ Saturn square Vesta</td><td>0°22′ A</td><td>Exacting standards for sacred work</td></tr>
+      <tr><td>♄ ☍ ⚴ Saturn opposite Pallas</td><td>3°51′</td><td>Strategy tested by limits</td></tr>
+      <tr><td>♅ ⚹ ♇ Uranus sextile Pluto</td><td>4°50′ S</td><td>Generational reinvention</td></tr>
+      <tr><td>♆ ☌ ⚸ Neptune conjunct Lilith</td><td>1°39′ A</td><td>Elusive, magnetic public image</td></tr>
+      <tr><td>♆ septile ♇</td><td>0°08′</td><td>Fated sense of vision and depth</td></tr>
+      <tr><td>♇ ☌ ⚳ Pluto conjunct Ceres</td><td>1°07′ S</td><td>Nurture, loss and regeneration</td></tr>
+      <tr><td>♇ ⚻ Asc Pluto quincunx Ascendant</td><td>2°20′ S</td><td>Constant recalibration of self-presentation</td></tr>
+      <tr><td>☊ ⚹ Asc Node sextile Ascendant</td><td>4°12′ S</td><td>Growth path supports the self</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Declination</h3>
+  <ul class="tight">
+    <li><b>Mercury out of bounds</b> (24°58′S).</li>
+    <li><b>Venus parallel Uranus</b> (0°12′), confirming the conjunction.</li>
+    <li><b>Mars parallel Juno</b> (0°03′), the tightest declination link in the chart.</li>
+    <li><b>Moon parallel the Midheaven</b> (0°20′), confirming the conjunction.</li>
+    <li><b>Sun and Moon contraparallel the North Node</b>: the luminaries are formally tied to the nodal axis.</li>
+  </ul>
+</section>
+
+<!-- ============ BALANCE ============ -->
+<section id="balance">
+  <div class="eyebrow">Distribution</div>
+  <h2>Elements, modalities and hemispheres</h2>
+  <div class="grid2">
+    <div>
+      <h3>Elements</h3>
+      <p class="small muted">The seven traditional planets plus the Ascendant and Midheaven, with modern planets in parentheses.</p>
+      <div class="balrow"><span>Earth</span><div class="bar"><i style="width:67%;background:var(--earth)"></i></div><span>6</span></div>
+      <p class="small">Sun, Moon, Mercury, Saturn, Asc, MC</p>
+      <div class="balrow"><span>Air</span><div class="bar"><i style="width:22%;background:var(--air)"></i></div><span>2</span></div>
+      <p class="small">Venus, Jupiter (Uranus, Neptune)</p>
+      <div class="balrow"><span>Water</span><div class="bar"><i style="width:11%;background:var(--water)"></i></div><span>1</span></div>
+      <p class="small">Mars (North Node)</p>
+      <div class="balrow"><span>Fire</span><div class="bar"><i style="width:0%;background:var(--fire)"></i></div><span>0</span></div>
+      <p class="small">None (Pluto, Chiron, Ceres in Sagittarius; Lot of Spirit in Aries)</p>
+      <p>Earth dominance gives patience, realism and the ability to make things real. Missing fire among the personal planets means enthusiasm is built, not spontaneous. Motivation comes from purpose, structure and Mars's deep fuel rather than excitement. The fire in this chart lives in the Lot of Spirit (Aries) and the outer bodies in Sagittarius. It is reached through intention and meaning, and through people and experiences that supply spark.</p>
+    </div>
+    <div>
+      <h3>Modalities</h3>
+      <p class="small muted">Ten planets plus the Ascendant and Midheaven.</p>
+      <div class="balrow"><span>Fixed</span><div class="bar"><i style="width:50%;background:var(--gold)"></i></div><span>6</span></div>
+      <p class="small">Venus, Mars, Saturn, Uranus, Neptune, Asc</p>
+      <div class="balrow"><span>Cardinal</span><div class="bar"><i style="width:33%;background:var(--teal)"></i></div><span>4</span></div>
+      <p class="small">Sun, Moon, Mercury, MC</p>
+      <div class="balrow"><span>Mutable</span><div class="bar"><i style="width:17%;background:var(--violet)"></i></div><span>2</span></div>
+      <p class="small">Jupiter, Pluto</p>
+      <p>Fixed dominance means staying power, loyalty and resistance to being moved. The cardinal Capricorn core sets direction, and the fixed placements hold it. Flexibility sits almost entirely with Jupiter, which is in detriment, so adapting is the skill that takes the most conscious effort.</p>
+      <h3>Hemispheres and houses</h3>
+      <p>Seven of the ten planets are above the horizon, so this is a public, outward-facing chart. Six of ten are in the eastern half, a slight lean toward self-direction. By Placidus, five planets are angular (Jupiter and Saturn in the 1st; Moon, Uranus and Neptune in the 10th), two succedent and three cadent. Angularity gives the chart visible, effective planets.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RARE ============ -->
+<section id="rare">
+  <div class="eyebrow">What makes this chart unusual</div>
+  <h2>Rare signatures, degrees and stars</h2>
+  <div class="rare">
+    <div class="card"><b>Sun exactly on Kaus Borealis (6°19′ Capricorn).</b> The star and the Sun share the same arc-minute. Exact fixed-star contacts with a luminary are uncommon, and this one ties the identity to the Archer's bow: aim, leadership and ideals with force behind them.</div>
+    <div class="card"><b>Both prenatal lunations were eclipses.</b> The solar eclipse of 25 December 2000 fell 2°05′ from the Sun. The total lunar eclipse of 16 July 2000, the longest since 1859 at 106 minutes of totality, fell 0°17′ from the Midheaven. Eclipse-framed births are uncommon, and here both point to vocation.</div>
+    <div class="card"><b>Mercury out of bounds.</b> At 24°58′ south, Mercury is beyond the Sun's furthest reach. That gives an independent, self-taught and boundary-crossing mind.</div>
+    <div class="card"><b>Mars triply dignified.</b> Scorpio, its own term and its own face all at once. It is the strongest planet in the chart and its own final dispositor.</div>
+    <div class="card"><b>Chart ruler in mutual reception with the chart's dominant planet.</b> Venus and Saturn exchange domiciles while in aspect. That is the strongest form of reception, and it links the chart ruler to the planet ruling seven factors.</div>
+    <div class="card"><b>Sun in its joy.</b> The 9th house in both house systems. Mars is also in its joy (the 6th) by Placidus.</div>
+    <div class="card"><b>Moon at the Midheaven, void of course by sign.</b> Late Capricorn, three hours before entering Aquarius, conjunct the MC and the lunar eclipse degree.</div>
+    <div class="card"><b>Chiron on Rasalhague (0°24′).</b> The healer centaur on the head of Ophiuchus, the healer's constellation, and in exact sextile to the chart ruler (0°12′).</div>
+    <div class="card"><b>Born in the year of the 2000 Great Conjunction.</b> Jupiter and Saturn met at 22°43′ Taurus on 28 May 2000. Here they are retrograde and closing back in the 1st house, and the chart ruler squares the conjunction degree within 28′.</div>
+    <div class="card"><b>Several near-exact contacts.</b> Mars ⚻ Jupiter 0°06′, Moon semisquare Pluto 0°06′, Neptune septile Pluto 0°08′, Mercury semisquare Venus 0°11′, Venus ⚹ Chiron 0°12′, Saturn □ Vesta 0°22′, Saturn △ MC 0°44′, and Mars ∥ Juno 0°03′ in declination.</div>
+    <div class="card"><b>No traditional planet in fire</b>, with an earth-and-fixed majority. That makes for a rare combination of steadiness and drive that has to be built from purpose.</div>
+  </div>
+
+  <h3>Fixed stars in conjunction (within 1°30′)</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Point</th><th>Star</th><th>Orb</th><th>Traditional meaning</th></tr></thead>
+    <tbody>
+      <tr><td>Sun</td><td>Kaus Borealis</td><td>0°00′</td><td>The Archer's bow; aim, leadership, ideals pursued with force</td></tr>
+      <tr><td>Mercury</td><td>Facies</td><td>0°52′</td><td>A star cluster in the Archer's face; sharp focus and vision; tradition also warns of tunnel vision</td></tr>
+      <tr><td>Venus</td><td>Nashira</td><td>0°28′</td><td>"Bearer of good news"; success after difficulty</td></tr>
+      <tr><td>Venus</td><td>Sadalsuud / Deneb Algedi</td><td>1°08′ / 1°17′</td><td>"Luck of lucks"; a lawgiver's justice and integrity</td></tr>
+      <tr><td>Mars</td><td>Princeps</td><td>0°43′</td><td>A studious, penetrating, research-minded intelligence</td></tr>
+      <tr><td>Saturn</td><td>Algol</td><td>1°23′</td><td>Raw primal intensity to be mastered</td></tr>
+      <tr><td>Chiron</td><td>Rasalhague</td><td>0°24′</td><td>The healer; knowledge of remedies</td></tr>
+      <tr><td>Neptune</td><td>Dabih</td><td>1°08′</td><td>Reserve, caution, earned position</td></tr>
+      <tr><td>North Node</td><td>Sirius</td><td>1°22′</td><td>Brilliance, ambition, the "scorching" star</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Sabian symbols of the key degrees</h3>
+  <p class="small muted">Rudhyar's wording. The degree is rounded up: 6°19′ is read as the 7th degree.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Point</th><th>Degree</th><th>Symbol</th></tr></thead>
+    <tbody>
+      <tr><td>Sun</td><td>7° Capricorn</td><td>A veiled prophet speaks, seized by the power of a god</td></tr>
+      <tr><td>Moon</td><td>29° Capricorn</td><td>A woman reading tea leaves</td></tr>
+      <tr><td>Mercury</td><td>8° Capricorn</td><td>Birds in the house singing happily</td></tr>
+      <tr><td>Venus</td><td>23° Aquarius</td><td>A big bear sitting down and waving all its paws</td></tr>
+      <tr><td>Mars</td><td>3° Scorpio</td><td>A house-raising party in a small village enlists the neighbors' cooperation</td></tr>
+      <tr><td>Jupiter</td><td>3° Gemini</td><td>The garden of the Tuileries in Paris</td></tr>
+      <tr><td>Saturn</td><td>25° Taurus</td><td>A vast public park</td></tr>
+      <tr><td>Ascendant</td><td>12° Taurus</td><td>Window-shoppers strolling on a busy street</td></tr>
+      <tr><td>Midheaven</td><td>25° Capricorn</td><td>An Oriental rug dealer</td></tr>
+      <tr><td>North Node</td><td>16° Cancer</td><td>A man studying a mandala in front of him, with the help of a very ancient book</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ THEMES ============ -->
+<section id="themes">
+  <div class="eyebrow">What it means</div>
+  <h2>Strengths, challenges, gifts and the rest</h2>
+
+  <div class="grid2">
+    <div class="card"><h3>Strengths</h3><ul class="tight">
+      <li><b>The long game.</b> Saturn angular and dignified, trine the MC. Effort compounds into reputation.</li>
+      <li><b>Endurance and focus.</b> Mars in Scorpio, triply dignified, does not quit and works best on hard things.</li>
+      <li><b>Strategic intelligence.</b> Capricorn Mercury, Pallas in the T-square, Mars sextile Mercury.</li>
+      <li><b>Taste with standards.</b> Venus–Saturn reception: an aesthetic that is original and built to last.</li>
+      <li><b>Credibility.</b> The Sun in its joy, trine the Ascendant. People believe you because inner and outer agree.</li>
+      <li><b>Originality.</b> Mercury out of bounds and Venus–Uranus.</li>
+    </ul></div>
+    <div class="card"><h3>Challenges</h3><ul class="tight">
+      <li><b>The inner critic.</b> Saturn retrograde in the 1st squares Venus, so standards for yourself and your work can turn punishing.</li>
+      <li><b>Reserve that reads as distance.</b> Moon in detriment, void by sign. Needs get handled privately, and others may not know how to reach you.</li>
+      <li><b>Scatter.</b> Jupiter in Gemini in detriment, exactly quincunx Mars: too many open doors at once.</li>
+      <li><b>Held anger.</b> Mars in Scorpio contrary to sect builds pressure and then cuts decisively.</li>
+      <li><b>Identity tied to output.</b> The peregrine Sun depends on its ruler Saturn, so worth can feel conditional on achievement.</li>
+      <li><b>Freedom versus commitment.</b> Venus–Uranus pulls against Venus–Saturn.</li>
+      <li><b>Energy follows meaning.</b> Mars square Neptune: drive drops when the work feels pointless.</li>
+    </ul></div>
+  </div>
+
+  <h3>Gifts</h3>
+  <p>The defining gift is <b>creative-technical fusion</b>: making something new that is also well built. That comes from Venus–Uranus in the reception with Saturn, Mercury novile Uranus, and the talent aspects in the quintile family (Mercury biquintile Jupiter, Venus biquintile the North Node, Chiron quintile Juno, Lilith quintile Pallas). The second gift is <b>translation</b>. The Sun–Mercury conjunction in the 9th can take a complicated system and make it teachable. The third is <b>healing through beauty</b>: Venus exactly sextile Chiron, with Chiron on the healer's star. The fourth is <b>building community</b>. Saturn in the 1st carries the Sabian "vast public park", Mars carries "a house-raising party" and Venus sits in the 11th. The chart likes to build structures that other people gather in.</p>
+
+  <h3>Intuition</h3>
+  <p>This is not a diffuse, water-sign kind of intuition. Mars is the only traditional planet in water. The intuition is <b>pattern-based and investigative</b>. Mars in Scorpio reads motive and power. Pluto and Chiron in the 8th read what is hidden. The Moon's Sabian ("a woman reading tea leaves") describes reading meaning from small, ordinary traces. The Sun's Sabian ("a veiled prophet") describes insight that arrives with conviction. The Moon applies to Neptune after its ingress, and Jupiter trines Neptune, which adds imagination and dream-life. Neptune and Lilith at the top of the chart mean intuition often concerns the public, the audience and the cultural mood. It works best when trusted as data, and gets worse when over-analyzed by the combust Mercury.</p>
+
+  <h3>Beauty and presence</h3>
+  <p>Taurus rising ruled by Venus is one of the classic signatures of physical beauty and sensual presence. Saturn in the 1st adds structure, gravity and bearing. Saturnine beauty is the kind that tends to grow with age rather than fade. Jupiter in the 1st (Placidus) adds size and warmth. The chart ruler conjunct Uranus makes the beauty distinctive rather than generic, with style that runs ahead of the room. Mars in Scorpio on the Descendant side gives magnetic intensity in one-to-one encounters. The Moon at the Midheaven makes the presence noticed in public. Overall the beauty is grounded and striking at once, calm on the surface with heat underneath.</p>
+
+  <h3>Love and relationships</h3>
+  <p>Venus in Aquarius wants friendship first, intellectual chemistry, freedom, and a partner who is a little unusual. Saturn's reception makes love slow to trust and serious once given. Loyalty is real, and so is a fear of rejection that can show up as testing or holding back. The Scorpio Descendant and its triply dignified ruler bring intensity, depth, privacy and power dynamics. Partners tend to be strong-willed, and relationships either go deep or do not happen. Pallas in the 7th favors a partner who is also a collaborator. Juno in Pisces trine Mars (with an exact parallel) shows desire and commitment aligned around devotion and compassion. The Lot of Eros in Pisces in the 11th says desire grows out of shared ideals and friendship.</p>
+  <p>The central tension is wanting depth (Scorpio, Saturn) and freedom (Uranus) at the same time. The reception resolves it: a committed relationship that leaves room for independence and growth, with a partner who respects the work.</p>
+
+  <h3>Career and calling</h3>
+  <p>The Capricorn Midheaven, ruled by a dignified Saturn in the 1st and trine to it, describes a self-made career built over time toward recognized authority. By whole sign the 10th is Aquarius, holding the chart ruler, Uranus and Neptune. The vocation is creative, technology-forward, imaginative and aimed at an audience. Music, design, media and innovative creative work are all classic significations of this combination. The 9th-house Sun and Mercury add teaching, publishing, knowledge-based work and travel. Mars in the 6th is the craftsman's engine: systems, process and training. Mercury rules the 2nd house and the Lot of Fortune, so income follows ideas, information and communication. The best expression joins these: <b>building original, carefully made work, sharing it with a community, and becoming the authority who teaches how it is done.</b></p>
+</section>
+
+<!-- ============ TIMING ============ -->
+<section id="timing">
+  <div class="eyebrow">Now and next</div>
+  <h2>Timing: what the chart is moving through</h2>
+  <div class="timeline">
+    <div class="t"><div class="when">27 Dec 2025 – 26 Dec 2026 · age 25</div><p><b>Annual profection to the 2nd house (Gemini); lord of the year Mercury.</b> The year centers on money, resources, values, and turning ideas into income, with Mercury in the 9th as the time lord.</p></div>
+    <div class="t"><div class="when">From 27 Dec 2026 · age 26</div><p><b>Profection to the 3rd house (Cancer); lord of the year the Moon.</b> This activates the North Node. Expect a year about voice, writing, siblings, local life, daily rhythm and emotional honesty. The Moon as time lord is at the Midheaven, so emotional and public life come forward together.</p></div>
+    <div class="t"><div class="when">10 Jun 2026 · 25 Dec 2026 · 27 Mar 2027</div><p><b>Transiting Uranus conjunct natal Jupiter and the Lot of Fortune</b> (2°33′–3°28′ Gemini). This brings sudden openings, new directions in belief and income, unexpected luck, and a break from routine. The second exact pass falls two days before the 26th birthday.</p></div>
+    <div class="t"><div class="when">Mar 2026 – Dec 2027</div><p><b>Transiting Pluto conjunct natal Neptune</b> (5°11′ Aquarius, 10th), exact five times. This is a deep reworking of vocational ideals. Old images of what the career should look like dissolve, and a more powerful vision takes their place.</p></div>
+    <div class="t"><div class="when">Oct 2026 · Feb 2027 · Jun 2027</div><p><b>Transiting Jupiter in Leo opposes natal Venus.</b> Jupiter moves through the empty leg of the fixed T-square and activates its release point: creative output, visibility, romance and pleasure.</p></div>
+    <div class="t"><div class="when">Jun 2027 – Mar 2029</div><p><b>Transiting Neptune in Aries squares the Sun and Mercury.</b> Identity softens. It is a period for spiritual and creative exploration, and one that calls for discernment about plans, people and agreements.</p></div>
+    <div class="t"><div class="when">Aug 2028 · Apr 2029</div><p><b>Transiting Saturn crosses the Ascendant.</b> A new cycle of self-definition and responsibility begins, with the body, presence and personal direction restructured.</p></div>
+    <div class="t"><div class="when">23 Aug 2029 · 24 Sep 2029 · 22 Apr 2030</div><p><b>Saturn return</b> (24°47′ Taurus). In a chart where Saturn rules most of the factors, the return is the major threshold: the moment the self-built structure is tested and confirmed as one's own.</p></div>
+  </div>
+</section>
+
+<!-- ============ CONFUSIONS ============ -->
+<section id="confusions">
+  <div class="eyebrow">Clearing things up</div>
+  <h2>Why other charts and posts can disagree</h2>
+  <div class="grid2">
+    <div class="card"><h3>"You're actually a Sagittarius"</h3><p>That claim comes from sidereal astrology or from astronomy. On 27 December 2000 the Sun was physically in front of the constellation Sagittarius. In the sidereal zodiac (Lahiri) it was at 12°27′ Sagittarius, with the Moon at 4°38′ Capricorn and Aries rising. Tropical astrology, used here and by nearly all Western astrologers, ties signs to the seasons. The Sun had just passed the winter solstice, which defines 0° Capricorn. Both are coherent systems. They should not be mixed, and neither "corrects" the other. (The "13th sign Ophiuchus" covers the late November to mid-December span, not this date.)</p></div>
+    <div class="card"><h3>Houses that move between apps</h3><p>Four planets change house depending on the system. The Moon is in the 10th (Placidus) or 9th (whole sign). Venus is in the 11th or 10th. Mars is in the 6th or 7th. Jupiter is in the 1st or 2nd. Most apps default to Placidus, while many traditional astrologers on social media use whole sign. This site gives both, and the readings above integrate both.</p></div>
+    <div class="card"><h3>Node and Lilith variants</h3><p>The true node is at 15°28′ and the mean node at 15°55′ Cancer, so the reading is the same. Lilith shows up at 3°32′ Aquarius (mean), 7°03′ Aquarius (true or osculating), or somewhere else entirely when an app shows the asteroid Lilith (1181), which is a different body. All the Black Moon versions are conjunct Neptune in the 10th.</p></div>
+    <div class="card"><h3>Birth-time sensitivity</h3><p>The Ascendant moves about 1° every 4 minutes. Taurus rises for births between roughly 12:55 and 2:20 PM, so Taurus rising is secure. The Midheaven stays in Capricorn for births before about 1:49 PM. The Moon stays in Capricorn until 4:26 PM. If the recorded time was rounded, the planets' houses near cusps could shift slightly. The signs will not.</p></div>
+  </div>
+</section>
+
+<!-- ============ METHOD ============ -->
+<section id="method">
+  <div class="eyebrow">Method</div>
+  <h2>How this chart was calculated</h2>
+  <ul class="tight small">
+    <li>Swiss Ephemeris 2.10 with the full planetary, lunar and asteroid files. Tropical zodiac, geocentric, apparent positions.</li>
+    <li>Birth time 1:24 PM Eastern Standard Time (UT−5; daylight saving does not apply in December) = 18:24 UT. Location Towson, Maryland: 39°24′N, 76°36′W.</li>
+    <li>Houses: Placidus as primary, with whole sign shown alongside. Nodes: true node primary, mean noted. Lilith: mean primary, true noted.</li>
+    <li>Essential dignity: domicile, exaltation, Dorothean triplicities, Egyptian terms, Chaldean faces. Sect and lots per Hellenistic practice. Lot of Fortune and Spirit use day-chart formulas.</li>
+    <li>Fixed stars from the Swiss Ephemeris catalog, precessed to the birth date. Sabian symbols per Rudhyar, degree rounded up.</li>
+    <li>Prenatal eclipses and future transit dates computed directly from the ephemeris. The calculation script is in this repository under <code>scripts/compute_chart.py</code>.</li>
+  </ul>
+</section>
+</main>
+
+<footer>Natal chart analysis · calculated with Swiss Ephemeris · interpretation grounded in Hellenistic, medieval and modern Western tradition.</footer>
+
+<script>
+(function(){
+  const NS="http://www.w3.org/2000/svg";
+  const svg=document.getElementById("wheel");
+  const C=300, R1=272, R2=234, R3=192, R4=112;
+  const ASC=41.2667, MC=294.0347;
+  const cusps=[41.2667,70.4667,92.6333,114.0347,139.25,174.1833,221.2667,250.4667,272.6333,294.0347,319.25,354.1833];
+  const signs=["♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓"];
+  const elemCol=["#d98763","#b79a6a","#8fb6d8","#6e9fc4"];
+  const P=[
+    ["☉","Sun",276.318],["☽","Moon",298.514],["☿","Mercury",277.449],["♀","Venus",322.255],
+    ["♂","Mars",212.454],["♃","Jupiter",62.556],["♄","Saturn",54.788],["♅","Uranus",318.449],
+    ["♆","Neptune",305.180],["♇","Pluto",253.616],["☊","North Node",105.468],["⚷","Chiron",262.055],["⚸","Lilith",303.529]
+  ];
+  // ecliptic longitude -> screen angle (Asc on the left, counterclockwise)
+  const ang=l=>(180+(l-ASC))*Math.PI/180;
+  const xy=(l,r)=>[C+r*Math.cos(ang(l)), C-r*Math.sin(ang(l))];
+  const el=(t,a,parent=svg)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);parent.appendChild(e);return e};
+  const txt=(x,y,s,a)=>{const t=el("text",Object.assign({x,y,"text-anchor":"middle","dominant-baseline":"central"},a));t.textContent=s;return t};
+  el("circle",{cx:C,cy:C,r:R1,fill:"#12151f",stroke:"#2c3246"});
+  el("circle",{cx:C,cy:C,r:R2,fill:"#0f121b",stroke:"#2c3246"});
+  el("circle",{cx:C,cy:C,r:R3,fill:"none",stroke:"#2c3246"});
+  el("circle",{cx:C,cy:C,r:R4,fill:"#0c0e16",stroke:"#2c3246"});
+  for(let i=0;i<12;i++){
+    const l=i*30; const [x1,y1]=xy(l,R2),[x2,y2]=xy(l,R1);
+    el("line",{x1,y1,x2,y2,stroke:"#2c3246"});
+    for(let d=5;d<30;d+=5){const [a,b]=xy(l+d,R2),[c,e]=xy(l+d,R2+(d%10?5:8));el("line",{x1:a,y1:b,x2:c,y2:e,stroke:"#3a4058"})}
+    const [tx,ty]=xy(l+15,(R1+R2)/2);
+    txt(tx,ty,signs[i]+"︎",{fill:elemCol[i%4],"font-size":22,"font-family":"Segoe UI Symbol,Noto Sans Symbols 2,Apple Symbols,DejaVu Sans,sans-serif"});
+  }
+  cusps.forEach((c,i)=>{
+    const angle=(i%3===0);
+    const [x1,y1]=xy(c,R4),[x2,y2]=xy(c,angle?R1+6:R2);
+    el("line",{x1,y1,x2,y2,stroke:angle?"#d2ad62":"#3d4560","stroke-width":angle?1.6:1});
+    const next=cusps[(i+1)%12]; const mid=c+(((next-c)+360)%360)/2;
+    const [hx,hy]=xy(mid,R4+14); txt(hx,hy,String(i+1),{fill:"#6d6a7a","font-size":11,"font-family":"sans-serif"});
+  });
+  [["AC",ASC],["MC",MC],["DC",ASC+180],["IC",MC+180]].forEach(([n,l])=>{const [x,y]=xy(l,R1+14);if(x>8&&x<592&&y>8&&y<592)txt(x,y,n,{fill:"#d2ad62","font-size":11,"font-weight":"600","font-family":"sans-serif"})});
+  // spread planets to avoid overlap
+  const sorted=P.map(p=>({g:p[0],n:p[1],l:p[2],d:p[2]})).sort((a,b)=>a.l-b.l);
+  for(let it=0;it<60;it++){for(let i=0;i<sorted.length;i++){const a=sorted[i],b=sorted[(i+1)%sorted.length];let gap=((b.d-a.d)+360)%360;if(gap<9){const push=(9-gap)/2;a.d-=push;b.d+=push}}}
+  // aspects
+  const asp=[[0,null],[60,"#73bdb1"],[90,"#d48a8a"],[120,"#73bdb1"],[150,"#d2ad62"],[180,"#d48a8a"]];
+  const orb={0:8,60:5,90:7,120:7,150:3,180:8};
+  const main=P.slice(0,10);
+  for(let i=0;i<main.length;i++)for(let j=i+1;j<main.length;j++){
+    let d=Math.abs(main[i][2]-main[j][2]);d=Math.min(d,360-d);
+    for(const [a,col] of asp){if(col&&Math.abs(d-a)<=orb[a]){const [x1,y1]=xy(main[i][2],R4),[x2,y2]=xy(main[j][2],R4);el("line",{x1,y1,x2,y2,stroke:col,"stroke-width":1.1,opacity:.75})}}
+  }
+  sorted.forEach(p=>{
+    const [mx,my]=xy(p.l,R2),[mx2,my2]=xy(p.l,R2-6);el("line",{x1:mx,y1:my,x2:mx2,y2:my2,stroke:"#d2ad62"});
+    const [gx,gy]=xy(p.d,R3+22);
+    const g=txt(gx,gy,p.g+"︎",{fill:"#ece7dc","font-size":19,"font-family":"Segoe UI Symbol,Noto Sans Symbols 2,Apple Symbols,DejaVu Sans,sans-serif"});
+    const t=document.createElementNS(NS,"title");t.textContent=p.n+" "+Math.floor(p.l%30)+"°"+String(Math.floor((p.l%1)*60)).padStart(2,"0")+"′ "+["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"][Math.floor(p.l/30)];g.appendChild(t);
+    const [dx,dy]=xy(p.d,R3-4);txt(dx,dy,Math.floor(p.l%30)+"°",{fill:"#8a8797","font-size":10,"font-family":"sans-serif"});
+  });
+})();
+</script>
+</body>
+</html>
