@@ -277,7 +277,9 @@ td.n{white-space:nowrap}
 #wheel.drawn .asp{animation:draw 1.4s var(--ease) forwards;animation-delay:var(--d)}
 @keyframes draw{to{stroke-dashoffset:0}}
 #wheel .asp.h{stroke:var(--rose)}#wheel .asp.e{stroke:var(--teal)}#wheel .asp.q{stroke:var(--violet)}#wheel .asp.n0{stroke:var(--accent2)}
-#wheel .pl{cursor:pointer;opacity:0}
+#wheel .pl{cursor:pointer;opacity:0;transform-box:fill-box;transform-origin:center;outline:none}
+#wheel .pl:focus-visible .disc{stroke:var(--accent);stroke-width:2}
+.hdial .sl{outline:none}.hdial .sl:focus-visible path{fill:var(--accent-soft)}
 #wheel.drawn .pl{animation:pop .7s var(--ease) forwards;animation-delay:var(--d)}
 @keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
 #wheel .pl .disc{fill:var(--solid);stroke:var(--line2);transition:stroke .25s,fill .25s}
