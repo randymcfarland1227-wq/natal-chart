@@ -228,7 +228,7 @@ em{color:var(--ink)}
 .key .ic{grid-row:span 2;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--pc,var(--sec)) 22%,transparent);color:var(--pc,var(--sec));align-self:center}
 .key .ic svg{width:22px;height:22px}
 .key b{font:650 17px/1.25 var(--serif);color:var(--ink);align-self:end}
-.key span{font-size:13.5px;color:var(--ink2);line-height:1.5;align-self:start}
+.key>span,.key div>span:not(.term){font-size:13.5px;color:var(--ink2);line-height:1.5;align-self:start}
 .key:before{content:"";position:absolute;right:-22px;top:-22px;width:92px;height:92px;border-radius:50%;border:1px dashed color-mix(in srgb,var(--pc,var(--sec)) 35%,transparent);z-index:-1;animation:spin 40s linear infinite}
 
 /* ---------- chips ---------- */
