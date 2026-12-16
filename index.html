@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="venus">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -8,203 +8,358 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'unsafe-inline'; img-src data:">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;
- --bg:#0b0d13;--bg2:#10131b;--panel:#141822;--panel2:#191e2a;--line:#242a38;--line2:#2f3647;
- --ink:#ebe6db;--ink2:#b8b3a7;--muted:#878595;
- --gold:#cfa95f;--gold-soft:rgba(207,169,95,.12);--teal:#78bfb2;--rose:#d98f8f;--violet:#a89be0;--blue:#86afd6;
- --earth:#b99c6b;--air:#8fb6d8;--water:#6f9fc6;--fire:#dc8a64;
- --serif:"Cormorant Garamond","Iowan Old Style",Palatino,Georgia,serif;
- --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
- --glyph:"Segoe UI Symbol","Noto Sans Symbols 2","Noto Sans Symbols","Apple Symbols","DejaVu Sans",sans-serif;
- --r:14px}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=Noto+Sans+Symbols+2&display=swap">
+<style>:root,[data-theme="venus"]{color-scheme:dark;
+ --bg:#120b16;--bg2:#1a1120;--bg3:#211628;--panel:rgba(40,26,46,.62);--panel2:rgba(52,34,58,.7);--solid:#20152a;
+ --line:rgba(242,205,186,.11);--line2:rgba(242,205,186,.2);
+ --ink:#f8ede7;--ink2:#d2bfc4;--muted:#9a8692;
+ --accent:#ebb59c;--accent2:#f3d5a5;--blush:#dc96a8;--sage:#a9c6a1;--teal:#8ccabf;--violet:#b9a5ea;--rose:#e48d97;
+ --glow:rgba(235,181,156,.35);--accent-soft:rgba(235,181,156,.12);
+ --grad:linear-gradient(120deg,#f3d5a5 0%,#ebb59c 45%,#dc96a8 100%);
+ --earth:#c9a87a;--air:#9cc1e0;--water:#86a9d8;--fire:#ec9a72;
+ --neb1:rgba(220,150,168,.18);--neb2:rgba(140,110,220,.14);--neb3:rgba(243,213,165,.08);
+ --star:#fff4ec;--hero-text:#fff6f0}
+[data-theme="pearl"]{color-scheme:light;
+ --bg:#f7f0ea;--bg2:#fbf6f1;--bg3:#f1e7df;--panel:rgba(255,252,249,.82);--panel2:rgba(255,248,243,.95);--solid:#fffaf6;
+ --line:rgba(90,50,60,.1);--line2:rgba(90,50,60,.18);
+ --ink:#2a1b26;--ink2:#5d4855;--muted:#8d7783;
+ --accent:#b86d67;--accent2:#a4793f;--blush:#c0697f;--sage:#5f8a5c;--teal:#3f8a80;--violet:#7a62b8;--rose:#c1515f;
+ --glow:rgba(184,109,103,.25);--accent-soft:rgba(184,109,103,.1);
+ --grad:linear-gradient(120deg,#a4793f 0%,#b86d67 50%,#c0697f 100%);
+ --earth:#9a7440;--air:#4f87b5;--water:#3f6fae;--fire:#c86a3f;
+ --neb1:rgba(192,105,127,.14);--neb2:rgba(122,98,184,.1);--neb3:rgba(164,121,63,.1);
+ --star:#7a5a6a;--hero-text:#2a1b26}
+[data-theme="stone"]{color-scheme:dark;
+ --bg:#0c0f12;--bg2:#12161a;--bg3:#181d22;--panel:rgba(28,34,40,.7);--panel2:rgba(36,43,50,.78);--solid:#161b20;
+ --line:rgba(210,220,215,.1);--line2:rgba(210,220,215,.18);
+ --ink:#ece9e2;--ink2:#bdbab2;--muted:#878b8c;
+ --accent:#cdb488;--accent2:#e5d3ac;--blush:#c58086;--sage:#9fbba4;--teal:#88bdb3;--violet:#a9a3d6;--rose:#d4838a;
+ --glow:rgba(205,180,136,.3);--accent-soft:rgba(205,180,136,.1);
+ --grad:linear-gradient(120deg,#e5d3ac 0%,#cdb488 55%,#9fbba4 100%);
+ --earth:#c4a879;--air:#9fbfd8;--water:#7d9fc9;--fire:#d99068;
+ --neb1:rgba(159,187,164,.1);--neb2:rgba(120,140,170,.12);--neb3:rgba(229,211,172,.07);
+ --star:#eef2f0;--hero-text:#f4f2ec}
+:root{--serif:"Cormorant Garamond","Iowan Old Style",Palatino,Georgia,serif;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--sym:"Noto Sans Symbols 2","Segoe UI Symbol","Apple Symbols",sans-serif;--r:18px;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 var(--sans);
- background-image:radial-gradient(1200px 600px at 15% -10%,#1a1f30 0%,transparent 60%),radial-gradient(900px 500px at 110% 10%,#161a28 0%,transparent 55%)}
-a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}
-.g{font-family:var(--glyph);font-variant-emoji:text}
-/* header */
-.top{max-width:1120px;margin:0 auto;padding:40px 22px 18px;display:flex;gap:28px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
-.top h1{font:500 clamp(34px,5vw,50px)/1.05 var(--serif);margin:6px 0 8px;letter-spacing:-.005em}
-.eyebrow{font:600 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
-.birth{font-size:13px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:4px 16px}
-.birth b{color:var(--ink);font-weight:500}
-.big3{display:flex;gap:10px}
-.b3{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:112px}
-.b3 .l{font:600 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.b3 .s{font:600 21px/1.25 var(--serif);margin-top:4px}
-.b3 .d{font-size:12px;color:var(--ink2)}
-/* tabs */
-nav.tabs{position:sticky;top:0;z-index:20;background:rgba(11,13,19,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav.tabs .in{max-width:1120px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;padding:0 14px;scrollbar-width:none}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.72 var(--sans);transition:background .5s,color .3s;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 600px at 8% 0%,var(--neb1),transparent 60%),radial-gradient(800px 600px at 100% 30%,var(--neb2),transparent 60%),radial-gradient(700px 500px at 40% 100%,var(--neb3),transparent 60%)}
+a{color:var(--accent);text-decoration:none;text-underline-offset:3px}a:hover{text-decoration:underline}
+::selection{background:var(--accent);color:var(--bg)}
+svg.gi{width:1.05em;height:1.05em;vertical-align:-.16em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.g,.pg{font-family:var(--sym)}
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:min(640px,92vh);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero:after{content:"";position:absolute;inset:auto 0 0 0;height:160px;background:linear-gradient(transparent,var(--bg));z-index:-1}
+.hero .in{width:100%;max-width:1180px;margin:0 auto;padding:110px 26px 54px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end}
+@media(max-width:900px){.hero .in{grid-template-columns:1fr;padding-top:90px}}
+.eyebrow{font:600 11px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--accent)}
+.hero h1{font:500 clamp(64px,11vw,128px)/.9 var(--serif);margin:16px 0 14px;letter-spacing:-.02em;color:var(--hero-text)}
+.hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic;padding-right:.08em}
+.hero .tag{font:500 clamp(20px,2.4vw,25px)/1.4 var(--serif);color:var(--ink2);max-width:520px;margin:0 0 22px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px}
+.hero .meta span{font-size:12.5px;color:var(--ink2);border:1px solid var(--line2);border-radius:999px;padding:6px 12px;background:var(--panel);backdrop-filter:blur(8px)}
+.big3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.medal{text-align:center;padding:20px 10px 16px;border-radius:22px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:transform .4s var(--ease),border-color .3s}
+.medal:hover{transform:translateY(-4px);border-color:var(--line2)}
+.medal .ring{width:74px;height:74px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;position:relative;color:var(--accent2);background:radial-gradient(circle at 50% 40%,var(--accent-soft),transparent 70%)}
+.medal .ring:before{content:"";position:absolute;inset:0;border-radius:50%;padding:1.5px;background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.medal .ring svg{width:38px;height:38px}
+.medal .l{font:600 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.medal .s{font:600 23px/1.2 var(--serif);margin-top:6px}
+.medal .d{font-size:12px;color:var(--ink2)}
+.themes{position:absolute;top:22px;right:24px;display:flex;gap:8px;align-items:center;z-index:3}
+.themes .lbl{font:600 10px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.themes button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line2);cursor:pointer;padding:0;position:relative;transition:transform .3s var(--ease)}
+.themes button:hover{transform:scale(1.1)}
+.themes button.on{outline:2px solid var(--accent);outline-offset:3px}
+.themes [data-t="venus"]{background:linear-gradient(135deg,#2a1830 50%,#ebb59c 50%)}
+.themes [data-t="pearl"]{background:linear-gradient(135deg,#f7f0ea 50%,#b86d67 50%)}
+.themes [data-t="stone"]{background:linear-gradient(135deg,#12161a 50%,#cdb488 50%)}
+.brand{position:absolute;top:24px;left:26px;font:600 11px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--ink2);display:flex;gap:9px;align-items:center;z-index:3}
+.brand svg{width:18px;height:18px;color:var(--accent)}
+/* ---------- nav ---------- */
+nav.tabs{position:sticky;top:0;z-index:30;padding:10px 0;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border-bottom:1px solid var(--line)}
+nav.tabs .in{max-width:1180px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:0 20px;scrollbar-width:none}
 nav.tabs .in::-webkit-scrollbar{display:none}
-nav.tabs a{font:500 13.5px/1 var(--sans);color:var(--ink2);padding:15px 12px 13px;border-bottom:2px solid transparent;white-space:nowrap;text-decoration:none}
-nav.tabs a:hover{color:var(--ink)}
-nav.tabs a.on{color:var(--ink);border-bottom-color:var(--gold)}
-main{max-width:1120px;margin:0 auto;padding:30px 22px 80px}
-.tab{display:none;animation:fade .25s ease}
-.tab.on{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-/* type */
-h2{font:500 clamp(28px,3.6vw,36px)/1.15 var(--serif);margin:0 0 6px}
-h3{font:600 23px/1.25 var(--serif);margin:28px 0 8px}
-h4{font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:22px 0 8px}
-p{margin:0 0 13px}
-.intro{color:var(--ink2);max-width:760px;margin-bottom:24px;font-size:15px}
-.lead{font:500 21px/1.5 var(--serif);color:var(--ink);max-width:820px}
+nav.tabs a{font:500 13.5px/1 var(--sans);color:var(--ink2);padding:10px 14px;border-radius:999px;white-space:nowrap;text-decoration:none;display:inline-flex;gap:8px;align-items:center;transition:background .25s,color .25s}
+nav.tabs a svg{width:15px;height:15px;opacity:.75}
+nav.tabs a:hover{color:var(--ink);background:var(--accent-soft)}
+nav.tabs a.on{color:var(--bg);background:var(--grad);font-weight:600}
+nav.tabs a.on svg{opacity:1}
+main{max-width:1180px;margin:0 auto;padding:40px 26px 90px}
+.tab{display:none}
+.tab.on{display:block;animation:rise .5s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* ---------- type ---------- */
+h2{font:500 clamp(36px,4.6vw,54px)/1.05 var(--serif);margin:8px 0 10px;letter-spacing:-.01em}
+h3{font:600 26px/1.2 var(--serif);margin:34px 0 10px}
+h4{font:600 11px/1.3 var(--sans);letter-spacing:.17em;text-transform:uppercase;color:var(--accent);margin:24px 0 10px}
+p{margin:0 0 14px}
+.intro{color:var(--ink2);max-width:760px;margin-bottom:26px;font-size:16.5px;line-height:1.65}
+.lead{font:500 23px/1.5 var(--serif);color:var(--ink);max-width:840px}
 .muted{color:var(--muted)}.small{font-size:13px}
 strong{font-weight:600;color:var(--ink)}
-/* layout */
+.tabhead .eyebrow{display:flex;gap:8px;align-items:center}
+.tabhead .eyebrow svg{width:16px;height:16px}
+/* ---------- layout ---------- */
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}
-@media(max-width:880px){.grid2,.grid3,.split{grid-template-columns:1fr}}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px;align-items:start}
+@media(max-width:900px){.grid2,.grid3,.split{grid-template-columns:1fr}}
+.card,.house,.asp,.tw,.why{background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card{border-radius:var(--r);padding:24px 26px;transition:border-color .3s}
+.card:hover{border-color:var(--line2)}
 .card>h3:first-child,.card>h4:first-child{margin-top:0}
-.card+.card{margin-top:14px}
+.card+.card{margin-top:16px}
 .grid2 .card+.card,.grid3 .card+.card{margin-top:0}
-/* chips */
+/* ---------- film ---------- */
+.film{position:relative;border-radius:24px;overflow:hidden;margin:6px 0 28px;aspect-ratio:16/9;background:#0b0710;box-shadow:0 30px 80px -30px var(--glow),0 0 0 1px var(--line2);isolation:isolate}
+[data-theme="pearl"] .film{background:#1c1220}
+.film canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.film .cap{position:absolute;left:0;right:0;bottom:58px;text-align:center;padding:0 8%;pointer-events:none}
+.film .cap .t{font:500 clamp(20px,3vw,34px)/1.2 var(--serif);color:#fff6f0;text-shadow:0 2px 24px rgba(0,0,0,.6);opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s var(--ease)}
+.film .cap .s{font:500 clamp(12px,1.35vw,15px)/1.5 var(--sans);color:rgba(255,240,232,.78);margin-top:6px;opacity:0;transition:opacity .6s .15s}
+.film .cap.on .t{opacity:1;transform:none}.film .cap.on .s{opacity:1}
+.film .bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:12px 16px;background:linear-gradient(transparent,rgba(8,4,10,.72));opacity:.92;transition:opacity .3s}
+.film .bar button{background:none;border:0;color:#fff4ec;cursor:pointer;padding:6px;display:grid;place-items:center;border-radius:50%}
+.film .bar button:hover{background:rgba(255,255,255,.1)}
+.film .bar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.film .prog{flex:1;height:4px;border-radius:3px;background:rgba(255,255,255,.18);cursor:pointer;position:relative}
+.film .prog i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,#f3d5a5,#ebb59c,#dc96a8)}
+.film .time{font:500 11.5px/1 var(--sans);color:rgba(255,240,232,.75);font-variant-numeric:tabular-nums;min-width:74px;text-align:right}
+.film .big{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle,rgba(10,6,12,.15),rgba(10,6,12,.55));border:0;cursor:pointer;transition:opacity .4s;color:#fff}
+.film .big span{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:rgba(255,246,240,.14);backdrop-filter:blur(8px);border:1px solid rgba(255,246,240,.4);transition:transform .3s var(--ease)}
+.film .big:hover span{transform:scale(1.08)}
+.film .big svg{width:30px;height:30px;fill:#fff6f0;margin-left:4px}
+.film .big em{position:absolute;bottom:22%;font:500 15px/1 var(--serif);font-style:italic;color:rgba(255,246,240,.85)}
+.film.playing .big,.film.started .big{opacity:0;pointer-events:none}
+.film .snd.on{color:#f3d5a5}
+/* ---------- takeaways ---------- */
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 30px}
+@media(max-width:820px){.keys{grid-template-columns:1fr}}
+.key{position:relative;border-radius:var(--r);padding:20px 20px 18px;background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:transform .35s var(--ease),border-color .3s}
+.key:hover{transform:translateY(-3px);border-color:var(--line2)}
+.key:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--grad)}
+.key .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent2);margin-bottom:12px}
+.key .ic svg{width:22px;height:22px}
+.key b{display:block;font:600 19px/1.25 var(--serif);margin-bottom:4px}
+.key span{font-size:13.5px;color:var(--ink2);line-height:1.55}
+/* ---------- chips ---------- */
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
-.chip{font:500 11.5px/1 var(--sans);padding:6px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--ink2);background:var(--bg2);white-space:nowrap}
-.chip.gold{border-color:#6a5732;color:var(--gold);background:var(--gold-soft)}
-.chip.teal{border-color:#335c56;color:var(--teal)}
-.chip.rose{border-color:#64403f;color:var(--rose)}
-.chip.violet{border-color:#4a4470;color:var(--violet)}
-/* why / evidence */
-.why{border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:14px 16px;margin:14px 0}
-.why>b{display:block;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:9px}
-.why ol,.why ul{margin:0;padding-left:18px}.why li{margin:5px 0;color:var(--ink2)}.why li strong{color:var(--ink)}
-.callout{border-left:2px solid var(--gold);padding:2px 0 2px 16px;margin:16px 0;font:500 18px/1.5 var(--serif);color:var(--ink)}
-/* compare tables */
+.chip{font:500 11.5px/1 var(--sans);padding:7px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--ink2);background:var(--bg2);white-space:nowrap}
+.chip.gold{border-color:color-mix(in srgb,var(--accent) 40%,transparent);color:var(--accent);background:var(--accent-soft)}
+.chip.teal{border-color:color-mix(in srgb,var(--teal) 40%,transparent);color:var(--teal)}
+.chip.rose{border-color:color-mix(in srgb,var(--rose) 40%,transparent);color:var(--rose)}
+.chip.violet{border-color:color-mix(in srgb,var(--violet) 40%,transparent);color:var(--violet)}
+/* ---------- evidence ---------- */
+details.why{border-radius:14px;margin:16px 0;overflow:hidden}
+details.why>summary{list-style:none;cursor:pointer;padding:13px 16px;display:flex;gap:10px;align-items:center;font:600 11px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+details.why>summary::-webkit-details-marker{display:none}
+details.why>summary:before{content:"";width:8px;height:8px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(-45deg);transition:transform .25s}
+details.why[open]>summary:before{transform:rotate(45deg)}
+details.why>summary em{font:500 12px/1 var(--sans);letter-spacing:0;text-transform:none;color:var(--muted);margin-left:auto;font-style:normal}
+details.why .wb{padding:0 18px 14px 34px}
+.why ol,.why ul{margin:0;padding-left:18px}.why li{margin:6px 0;color:var(--ink2)}.why li strong{color:var(--ink)}
+.callout{border-left:2px solid var(--accent);padding:4px 0 4px 18px;margin:18px 0;font:500 21px/1.5 var(--serif);color:var(--ink)}
+/* ---------- tables ---------- */
 table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.5}
-th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th,td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{font:600 10.5px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);background:var(--bg2)}
 tr:last-child td{border-bottom:0}
+tbody tr{transition:background .2s}tbody tr:hover td{background:var(--accent-soft)}
 td.n{white-space:nowrap}
-.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:12px 0 18px}
+.tw{overflow-x:auto;border-radius:16px;margin:12px 0 20px}
 .cmp td:first-child{color:var(--muted);font-weight:500;white-space:nowrap}
 .cmp td.you{color:var(--ink)}
-.hl td{background:rgba(207,169,95,.06)}
-/* sub nav */
-.subnav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px}
-.subnav button{font:500 13px/1 var(--sans);color:var(--ink2);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:9px 13px;cursor:pointer;display:inline-flex;gap:7px;align-items:center}
-.subnav button .g{font-size:15px;color:var(--gold)}
+.hl td{background:var(--accent-soft)}
+/* ---------- subnav ---------- */
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.subnav button{font:500 13px/1 var(--sans);color:var(--ink2);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:10px 15px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;transition:all .25s}
+.subnav button svg{width:16px;height:16px;color:var(--accent)}
 .subnav button:hover{color:var(--ink);border-color:var(--line2)}
-.subnav button.on{background:var(--gold-soft);border-color:#6a5732;color:var(--ink)}
-.sub{display:none}.sub.on{display:block;animation:fade .2s ease}
-/* planet header */
-.ph{display:flex;gap:16px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
-.ph .pg{font:34px/1 var(--glyph);color:var(--gold);width:58px;height:58px;border:1px solid #6a5732;border-radius:50%;display:grid;place-items:center;background:var(--gold-soft);font-variant-emoji:text}
-.ph h3{margin:0;font-size:30px}
+.subnav button.on{background:var(--grad);border-color:transparent;color:var(--bg);font-weight:600}
+.subnav button.on svg{color:var(--bg)}
+.sub{display:none}.sub.on{display:block;animation:rise .4s var(--ease)}
+/* ---------- planet header ---------- */
+.ph{display:flex;gap:20px;align-items:center;margin-bottom:18px;flex-wrap:wrap;padding:22px 24px;border-radius:var(--r);background:linear-gradient(120deg,var(--accent-soft),transparent 70%);border:1px solid var(--line)}
+.ph .pg{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;color:var(--accent2);position:relative;flex:none;font-size:34px}
+.ph .pg:before{content:"";position:absolute;inset:0;border-radius:50%;padding:1.5px;background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.ph .pg svg{width:40px;height:40px}
+.ph h3{margin:0;font-size:34px}
 .ph .pos{font-size:13.5px;color:var(--ink2)}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 18px}
-.facts div{background:var(--panel);padding:11px 13px;font-size:13px;color:var(--ink)}
-.facts b{display:block;font:600 10px/1.2 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
-/* score bars */
-.bars{display:grid;gap:9px}
+.ph .gauge{margin-left:auto;text-align:center;font:600 10px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.ph .gauge svg{width:86px;height:50px;display:block;margin:0 auto 4px}
+@media(max-width:640px){.ph .gauge{margin-left:0}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:0 0 20px}
+.facts div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--ink)}
+.facts b{display:block;font:600 10px/1.2 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin-bottom:5px}
+/* ---------- bars ---------- */
+.bars{display:grid;gap:11px}
 .brow{display:grid;grid-template-columns:92px 1fr 46px;gap:12px;align-items:center;font-size:13px}
 .brow .name{color:var(--ink2)}
 .btrack{position:relative;height:12px;background:var(--bg2);border:1px solid var(--line);border-radius:7px}
-.btrack .zero{position:absolute;left:30%;top:-3px;bottom:-3px;width:1px;background:var(--line2)}
-.btrack i{position:absolute;top:1px;bottom:1px;border-radius:5px}
+.btrack .zero{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--line2)}
+.btrack i{position:absolute;top:1px;bottom:1px;border-radius:5px;transform-origin:left;animation:grow 1s var(--ease) both}
+@keyframes grow{from{transform:scaleX(0)}}
 .brow .v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
-/* aspect cards */
-.asp{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);margin:0 0 12px;overflow:hidden}
-.asp summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:16px 18px}
+/* ---------- aspect cards ---------- */
+.asp{border-radius:var(--r);margin:0 0 12px;overflow:hidden;transition:border-color .3s}
+.asp:hover{border-color:var(--line2)}
+.asp summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:48px 1fr auto;gap:16px;align-items:center;padding:18px 20px}
 .asp summary::-webkit-details-marker{display:none}
-.asp .rk{font:600 20px/1 var(--sans);color:var(--gold);text-align:center}
-.asp .tt{font:600 19px/1.25 var(--serif)}
-.asp .tt .g{font-size:16px;margin:0 3px;color:var(--gold)}
+.asp .rk{font:600 22px/1 var(--serif);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.asp .tt{font:600 21px/1.25 var(--serif);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.asp .tt .gg{display:inline-flex;gap:4px;align-items:center;color:var(--accent);font-size:18px;margin-right:6px}
 .asp .meta{font-size:12.5px;color:var(--muted);margin-top:2px}
-.asp .sc{text-align:right;min-width:90px}
-.asp .sc b{font:600 18px/1 var(--sans);font-variant-numeric:tabular-nums}
-.asp .sc .mini{height:5px;background:var(--bg2);border-radius:3px;margin-top:6px;overflow:hidden}
-.asp .sc .mini i{display:block;height:100%;background:linear-gradient(90deg,#8d7440,var(--gold))}
-.asp .body{padding:0 20px 18px 76px;border-top:1px solid var(--line);padding-top:16px}
-.asp[open] summary{background:var(--panel2)}
-@media(max-width:640px){.asp .body{padding-left:20px}.asp summary{grid-template-columns:34px 1fr}.asp .sc{grid-column:2;text-align:left}}
+.asp .sc{text-align:right;min-width:96px}
+.asp .sc b{font:600 19px/1 var(--sans);font-variant-numeric:tabular-nums}
+.asp .sc .mini{height:5px;background:var(--bg2);border-radius:3px;margin-top:7px;overflow:hidden}
+.asp .sc .mini i{display:block;height:100%;background:var(--grad)}
+.asp .body{padding:18px 22px 20px 84px;border-top:1px solid var(--line)}
+.asp[open] summary{background:var(--accent-soft)}
+@media(max-width:640px){.asp .body{padding-left:20px}.asp summary{grid-template-columns:40px 1fr}.asp .sc{grid-column:2;text-align:left}}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
 @media(max-width:760px){.three{grid-template-columns:1fr}}
-.three div{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13.5px;color:var(--ink2)}
-.three b{display:block;font:600 10.5px/1.2 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
-/* matrix */
-.mx{border-collapse:separate;border-spacing:2px;width:auto;margin:0 auto}
-.mx td,.mx th{width:38px;height:34px;padding:0;text-align:center;vertical-align:middle;border:0;background:none;font:16px var(--glyph);font-variant-emoji:text}
-.mx th{color:var(--gold);letter-spacing:0;text-transform:none}
-.mx td.c{background:var(--bg2);border-radius:6px;color:var(--muted);font-size:15px}
+.three div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:13.5px;color:var(--ink2)}
+.three b{display:block;font:600 10.5px/1.2 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin-bottom:7px}
+/* ---------- matrix ---------- */
+.mx{border-collapse:separate;border-spacing:3px;width:auto;margin:0 auto}
+.mx td,.mx th{width:40px;height:36px;padding:0;text-align:center;vertical-align:middle;border:0;background:none;font-size:16px}
+.mx th{color:var(--accent);letter-spacing:0;text-transform:none}
+.mx td.c{background:var(--bg2);border-radius:8px;color:var(--muted);font-size:15px;transition:transform .2s}
 .mx td.c.on{cursor:pointer;color:var(--ink)}
-.mx td.c.on:hover,.mx td.c.sel{outline:1px solid var(--gold)}
-.mx td.h{background:rgba(217,143,143,.14);color:var(--rose)}
-.mx td.e{background:rgba(120,191,178,.13);color:var(--teal)}
-.mx td.n0{background:rgba(207,169,95,.14);color:var(--gold)}
-.mx td.q{background:rgba(168,155,224,.13);color:var(--violet)}
-.mx td.x{background:transparent}
+.mx td.c.on:hover{transform:scale(1.12)}
+.mx td.c.on:hover,.mx td.c.sel{outline:1.5px solid var(--accent)}
+.mx td.h{background:color-mix(in srgb,var(--rose) 18%,transparent);color:var(--rose)}
+.mx td.e{background:color-mix(in srgb,var(--teal) 18%,transparent);color:var(--teal)}
+.mx td.n0{background:var(--accent-soft);color:var(--accent)}
+.mx td.q{background:color-mix(in srgb,var(--violet) 16%,transparent);color:var(--violet)}
 #mxout{min-height:120px}
-/* house cards */
-.house{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
-.house .hh{display:flex;align-items:baseline;gap:12px;margin-bottom:4px}
-.house .num{font:600 28px/1 var(--sans);color:var(--gold);min-width:40px}
-.house .hn{font:600 19px/1.2 var(--serif)}
+/* ---------- houses ---------- */
+.house{border-radius:var(--r);padding:20px 22px;transition:border-color .3s,transform .35s var(--ease)}
+.house:hover{border-color:var(--line2)}
+.house.flash{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.house .hh{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.house .num{font:600 22px/1 var(--serif);color:var(--accent);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);flex:none}
+.house .hn{font:600 21px/1.2 var(--serif)}
 .house .hs{font-size:12.5px;color:var(--muted)}
-.house dl{display:grid;grid-template-columns:96px 1fr;gap:4px 12px;margin:12px 0;font-size:13px}
+.house dl{display:grid;grid-template-columns:96px 1fr;gap:5px 12px;margin:14px 0;font-size:13px}
 .house dt{color:var(--muted)}.house dd{margin:0;color:var(--ink)}
 .house p{font-size:14px;color:var(--ink2)}
 .house.empty .num{color:var(--muted)}
-/* wheel */
-.wheelbox{position:relative}
-#wheel{width:100%;height:auto;display:block}
-#wheel .pl{cursor:pointer}
-#wheel .pl:hover text{fill:var(--gold)}
-.legend{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;font-size:12px;color:var(--muted);margin-top:4px}
-.legend i{display:inline-block;width:16px;height:2px;vertical-align:middle;margin-right:6px}
-/* list */
+.hdial{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:28px;align-items:center;margin:0 0 30px}
+@media(max-width:820px){.hdial{grid-template-columns:1fr}}
+.hdial svg{width:100%;height:auto}
+.hdial .sl{cursor:pointer;transition:opacity .25s}
+.hdial .sl path{transition:fill .25s}
+.hdial .sl:hover path{fill:var(--accent-soft)}
+.hdial .sl.on path{fill:color-mix(in srgb,var(--accent) 28%,transparent)}
+#hpanel{min-height:200px}
+/* ---------- wheel ---------- */
+.wheelwrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:start;margin:0 0 34px}
+@media(max-width:900px){.wheelwrap{grid-template-columns:1fr}}
+.wheelcard{border-radius:28px;padding:18px;background:radial-gradient(circle at 50% 50%,var(--accent-soft),transparent 70%),var(--panel);border:1px solid var(--line);position:relative}
+#wheel{width:100%;height:auto;display:block;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#wheel .ring{fill:none;stroke:var(--line2)}
+#wheel .zseg{transition:opacity .3s;cursor:pointer}
+#wheel .zseg:hover .zbg{opacity:.32}
+#wheel .zbg{opacity:.13;transition:opacity .3s}
+#wheel .zg{fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#wheel .tick{stroke:var(--line2)}
+#wheel .cusp{stroke:var(--line2)}
+#wheel .axis{stroke:var(--accent);stroke-width:1.6}
+#wheel .hnum{fill:var(--muted);font:500 11px var(--sans);cursor:pointer}
+#wheel .hnum:hover{fill:var(--accent)}
+#wheel .alab{fill:var(--accent);font:600 11px var(--sans);letter-spacing:.05em}
+#wheel .asp{stroke-width:1.3;fill:none;transition:opacity .35s,stroke-width .35s;stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
+#wheel.drawn .asp{animation:draw 1.4s var(--ease) forwards;animation-delay:var(--d)}
+@keyframes draw{to{stroke-dashoffset:0}}
+#wheel .asp.h{stroke:var(--rose)}#wheel .asp.e{stroke:var(--teal)}#wheel .asp.q{stroke:var(--violet)}#wheel .asp.n0{stroke:var(--accent2)}
+#wheel .pl{cursor:pointer;opacity:0}
+#wheel.drawn .pl{animation:pop .7s var(--ease) forwards;animation-delay:var(--d)}
+@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+#wheel .pl .disc{fill:var(--solid);stroke:var(--line2);transition:stroke .25s,fill .25s}
+#wheel .pl .pg{fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s}
+#wheel .pl .deg{fill:var(--muted);font:500 9.5px var(--sans)}
+#wheel .pl .halo{fill:var(--accent);opacity:0;transition:opacity .3s}
+#wheel .pl:hover .disc,#wheel .pl.sel .disc{stroke:var(--accent);fill:var(--bg3)}
+#wheel .pl:hover .pg,#wheel .pl.sel .pg{stroke:var(--accent2)}
+#wheel .pl.sel .halo{opacity:.22}
+#wheel .pl .mark{stroke:var(--accent);stroke-width:1.3}
+#wheel.focus .asp{opacity:.08}
+#wheel.focus .asp.hot{opacity:1;stroke-width:2.2}
+#wheel.focus .pl:not(.hot):not(.sel){opacity:.45!important}
+#wheel.f-e .asp.h,#wheel.f-e .asp.q,#wheel.f-h .asp.e,#wheel.f-h .asp.q,#wheel.f-h .asp.n0,#wheel.f-e .asp.n0{opacity:0}
+#wheel .center{fill:var(--bg2)}
+.wtip{position:absolute;pointer-events:none;background:var(--solid);border:1px solid var(--line2);border-radius:10px;padding:7px 10px;font-size:12.5px;white-space:nowrap;opacity:0;transform:translate(-50%,-120%);transition:opacity .2s;z-index:5;box-shadow:0 8px 30px -10px rgba(0,0,0,.5)}
+.wtip.on{opacity:1}
+.wtip b{font:600 15px/1.2 var(--serif);display:block}
+.wfilter{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.wfilter button{font:500 12px/1 var(--sans);padding:8px 12px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--ink2);cursor:pointer;display:inline-flex;gap:7px;align-items:center}
+.wfilter button i{width:14px;height:2px;border-radius:2px;display:inline-block}
+.wfilter button.on{background:var(--accent-soft);color:var(--ink);border-color:var(--accent)}
+.wpanel{border-radius:24px;padding:26px;background:var(--panel);border:1px solid var(--line);min-height:100%;position:sticky;top:84px}
+.wpanel .top{display:flex;gap:16px;align-items:center;margin-bottom:12px}
+.wpanel .big{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:var(--accent2);position:relative;flex:none}
+.wpanel .big:before{content:"";position:absolute;inset:0;border-radius:50%;padding:1.5px;background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.wpanel .big svg{width:32px;height:32px}
+.wpanel h3{margin:0;font-size:28px}
+.wpanel .pos{font-size:13px;color:var(--ink2)}
+.wpanel .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.wpanel .stats div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px}
+.wpanel .stats b{display:block;font:600 9.5px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.wpanel .essence{font:500 19px/1.5 var(--serif);color:var(--ink);margin:6px 0 14px}
+.wpanel ul{list-style:none;padding:0;margin:0 0 16px}
+.wpanel li{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--ink2)}
+.wpanel li:last-child{border-bottom:0}
+.wpanel li svg{color:var(--accent);flex:none}
+.wpanel li .o{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap}
+.wpanel .go{display:inline-flex;gap:8px;align-items:center;font:600 13px/1 var(--sans);padding:11px 16px;border-radius:999px;background:var(--grad);color:var(--bg);text-decoration:none}
+.wpanel .go:hover{text-decoration:none;filter:brightness(1.05)}
+.wpanel .hint{color:var(--muted);font-size:13.5px}
+.wpanel .swap{animation:rise .35s var(--ease)}
+/* ---------- misc ---------- */
 ul.clean{list-style:none;padding:0;margin:0}
-ul.clean li{padding:11px 0;border-bottom:1px solid var(--line)}ul.clean li:last-child{border-bottom:0}
-ol.num{padding-left:20px}ol.num li{margin:8px 0}
-/* timeline */
-.tl{position:relative;margin:8px 0 0 6px;padding-left:24px;border-left:1px solid var(--line2)}
-.tl .t{position:relative;margin:0 0 20px}
-.tl .t:before{content:"";position:absolute;left:-30px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--gold)}
-.tl .t.now:before{background:var(--gold)}
-.tl .when{font:600 12px/1.3 var(--sans);color:var(--gold);letter-spacing:.04em}
-.tl .what{font:600 18px/1.3 var(--serif);margin:3px 0 4px}
+ul.clean li{padding:12px 0;border-bottom:1px solid var(--line)}ul.clean li:last-child{border-bottom:0}
+ol.num{padding-left:22px}ol.num li{margin:10px 0}ol.num li::marker{color:var(--accent);font-weight:600}
+.tl{position:relative;margin:8px 0 0 8px;padding-left:28px;border-left:1px solid var(--line2)}
+.tl .t{position:relative;margin:0 0 22px}
+.tl .t:before{content:"";position:absolute;left:-35px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.tl .t.now:before{background:var(--accent);box-shadow:0 0 0 5px var(--accent-soft)}
+.tl .when{font:600 12px/1.3 var(--sans);color:var(--accent);letter-spacing:.04em}
+.tl .what{font:600 20px/1.3 var(--serif);margin:4px 0}
 .tl p{font-size:14px;color:var(--ink2);margin:0}
 .kv{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;font-size:13.5px}
 .kv div:nth-child(odd){color:var(--muted)}
-.foot{max-width:1120px;margin:0 auto;padding:22px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
-.pill{display:inline-block;font:600 10.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;border-radius:5px;background:var(--bg2);border:1px solid var(--line2);color:var(--ink2);vertical-align:middle}
-.next{display:flex;justify-content:flex-end;margin-top:26px}
-.next a{font:500 13px var(--sans);border:1px solid var(--line2);padding:10px 14px;border-radius:999px;color:var(--ink)}
+.foot{max-width:1180px;margin:0 auto;padding:26px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+.pill{display:inline-block;font:600 10.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:6px;background:var(--bg2);border:1px solid var(--line2);color:var(--ink2);vertical-align:middle}
+.next{display:flex;justify-content:flex-end;margin-top:30px}
+.next a{font:600 13px var(--sans);padding:12px 18px;border-radius:999px;color:var(--bg);background:var(--grad);text-decoration:none}
+.legend{display:none}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}#wheel .pl{opacity:1}#wheel .asp{stroke-dashoffset:0}}
+
+:root{--gold:var(--accent)}
+.sx{font:600 10px/1 var(--sans);letter-spacing:.02em}
+details.why .wi{padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.6;color:var(--ink2)}
+details.why .wi:last-child{border-bottom:0}
+details.why .wi b{display:block;color:var(--ink);font:600 15.5px/1.35 var(--serif);margin-bottom:2px}
+.filmhead{display:flex;align-items:baseline;gap:12px;margin:0 0 10px}
+#hlist{margin:0 0 16px;cursor:pointer;font:500 12.5px/1 var(--sans)}
 </style>
 </head>
 <body>
-<header class="top">
- <div>
-  <div class="eyebrow">Natal chart · advanced analysis</div>
-  <h1>Randy</h1>
-  <div class="birth"><span><b>27 Dec 2000</b>, 1:24 PM EST (18:24 UT)</span><span><b>Towson, MD</b> 39°24′N 76°36′W</span><span>Tropical · Placidus and whole sign</span></div>
- </div>
- <div class="big3">
-  <div class="b3"><div class="l">Sun</div><div class="s"><span class="g">♑︎</span> Capricorn</div><div class="d">6°19′ · 9th</div></div>
-  <div class="b3"><div class="l">Moon</div><div class="s"><span class="g">♑︎</span> Capricorn</div><div class="d">28°31′ · 10th</div></div>
-  <div class="b3"><div class="l">Rising</div><div class="s"><span class="g">♉︎</span> Taurus</div><div class="d">11°16′ · Venus</div></div>
- </div>
-</header>
-<nav class="tabs"><div class="in">
- <a href="#overview">Overview</a><a href="#story">Story</a><a href="#planets">Planets</a><a href="#houses">Houses</a><a href="#aspects">Aspects</a><a href="#strength">Strength</a><a href="#points">Points</a><a href="#rare">Rare</a><a href="#life">Life</a><a href="#timing">Timing</a><a href="#reference">Reference</a>
-</div></nav>
+<header class="hero" id="top"><canvas id="sky" aria-hidden="true"></canvas><div class="brand"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9a5 5 0 1 1-10 0a5 5 0 1 1 10 0ZM12 14v7.5M8.5 18h7"/></svg> Natal chart</div><div class="themes" role="group" aria-label="Theme"><span class="lbl">Theme</span><button data-t="venus" title="Venus: plum and rose gold" aria-label="Venus theme"></button><button data-t="pearl" title="Pearl: light" aria-label="Pearl theme"></button><button data-t="stone" title="Capricorn: stone and gold" aria-label="Capricorn theme"></button></div><div class="in"><div><div class="eyebrow">A chart written under a Capricorn eclipse</div><h1>Randy, <span>in full</span></h1><p class="tag">Taurus rising, steered by Venus, governed by Saturn. Everything here is calculated from your exact birth time.</p><div class="meta"><span>27 Dec 2000 · 1:24 PM EST</span><span>Towson, Maryland</span><span>Tropical · Placidus and whole sign</span></div></div><div class="big3"><div class="medal"><div class="ring"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-16 0a8 8 0 1 1 16 0ZM12 12l.01 0"/></svg></div><div class="l">Sun</div><div class="s">Capricorn</div><div class="d">6°19′ · 9th house</div></div><div class="medal"><div class="ring"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5A9 9 0 1 1 7 20.5A10 10 0 0 0 7 3.5Z"/></svg></div><div class="l">Moon</div><div class="s">Capricorn</div><div class="d">28°30′ · 10th house</div></div><div class="medal"><div class="ring"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 15a5.5 5.5 0 1 1-11 0a5.5 5.5 0 1 1 11 0ZM3.5 3.5c1.6 3.7 4.6 5.6 8.5 5.6s6.9-1.9 8.5-5.6"/></svg></div><div class="l">Rising</div><div class="s">Taurus</div><div class="d">11°16′ · ruled by Venus</div></div></div></div></header><nav class="tabs"><div class="in"><a href="#overview"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9a5 5 0 1 1-10 0a5 5 0 1 1 10 0ZM12 14v7.5M8.5 18h7"/></svg>Overview</a><a href="#story"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5A9 9 0 1 1 7 20.5A10 10 0 0 0 7 3.5Z"/></svg>Story</a><a href="#planets"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-16 0a8 8 0 1 1 16 0ZM12 12l.01 0"/></svg>Planets</a><a href="#houses"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c1.6 0 2.5 1.4 3 3.4l2.8 10.6 3.4-12.4c.5-1.6 2.3-1.6 2.3.1v10.3c0 2.2 1.6 3.7 3.3 3.5 1.7-.2 2.9-1.7 2.6-3.4-.3-1.8-2-2.9-3.6-2.5-1.1.3-1.8 1.1-2.3 1.9"/></svg>Houses</a><a href="#aspects"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5l8.2 14.5H3.8Z"/></svg>Aspects</a><a href="#strength"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14.5a5 5 0 1 1-10 0a5 5 0 1 1 10 0ZM13.6 11L20 4.5M14.5 4.5H20V10"/></svg>Strength</a><a href="#points"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 16C4.5 13.5 4 11 4 9.5a8 8 0 0 1 16 0c0 1.5-.5 4-3.5 6.5M9.5 18a2.2 2.2 0 1 1-4.4 0a2.2 2.2 0 1 1 4.4 0ZM18.9 18a2.2 2.2 0 1 1-4.4 0a2.2 2.2 0 1 1 4.4 0Z"/></svg>Points</a><a href="#rare"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 12a4 4 0 1 1-8 0a4 4 0 1 1 8 0ZM8 3a4 4 0 0 0 8 0M12 16v5.5M9 19h6"/></svg>Rare</a><a href="#life"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 15a5.5 5.5 0 1 1-11 0a5.5 5.5 0 1 1 11 0ZM3.5 3.5c1.6 3.7 4.6 5.6 8.5 5.6s6.9-1.9 8.5-5.6"/></svg>Life</a><a href="#timing"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v12.5M5 6h6M8 11.5c1.6-2.6 6.4-3 6.8.6.3 2.6-2.6 4.2-2.6 6.6 0 1.5 1.1 2.3 2.4 2.3"/></svg>Timing</a><a href="#reference"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-16 0a8 8 0 1 1 16 0ZM6.4 6.4l11.2 11.2M17.6 6.4L6.4 17.6"/></svg>Reference</a></div></nav>
 <main>
 <!-- OVERVIEW -->
 <section class="tab" id="t-overview">
  <h2>The chart at a glance</h2>
- <p class="intro">A day chart run by one partnership: Venus, the chart ruler, and Saturn, which rules seven of the chart's main factors, sit in each other's signs. Click any planet on the wheel to open its full reading.</p>
- <div class="split">
-  <div class="card wheelbox">
-   <svg id="wheel" viewBox="0 0 600 600" role="img" aria-label="Natal chart wheel"></svg>
-   <div class="legend"><span><i style="background:var(--rose)"></i>square, opposition</span><span><i style="background:var(--teal)"></i>trine, sextile</span><span><i style="background:var(--gold)"></i>quincunx</span></div>
-  </div>
+ <p class="intro">A day chart run by one partnership: Venus, the chart ruler, and Saturn, which rules seven of the chart's main factors, sit in each other's signs. Tap any planet, sign or house number on the wheel to read about it.</p><div class="film" data-film="overview"></div><div class="keys"><div class="key"><div class="ic"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9a5 5 0 1 1-10 0a5 5 0 1 1 10 0ZM12 14v7.5M8.5 18h7"/></svg></div><b>Venus steers</b><span>Taurus rises, so Venus rules the chart. It sits high in Aquarius, right beside Uranus.</span></div><div class="key"><div class="ic"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v12.5M5 6h6M8 11.5c1.6-2.6 6.4-3 6.8.6.3 2.6-2.6 4.2-2.6 6.6 0 1.5 1.1 2.3 2.4 2.3"/></svg></div><b>Saturn governs</b><span>Saturn rules seven of your main factors and trades signs with Venus.</span></div><div class="key"><div class="ic"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14.5a5 5 0 1 1-10 0a5 5 0 1 1 10 0ZM13.6 11L20 4.5M14.5 4.5H20V10"/></svg></div><b>Mars is strongest</b><span>Mars in Scorpio scores +22, nearly four times the next planet’s dignity.</span></div></div>
+ <div class="wheelwrap"><div class="wheelcard"><svg id="wheel" viewBox="0 0 640 640" role="img" aria-label="Interactive natal chart wheel"></svg><div class="wtip" id="wtip"></div><div class="wfilter"><button data-f="" class="on">All aspects</button><button data-f="e"><i style="background:var(--teal)"></i>Flowing</button><button data-f="h"><i style="background:var(--rose)"></i>Tense</button></div></div><aside class="wpanel" id="wpanel" aria-live="polite"></aside></div><div>
+  
   <div>
    <h4 style="margin-top:0">Reading the chart in five steps</h4>
    <ol class="num">
@@ -244,7 +399,7 @@ ol.num{padding-left:20px}ol.num li{margin:8px 0}
 <!-- STORY -->
 <section class="tab" id="t-story">
  <h2>The story of the chart</h2>
- <p class="intro">This is the synthesis. Each part ends with the evidence behind it, so you can check the reasoning yourself.</p>
+ <p class="intro">This is the synthesis. Each part ends with the evidence behind it, so you can check the reasoning yourself.</p><div class="film" data-film="story"></div><div class="keys"><div class="key"><div class="ic"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-16 0a8 8 0 1 1 16 0ZM12 12l.01 0"/></svg></div><b>Born after an eclipse</b><span>The new moon two days before your birth was a solar eclipse in Capricorn.</span></div><div class="key"><div class="ic"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9a5 5 0 1 1-10 0a5 5 0 1 1 10 0ZM12 14v7.5M8.5 18h7"/></svg></div><b>A swap at the center</b><span>Venus and Saturn sit in each other’s signs, so taste and discipline work as one.</span></div><div class="key"><div class="ic"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5A9 9 0 1 1 7 20.5A10 10 0 0 0 7 3.5Z"/></svg></div><b>Feelings in public</b><span>The Moon sits on the Midheaven, 17′ from July 2000’s lunar eclipse.</span></div></div>
  <p class="lead">A Saturnine builder whose materials are beauty and meaning. Capricorn authority aimed at ninth-house questions, expressed through an Aquarian Venus that wants to make something new, held by a Taurus Saturn that wants it to last, and powered by a Scorpio Mars that works in private and doesn't quit.</p>
 
  <h3>1. Born in daylight, two days after an eclipse</h3>
@@ -302,7 +457,7 @@ ol.num{padding-left:20px}ol.num li{margin:8px 0}
 <!-- PLANETS -->
 <section class="tab" id="t-planets">
  <h2>Planet by planet</h2>
- <p class="intro">Each planet gets its condition, the reasoning behind its reading, and a comparison with the textbook version of the same placement. Scores use Lilly's point system, explained under <a href="#strength">Strength</a>.</p>
+ <p class="intro">Each planet gets its condition, the reasoning behind its reading, and a comparison with the textbook version of the same placement. Scores use Lilly's point system, explained under <a href="#strength">Strength</a>.</p><div class="film" data-film="planets"></div><div class="keys"><div class="key"><div class="ic"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14.5a5 5 0 1 1-10 0a5 5 0 1 1 10 0ZM13.6 11L20 4.5M14.5 4.5H20V10"/></svg></div><b>Strongest: Mars, +22</b><span>In its own sign, at full strength, early in Scorpio.</span></div><div class="key"><div class="ic"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9a5 5 0 1 1-10 0a5 5 0 1 1 10 0ZM12 14v7.5M8.5 18h7"/></svg></div><b>Chart ruler: Venus, +17</b><span>Lifted by its exchange of signs with Saturn.</span></div><div class="key"><div class="ic"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-16 0a8 8 0 1 1 16 0ZM12 12l.01 0"/></svg></div><b>Weakest: Sun and Jupiter</b><span>Both score −1, and both borrow strength from their rulers.</span></div></div>
  <div class="subnav" data-group="planets">
   <button data-sub="sun"><span class="g">☉︎</span>Sun</button><button data-sub="moon"><span class="g">☽︎</span>Moon</button><button data-sub="mercury"><span class="g">☿︎</span>Mercury</button><button data-sub="venus"><span class="g">♀︎</span>Venus</button><button data-sub="mars"><span class="g">♂︎</span>Mars</button><button data-sub="jupiter"><span class="g">♃︎</span>Jupiter</button><button data-sub="saturn"><span class="g">♄︎</span>Saturn</button><button data-sub="uranus"><span class="g">♅︎</span>Uranus</button><button data-sub="neptune"><span class="g">♆︎</span>Neptune</button><button data-sub="pluto"><span class="g">♇︎</span>Pluto</button>
  </div>
@@ -549,9 +704,9 @@ ol.num{padding-left:20px}ol.num li{margin:8px 0}
 <!-- HOUSES -->
 <section class="tab" id="t-houses">
  <h2>The twelve houses</h2>
- <p class="intro">A house shows a field of life. What happens in it depends on three things: the sign on it, the planets in it, and above all where its ruler goes. The ruler carries the house's affairs into another part of life. That last step is where most chart readings stop short, so it's spelled out for every house here.</p>
+ <p class="intro">A house shows a field of life. What happens in it depends on three things: the sign on it, the planets in it, and above all where its ruler goes. The ruler carries the house's affairs into another part of life. That last step is where most chart readings stop short, so it's spelled out for every house here.</p><div class="film" data-film="houses"></div><div class="keys"><div class="key"><div class="ic"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c1.6 0 2.5 1.4 3 3.4l2.8 10.6 3.4-12.4c.5-1.6 2.3-1.6 2.3.1v10.3c0 2.2 1.6 3.7 3.3 3.5 1.7-.2 2.9-1.7 2.6-3.4-.3-1.8-2-2.9-3.6-2.5-1.1.3-1.8 1.1-2.3 1.9"/></svg></div><b>Most emphasized: the 10th</b><span>Moon, Uranus, Neptune and Lilith sit at the top of the chart.</span></div><div class="key"><div class="ic"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-16 0a8 8 0 1 1 16 0ZM12 12l.01 0"/></svg></div><b>The Sun in its joy</b><span>The 9th house: identity through learning, belief and teaching.</span></div><div class="key"><div class="ic"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14.5a5 5 0 1 1-10 0a5 5 0 1 1 10 0ZM13.6 11L20 4.5M14.5 4.5H20V10"/></svg></div><b>Mars in its joy</b><span>The 6th house: your strongest planet works through craft.</span></div></div>
 
- <div class="grid2">
+ <div class="hdial" id="hdial"></div><div class="grid2">
   <div class="card">
    <h4>Two house systems, compared</h4>
    <p class="small">Placidus divides the sky by time, so houses vary in size. Whole sign makes each sign one house, starting with the rising sign. They agree on most of your chart. These four planets move:</p>
@@ -576,8 +731,8 @@ ol.num{padding-left:20px}ol.num li{margin:8px 0}
   </div>
  </div>
 
- <h3>House by house</h3>
- <div class="grid2" id="houseGrid">
+ <h3>All twelve houses</h3><button class="pill" id="hlist">Show all twelve as a list</button>
+ <div class="grid2" id="houseGrid" style="display:none">
 
   <div class="house"><div class="hh"><span class="num">1</span><div><div class="hn">Self, body, direction</div><div class="hs">Cusp 11°16′ Taurus · whole sign Taurus · angular</div></div></div>
    <dl><dt>Ruler</dt><dd>Venus → 11th (Placidus) / 10th (whole sign)</dd><dt>Planets</dt><dd>Saturn ℞; by Placidus also Jupiter ℞ and Fortune</dd></dl>
@@ -652,7 +807,7 @@ ol.num{padding-left:20px}ol.num li{margin:8px 0}
 <!-- ASPECTS -->
 <section class="tab" id="t-aspects">
  <h2>Aspects, ranked by potency</h2>
- <p class="intro">Not every aspect matters equally. A tight aspect between two minor bodies does less than a looser one involving the chart ruler. Each aspect below is scored, then explained in three parts: how the aspect works, what it does in your chart, and how yours differs from the standard reading. Click a row to open it.</p>
+ <p class="intro">Not every aspect matters equally. A tight aspect between two minor bodies does less than a looser one involving the chart ruler. Each aspect below is scored, then explained in three parts: how the aspect works, what it does in your chart, and how yours differs from the standard reading. Click a row to open it.</p><div class="film" data-film="aspects"></div><div class="keys"><div class="key"><div class="ic"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5.5h13v13h-13Z"/></svg></div><b>Defining: Venus square Saturn</b><span>2°32′ and applying, softened by their exchange of signs.</span></div><div class="key"><div class="ic"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5l8.2 14.5H3.8Z"/></svg></div><b>Steadiest: Saturn trine MC</b><span>Within 44′: a career that rises slowly and holds.</span></div><div class="key"><div class="ic"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14M12 4v8.5M6 20l6-7.5 6 7.5"/></svg></div><b>Tightest: Mars to Jupiter</b><span>A quincunx at 0°06′: you take on too much, then edit.</span></div></div>
  <div class="why"><b>How the ranking works</b>
   <ul>
    <li><strong>Base weight by aspect:</strong> conjunction 10, opposition 9, square 8, trine 7, sextile 5, quincunx 4.</li>
@@ -711,7 +866,7 @@ ol.num{padding-left:20px}ol.num li{margin:8px 0}
 <!-- STRENGTH -->
 <section class="tab" id="t-strength">
  <h2>Strength and condition</h2>
- <p class="intro">Signs and houses say what a planet is about. Condition says how well it can deliver. This tab measures that in three ways: sect (whose side a planet is on), dignity (how much it can do), and reception (who helps whom).</p>
+ <p class="intro">Signs and houses say what a planet is about. Condition says how well it can deliver. This tab measures that in three ways: sect (whose side a planet is on), dignity (how much it can do), and reception (who helps whom).</p><div class="film" data-film="strength"></div><div class="keys"><div class="key"><div class="ic"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14.5a5 5 0 1 1-10 0a5 5 0 1 1 10 0ZM13.6 11L20 4.5M14.5 4.5H20V10"/></svg></div><b>Mars +22</b><span>In its own sign and in its joy: the strongest planet by far.</span></div><div class="key"><div class="ic"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9a5 5 0 1 1-10 0a5 5 0 1 1 10 0ZM12 14v7.5M8.5 18h7"/></svg></div><b>Venus +17</b><span>The chart ruler, boosted by mutual reception with Saturn.</span></div><div class="key"><div class="ic"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-16 0a8 8 0 1 1 16 0ZM12 12l.01 0"/></svg></div><b>A day chart</b><span>Saturn and Jupiter work with you. Mars works against the grain.</span></div></div>
 
  <div class="split">
   <div class="card">
@@ -821,7 +976,7 @@ ol.num{padding-left:20px}ol.num li{margin:8px 0}
 <!-- POINTS -->
 <section class="tab" id="t-points">
  <h2>Nodes, Chiron, Lilith and lots</h2>
- <p class="intro">Points aren't planets. They're calculated places that sharpen the reading of the planets. Each is read here through the planet that rules it, which is how they connect back to the rest of the chart.</p>
+ <p class="intro">Points aren't planets. They're calculated places that sharpen the reading of the planets. Each is read here through the planet that rules it, which is how they connect back to the rest of the chart.</p><div class="film" data-film="points"></div><div class="keys"><div class="key"><div class="ic"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 16C4.5 13.5 4 11 4 9.5a8 8 0 0 1 16 0c0 1.5-.5 4-3.5 6.5M9.5 18a2.2 2.2 0 1 1-4.4 0a2.2 2.2 0 1 1 4.4 0ZM18.9 18a2.2 2.2 0 1 1-4.4 0a2.2 2.2 0 1 1 4.4 0Z"/></svg></div><b>North Node in Cancer</b><span>In the 3rd: growth through warm, plain, everyday connection.</span></div><div class="key"><div class="ic"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3v12.6M10 9.2l6-5.7M10 9.2l6 5.4M12.8 18.4a2.8 2.8 0 1 1-5.6 0a2.8 2.8 0 1 1 5.6 0Z"/></svg></div><b>Chiron on the healer’s star</b><span>Sextile Venus within 12′: beauty is where repair happens.</span></div><div class="key"><div class="ic"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-16 0a8 8 0 1 1 16 0ZM6.4 6.4l11.2 11.2M17.6 6.4L6.4 17.6"/></svg></div><b>Fortune with Jupiter</b><span>In Gemini: material luck swings until it’s tied to skill.</span></div></div>
  <div class="grid2">
   <div class="card">
    <h4>Lunar nodes</h4>
@@ -867,7 +1022,7 @@ ol.num{padding-left:20px}ol.num li{margin:8px 0}
 <!-- RARE -->
 <section class="tab" id="t-rare">
  <h2>Rare signatures</h2>
- <p class="intro">Things that set this chart apart, with an estimate of how common each one is, so you can tell a real rarity from something everyone born that week shares. Frequencies were sampled from the ephemeris for every day from 1950 to 2050.</p>
+ <p class="intro">Things that set this chart apart, with an estimate of how common each one is, so you can tell a real rarity from something everyone born that week shares. Frequencies were sampled from the ephemeris for every day from 1950 to 2050.</p><div class="film" data-film="rare"></div><div class="keys"><div class="key"><div class="ic"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 12a4 4 0 1 1-8 0a4 4 0 1 1 8 0ZM8 3a4 4 0 0 0 8 0M12 16v5.5M9 19h6"/></svg></div><b>Mercury out of bounds</b><span>About 1 in 8 births.</span></div><div class="key"><div class="ic"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14.5a5 5 0 1 1-10 0a5 5 0 1 1 10 0ZM13.6 11L20 4.5M14.5 4.5H20V10"/></svg></div><b>Mars at 2° Scorpio</b><span>About 1 in 42 births.</span></div><div class="key"><div class="ic"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9a5 5 0 1 1-10 0a5 5 0 1 1 10 0ZM12 14v7.5M8.5 18h7"/></svg></div><b>Venus and Saturn exchanged</b><span>About 1 in 36 births.</span></div></div>
  <div class="tw"><table>
   <tr><th>Signature</th><th>Detail</th><th class="n">How common</th></tr>
   <tr class="hl"><td><strong>Lunar eclipse on the Midheaven</strong></td><td>The 16 July 2000 total eclipse, the longest since 1859, fell 17′ from the MC</td><td class="n">About 0.2% at this orb</td></tr>
@@ -918,7 +1073,7 @@ ol.num{padding-left:20px}ol.num li{margin:8px 0}
 <!-- LIFE -->
 <section class="tab" id="t-life">
  <h2>What it means for your life</h2>
- <p class="intro">Each theme is built from several independent testimonies. A conclusion that rests on three or four separate factors is far more reliable than one that rests on a single placement, so the evidence is listed under each.</p>
+ <p class="intro">Each theme is built from several independent testimonies. A conclusion that rests on three or four separate factors is far more reliable than one that rests on a single placement, so the evidence is listed under each.</p><div class="film" data-film="life"></div><div class="keys"><div class="key"><div class="ic"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9a5 5 0 1 1-10 0a5 5 0 1 1 10 0ZM12 14v7.5M8.5 18h7"/></svg></div><b>Beauty: original</b><span>Your taste runs ahead of the room, and it’s built to last.</span></div><div class="key"><div class="ic"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v12.5M5 6h6M8 11.5c1.6-2.6 6.4-3 6.8.6.3 2.6-2.6 4.2-2.6 6.6 0 1.5 1.1 2.3 2.4 2.3"/></svg></div><b>Career: a slow rise that holds</b><span>Effort compounds into reputation.</span></div><div class="key"><div class="ic"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14.5a5 5 0 1 1-10 0a5 5 0 1 1 10 0ZM13.6 11L20 4.5M14.5 4.5H20V10"/></svg></div><b>Drive: deep and private</b><span>Steady on the surface, much hotter underneath.</span></div></div>
  <div class="subnav" data-group="life">
   <button data-sub="strengths">Strengths</button><button data-sub="challenges">Challenges</button><button data-sub="gifts">Gifts</button><button data-sub="intuition">Intuition</button><button data-sub="beauty">Beauty and presence</button><button data-sub="love">Love</button><button data-sub="career">Career</button><button data-sub="money">Money</button>
  </div>
@@ -1024,7 +1179,7 @@ ol.num{padding-left:20px}ol.num li{margin:8px 0}
 <!-- TIMING -->
 <section class="tab" id="t-timing">
  <h2>Timing</h2>
- <p class="intro">Three techniques, each answering a different question. Profections say which part of life a given year is about. Firdaria say which planet runs a multi-year chapter. Transits say when outside events press on specific points. When all three point at the same planet, that's when things happen.</p>
+ <p class="intro">Three techniques, each answering a different question. Profections say which part of life a given year is about. Firdaria say which planet runs a multi-year chapter. Transits say when outside events press on specific points. When all three point at the same planet, that's when things happen.</p><div class="film" data-film="timing"></div><div class="keys"><div class="key"><div class="ic"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 12a4 4 0 1 1-8 0a4 4 0 1 1 8 0ZM8 3a4 4 0 0 0 8 0M12 16v5.5M9 19h6"/></svg></div><b>Now: Mercury, then Mars</b><span>Mars runs the sub-period from June 2026 to April 2028.</span></div><div class="key"><div class="ic"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 6.5c0 4 2.6 6.5 6.5 6.5s6.5-2.5 6.5-6.5M12 13v8M9 18h6M14.5 6.8a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0Z"/></svg></div><b>2026–27: Pluto on Neptune</b><span>Old ideas of what your career should look like get remade.</span></div><div class="key"><div class="ic"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v12.5M5 6h6M8 11.5c1.6-2.6 6.4-3 6.8.6.3 2.6-2.6 4.2-2.6 6.6 0 1.5 1.1 2.3 2.4 2.3"/></svg></div><b>2029–30: Saturn return</b><span>First exact on 23 Aug 2029: what you built gets tested and rewarded.</span></div></div>
  <div class="grid3">
   <div class="card"><h4>Profection · now</h4><h3 style="margin-top:0">2nd house, Mercury</h3><p class="small">Age 25, until 26 December 2026. Money, resources and values, run by the 9th-house mind.</p></div>
   <div class="card"><h4>Profection · from 27 Dec</h4><h3 style="margin-top:0">3rd house, Moon</h3><p class="small">Age 26. The North Node's house: voice, writing, siblings, daily life. The year's lord sits on your Midheaven.</p></div>
@@ -1155,45 +1310,328 @@ ol.num{padding-left:20px}ol.num li{margin:8px 0}
 </section>
 </main>
 <footer class="foot">Natal chart analysis for Randy · calculated with Swiss Ephemeris · Hellenistic, medieval and modern Western technique</footer>
-<script>
-(function(){
-const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
-const TABS=["overview","story","planets","houses","aspects","strength","points","rare","life","timing","reference"];
-/* ---------- router ---------- */
-function showSub(group,key){
- const panels=$$('[id^="'+group+'-"]').filter(e=>e.classList.contains('sub'));
- if(!panels.length)return;
- if(!panels.some(p=>p.id===group+'-'+key))key=panels[0].id.slice(group.length+1);
- panels.forEach(p=>p.classList.toggle('on',p.id===group+'-'+key));
- $$('.subnav[data-group="'+group+'"] button').forEach(b=>b.classList.toggle('on',b.dataset.sub===key));
-}
-function route(){
- let [tab,sub]=(location.hash.slice(1)||"overview").split("/");
- if(!TABS.includes(tab))tab="overview";
- $$('.tab').forEach(t=>t.classList.toggle('on',t.id==='t-'+tab));
- $$('nav.tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+tab));
- if(tab==="planets")showSub("planets",sub||"sun");
- if(tab==="life")showSub("life",sub||"strengths");
- if(tab==="aspects"&&sub){const d=document.getElementById('asp-'+sub);if(d){d.open=true;setTimeout(()=>d.scrollIntoView({behavior:"smooth",block:"center"}),60);return}}
- const on=$('nav.tabs a.on'); if(on&&on.scrollIntoView)on.scrollIntoView({inline:"center",block:"nearest"});
- const hdr=document.querySelector('header.top');const h=hdr?hdr.offsetHeight:0;if(window.scrollY>h)window.scrollTo({top:h});
-}
-$$('.subnav').forEach(n=>n.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;location.hash=n.dataset.group+'/'+b.dataset.sub}));
-window.addEventListener('hashchange',route);
+<script>const GL={
+sun:"M20 12a8 8 0 1 1-16 0a8 8 0 1 1 16 0ZM12 12l.01 0",
+moon:"M7 3.5A9 9 0 1 1 7 20.5A10 10 0 0 0 7 3.5Z",
+mercury:"M16 12a4 4 0 1 1-8 0a4 4 0 1 1 8 0ZM8 3a4 4 0 0 0 8 0M12 16v5.5M9 19h6",
+venus:"M17 9a5 5 0 1 1-10 0a5 5 0 1 1 10 0ZM12 14v7.5M8.5 18h7",
+mars:"M15 14.5a5 5 0 1 1-10 0a5 5 0 1 1 10 0ZM13.6 11L20 4.5M14.5 4.5H20V10",
+jupiter:"M5.5 8.5C5.5 5 10 3.8 10.8 7c.8 3.4-2.6 7.2-5.3 9.2H19.5M15.5 4.5v16",
+saturn:"M8 3v12.5M5 6h6M8 11.5c1.6-2.6 6.4-3 6.8.6.3 2.6-2.6 4.2-2.6 6.6 0 1.5 1.1 2.3 2.4 2.3",
+uranus:"M6 4v11M18 4v11M6 9.5h12M12 4v12.2M13.8 18.4a1.8 1.8 0 1 1-3.6 0a1.8 1.8 0 1 1 3.6 0Z",
+neptune:"M5 5c0 5 2.8 7.5 7 7.5s7-2.5 7-7.5M12 4v17M8.5 17.5h7M5 5l-1 1.5M5 5l1 1.5M19 5l-1 1.5M19 5l1 1.5M12 4l-1 1.5M12 4l1 1.5",
+pluto:"M5.5 6.5c0 4 2.6 6.5 6.5 6.5s6.5-2.5 6.5-6.5M12 13v8M9 18h6M14.5 6.8a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0Z",
+node:"M7.5 16C4.5 13.5 4 11 4 9.5a8 8 0 0 1 16 0c0 1.5-.5 4-3.5 6.5M9.5 18a2.2 2.2 0 1 1-4.4 0a2.2 2.2 0 1 1 4.4 0ZM18.9 18a2.2 2.2 0 1 1-4.4 0a2.2 2.2 0 1 1 4.4 0Z",
+chiron:"M10 3v12.6M10 9.2l6-5.7M10 9.2l6 5.4M12.8 18.4a2.8 2.8 0 1 1-5.6 0a2.8 2.8 0 1 1 5.6 0Z",
+lilith:"M15 3A6 6 0 1 0 15 15A7 7 0 0 1 15 3ZM12 15v6.5M9 18.5h6",
+fortune:"M20 12a8 8 0 1 1-16 0a8 8 0 1 1 16 0ZM6.4 6.4l11.2 11.2M17.6 6.4L6.4 17.6",
+aries:"M12 21V9.5M12 9.5C12 5 9.5 3.2 7.3 3.4 4.8 3.6 3.5 6 4.2 8.6M12 9.5c0-4.5 2.5-6.3 4.7-6.1 2.5.2 3.8 2.6 3.1 5.2",
+taurus:"M17.5 15a5.5 5.5 0 1 1-11 0a5.5 5.5 0 1 1 11 0ZM3.5 3.5c1.6 3.7 4.6 5.6 8.5 5.6s6.9-1.9 8.5-5.6",
+gemini:"M5 4c4.2 1.6 9.8 1.6 14 0M5 20c4.2-1.6 9.8-1.6 14 0M9 5.2v13.6M15 5.2v13.6",
+cancer:"M9.5 9.5a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0ZM19.5 14.5a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0ZM7 7c3.5-3.2 9.5-3.2 13 .5M17 17c-3.5 3.2-9.5 3.2-13-.5",
+leo:"M10 15.5a3 3 0 1 1-6 0a3 3 0 1 1 6 0ZM10 15.5C10 12 7.5 10 7.5 7.3a4.5 4.5 0 0 1 9 0c0 3.5-3.5 6.2-3.5 10 0 3 2.8 3.8 4.7 2.2",
+virgo:"M3.5 6c1.5 0 2 1 2 3v11M5.5 9c0-2 1.1-3 2.3-3s2.3 1 2.3 3v11M10.1 9c0-2 1.1-3 2.3-3s2.3 1 2.3 3v8c0 2 1.5 3.2 3.3 3.2M14.7 14.5c1.4-2.3 4.8-2.2 5 .6.2 2.6-2.6 4.6-6.6 5.4",
+libra:"M4 20h16M4 15.5h5.2c-2-1.5-3.1-3.6-2.6-6.1C7.2 6.5 9.5 5 12 5s4.8 1.5 5.4 4.4c.5 2.5-.6 4.6-2.6 6.1H20",
+scorpio:"M3 6c1.5 0 2 1 2 3v11M5 9c0-2 1.1-3 2.3-3s2.3 1 2.3 3v11M9.6 9c0-2 1.1-3 2.3-3s2.3 1 2.3 3v8.5c0 1.6 1 2.5 2.5 2.5h4M18.5 17.5l2.5 2.5-2.5 2.5",
+sagittarius:"M4 20L20 4M12 4h8v8M7.5 11l5.5 5.5",
+capricorn:"M3 5.5c1.6 0 2.5 1.4 3 3.4l2.8 10.6 3.4-12.4c.5-1.6 2.3-1.6 2.3.1v10.3c0 2.2 1.6 3.7 3.3 3.5 1.7-.2 2.9-1.7 2.6-3.4-.3-1.8-2-2.9-3.6-2.5-1.1.3-1.8 1.1-2.3 1.9",
+aquarius:"M3 10.5l3-3 3 3 3-3 3 3 3-3 3 3M3 17l3-3 3 3 3-3 3 3 3-3 3 3",
+pisces:"M5.5 3c3.8 3.8 3.8 14.2 0 18M18.5 3c-3.8 3.8-3.8 14.2 0 18M6.8 12h10.4",
+conj:"M14 14.5a4.2 4.2 0 1 1-8.4 0a4.2 4.2 0 1 1 8.4 0ZM12.9 11.6L19 5.5",
+sext:"M12 4v16M5.1 8l13.8 8M18.9 8L5.1 16",
+square:"M5.5 5.5h13v13h-13Z",
+trine:"M12 4.5l8.2 14.5H3.8Z",
+opp:"M10 17a3 3 0 1 1-6 0a3 3 0 1 1 6 0ZM20 7a3 3 0 1 1-6 0a3 3 0 1 1 6 0ZM9.2 14.8l5.6-5.6",
+quinc:"M5 4h14M12 4v8.5M6 20l6-7.5 6 7.5",
+semisq:"M18 6L6.5 18H19"
+};
+const CH={"☉":"sun","☽":"moon","☿":"mercury","♀":"venus","♂":"mars","♃":"jupiter","♄":"saturn","♅":"uranus","♆":"neptune","♇":"pluto","☊":"node","⚷":"chiron","⚸":"lilith","⊗":"fortune","♈":"aries","♉":"taurus","♊":"gemini","♋":"cancer","♌":"leo","♍":"virgo","♎":"libra","♏":"scorpio","♐":"sagittarius","♑":"capricorn","♒":"aquarius","♓":"pisces","☌":"conj","⚹":"sext","□":"square","△":"trine","☍":"opp","⚻":"quinc","∠":"semisq"};
 
-/* ---------- bars ---------- */
-const SC=[["Mars",11,11],["Venus",-5,22],["Saturn",3,3],["Moon",-5,10],["Mercury",-5,5],["Sun",-5,4],["Jupiter",-4,3]];
-const MIN=-8,MAX=24,pct=v=>(v-MIN)/(MAX-MIN)*100,Z=pct(0);
-function bar(el,lo,hi,color,top,h){const i=document.createElement('i');i.style.left=pct(Math.min(lo,hi))+'%';i.style.width=(pct(Math.max(lo,hi))-pct(Math.min(lo,hi)))+'%';i.style.background=color;if(top!=null){i.style.top=top+'px';i.style.bottom='auto';i.style.height=h+'px'}el.appendChild(i)}
-function rows(id,fn){const root=document.getElementById(id);if(!root)return;SC.forEach(([n,e,a])=>{const r=document.createElement('div');r.className='brow';r.innerHTML='<span class="name">'+n+'</span><span class="btrack"><span class="zero" style="left:'+Z+'%"></span></span><span class="v">'+((e+a)>0?'+':'')+(e+a)+'</span>';fn(r.querySelector('.btrack'),e,a);root.appendChild(r)})}
-rows('miniBars',(t,e,a)=>bar(t,0,e+a,(e+a)>=0?'linear-gradient(90deg,#8d7440,#cfa95f)':'#b06a6a'));
-rows('scoreBars',(t,e,a)=>{t.style.height='18px';bar(t,0,e,'#9c7f45',2,6);bar(t,0,a,'#78bfb2',10,6)});
-function simple(id,data,max){const root=document.getElementById(id);if(!root)return;data.forEach(([n,v,c,who])=>{const r=document.createElement('div');r.className='brow';r.style.gridTemplateColumns='92px 1fr 30px';r.innerHTML='<span class="name">'+n+'</span><span class="btrack" title="'+who+'"><i style="left:0;width:'+(v/max*100)+'%;background:'+c+'"></i></span><span class="v">'+v+'</span>';root.appendChild(r)})}
-simple('elemBars',[["Earth",6,"var(--earth)","Sun, Moon, Mercury, Saturn, Asc, MC"],["Air",2,"var(--air)","Venus, Jupiter"],["Water",1,"var(--water)","Mars"],["Fire",0,"var(--fire)","none"]],6);
-simple('modeBars',[["Fixed",6,"var(--violet)","Venus, Mars, Saturn, Uranus, Neptune, Asc"],["Cardinal",4,"var(--gold)","Sun, Moon, Mercury, MC"],["Mutable",2,"var(--teal)","Jupiter, Pluto"]],6);
 
-/* ---------- ranked aspects ---------- */
-const TOP=[
+/* ===== film engine: illustrated, animated intros drawn on canvas ===== */
+const FW=1280,FH=720,TAU=Math.PI*2;
+const FC={rose:'#ebb59c',champ:'#f3d5a5',blush:'#dc96a8',sage:'#a9c6a1',teal:'#8ccabf',violet:'#b9a5ea',red:'#e48d97',ink:'#fff6f0',dim:'rgba(255,240,232,.62)',fire:'#ec9a72',earth:'#c9a87a',air:'#9cc1e0',water:'#86a9d8',skin:'#f2c8a8'};
+const FEL=[FC.fire,FC.earth,FC.air,FC.water];
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const win=(t,a,b,fi=.7,fo=.7)=>Math.min(seg(t,a,a+fi),1-seg(t,b-fo,b));
+const Ez={io:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,o:t=>1-Math.pow(1-t,3),back:t=>{const c=1.6;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)},sine:t=>-(Math.cos(Math.PI*t)-1)/2};
+const lerp=(a,b,t)=>a+(b-a)*t;
+function rng(s){return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
+const STARS=(()=>{const r=rng(11);return Array.from({length:560},()=>({x:r()*2-1,y:r()*2-1,z:r(),s:r()*1.4+.35,p:r()*TAU,c:r()<.1?FC.champ:r()<.18?FC.blush:'#ffffff'}))})();
+const SER='"Cormorant Garamond",Georgia,serif',SAN='Inter,-apple-system,sans-serif';
+const PATHS={};function P2(k){return PATHS[k]||(PATHS[k]=new Path2D(GL[k]))}
+const FASC=41.2667,FMC=294.0347;
+const FCUSP=[41.2667,70.4667,92.6333,114.0347,139.25,174.1833,221.2667,250.4667,272.6333,294.0347,319.25,354.1833];
+const FPL=[["sun",276.318],["moon",298.514],["mercury",277.449],["venus",322.255],["mars",212.454],["jupiter",62.556],["saturn",54.788],["uranus",318.449],["neptune",305.180],["pluto",253.616]];
+const FSIGN=["aries","taurus","gemini","cancer","leo","virgo","libra","scorpio","sagittarius","capricorn","aquarius","pisces"];
+const FASP=[["sun","mercury","n0"],["sun","mars","e"],["moon","saturn","e"],["moon","mars","h"],["moon","jupiter","e"],["mercury","mars","e"],["venus","saturn","h"],["venus","uranus","n0"],["mars","neptune","h"],["mars","jupiter","q"],["jupiter","neptune","e"],["saturn","uranus","h"],["uranus","pluto","e"],["moon","neptune","n0"]];
+const ACOL={h:FC.red,e:FC.teal,n0:FC.champ,q:FC.violet};
+
+function neb(c,x,y,r,col){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)}
+function sky(c,t,o={}){const g=c.createLinearGradient(0,0,0,FH);g.addColorStop(0,o.top||'#0c0612');g.addColorStop(1,o.bot||'#1b0f24');c.fillStyle=g;c.fillRect(0,0,FW,FH);
+ neb(c,FW*.22+Math.sin(t*.13)*50,FH*.28,460,o.n1||'rgba(220,150,168,.17)');neb(c,FW*.82,FH*.68+Math.cos(t*.1)*40,520,o.n2||'rgba(140,110,220,.15)');neb(c,FW*.55,FH*.1,340,'rgba(243,213,165,.06)')}
+function stars(c,t,o={}){const sp=o.speed||0,cx=o.cx??FW/2,cy=o.cy??FH/2,al=o.alpha??1,sc=o.scale||1;
+ for(const s of STARS){let z=sp?(s.z+t*sp)%1:s.z;const k=sp?.22/(1.03-z):(.55+z*.6)*sc;const x=cx+s.x*FW*k,y=cy+s.y*FH*k;if(x<-4||x>FW+4||y<-4||y>FH+4)continue;
+  const tw=.6+.4*Math.sin(t*1.7+s.p*3);c.globalAlpha=al*tw*(sp?Math.min(1,z*3):(.3+s.z*.7));c.fillStyle=s.c;const r=s.s*(sp?(.35+z*1.7):1);c.beginPath();c.arc(x,y,r,0,TAU);c.fill()}
+ c.globalAlpha=1}
+function shoot(c,t,a,x0,y0,dx,dy){const p=seg(t,a,a+.9);if(p<=0||p>=1)return;const x=x0+dx*p,y=y0+dy*p;const g=c.createLinearGradient(x,y,x-dx*.25,y-dy*.25);g.addColorStop(0,'rgba(255,246,240,'+(1-p)+')');g.addColorStop(1,'rgba(255,246,240,0)');c.strokeStyle=g;c.lineWidth=2;c.beginPath();c.moveTo(x,y);c.lineTo(x-dx*.25,y-dy*.25);c.stroke()}
+function txt(c,s,x,y,o={}){if((o.alpha??1)<=0)return;c.save();c.globalAlpha=o.alpha??1;c.fillStyle=o.color||FC.ink;c.textAlign=o.align||'center';c.textBaseline=o.base||'middle';
+ c.font=(o.italic?'italic ':'')+(o.weight||500)+' '+(o.size||32)+'px '+(o.sans?SAN:SER);if('letterSpacing' in c)c.letterSpacing=(o.ls||0)+'px';if(o.glow){c.shadowColor=o.glowc||o.color||FC.ink;c.shadowBlur=o.glow}c.fillText(s,x,y);c.restore()}
+function glyph(c,k,x,y,size,col,p=1,o={}){if(p<=0)return;c.save();c.translate(x-size/2,y-size/2);c.scale(size/24,size/24);c.strokeStyle=col;c.lineWidth=o.lw||1.6;c.lineCap='round';c.lineJoin='round';c.globalAlpha=o.alpha??1;
+ if(o.glow){c.shadowColor=col;c.shadowBlur=o.glow*24/size}if(p<1){c.setLineDash([p*100,400])}c.stroke(P2(k));c.restore()}
+function disc(c,x,y,r,fill,stroke,lw=1.5){c.beginPath();c.arc(x,y,r,0,TAU);if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke()}}
+function medal(c,k,x,y,r,p,col=FC.champ){if(p<=0)return;const s=Ez.back(clamp(p));c.save();c.globalAlpha=clamp(p*1.5);c.translate(x,y);c.scale(s,s);
+ neb(c,0,0,r*2.2,'rgba(235,181,156,.22)');disc(c,0,0,r,'rgba(26,14,30,.9)');const g=c.createLinearGradient(-r,-r,r,r);g.addColorStop(0,FC.champ);g.addColorStop(.5,FC.rose);g.addColorStop(1,FC.blush);c.strokeStyle=g;c.lineWidth=2;c.beginPath();c.arc(0,0,r,-Math.PI/2,-Math.PI/2+TAU*clamp(p*1.3));c.stroke();
+ c.restore();glyph(c,k,x,y,r*1.05,col,clamp(p*1.4-.2),{glow:12,alpha:clamp(p*1.5)})}
+const ang=l=>(180+(l-FASC))*Math.PI/180;
+const pxy=(cx,cy,l,r)=>[cx+r*Math.cos(ang(l)),cy-r*Math.sin(ang(l))];
+function chartWheel(c,cx,cy,R,p,o={}){const al=o.alpha??1;c.save();c.globalAlpha=al;
+ const a=Ez.io(seg(p,0,.3));c.lineWidth=1.4;c.strokeStyle='rgba(242,205,186,.35)';
+ [R,R*.84,R*.52].forEach(r=>{c.beginPath();c.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+TAU*a);c.stroke()});
+ for(let i=0;i<12;i++){const q=seg(p,.12+i*.02,.32+i*.02);if(q<=0)continue;const [x1,y1]=pxy(cx,cy,i*30,R*.84),[x2,y2]=pxy(cx,cy,i*30,R);c.globalAlpha=al*q;c.strokeStyle='rgba(242,205,186,.3)';c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();
+  const [gx,gy]=pxy(cx,cy,i*30+15,R*.92);glyph(c,FSIGN[i],gx,gy,R*.1,FEL[i%4],q,{alpha:al})}
+ c.globalAlpha=al;const hq=seg(p,.3,.5);if(hq>0)FCUSP.forEach((l,i)=>{const an=i%3===0;const [x1,y1]=pxy(cx,cy,l,R*.52),[x2,y2]=pxy(cx,cy,l,an?R*1.04:R*.84);c.globalAlpha=al*hq;c.strokeStyle=an?FC.rose:'rgba(242,205,186,.22)';c.lineWidth=an?2:1;c.beginPath();c.moveTo(x1,y1);c.lineTo(lerp(x1,x2,hq),lerp(y1,y2,hq));c.stroke()});
+ c.globalAlpha=al;const ap=seg(p,.68,1);if(ap>0)(o.asp||FASP).forEach((x,i)=>{const q=seg(ap,i/18,i/18+.4);if(q<=0)return;const A=FPL.find(z=>z[0]===x[0]),B=FPL.find(z=>z[0]===x[1]);const [x1,y1]=pxy(cx,cy,A[1],R*.5),[x2,y2]=pxy(cx,cy,B[1],R*.5);
+  const dim=o.hl&&!(o.hl.includes(x[0])&&o.hl.includes(x[1]));c.globalAlpha=al*(dim?.15:.85);c.strokeStyle=ACOL[x[2]];c.lineWidth=dim?1:1.6;c.beginPath();c.moveTo(x1,y1);c.lineTo(lerp(x1,x2,Ez.o(q)),lerp(y1,y2,Ez.o(q)));c.stroke()});
+ const spread={};FPL.forEach(x=>spread[x[0]]=x[1]);spread.mercury=281;spread.sun=272;spread.uranus=316;spread.venus=327;spread.jupiter=65;spread.saturn=52.5;spread.moon=296;spread.neptune=306;const rad={mercury:.56,neptune:.56,venus:.56,jupiter:.56};
+ FPL.forEach(([k,l],i)=>{const q=Ez.back(seg(p,.42+i*.025,.62+i*.025));if(q<=0)return;const r=lerp(0,R*(rad[k]||.69),q);const [x,y]=pxy(cx,cy,spread[k],r);const dim=o.hl&&!o.hl.includes(k);
+  c.globalAlpha=al*clamp(q)*(dim?.35:1);disc(c,x,y,R*.065,'rgba(24,13,28,.92)',dim?'rgba(242,205,186,.25)':FC.rose,1.4);glyph(c,k,x,y,R*.075,dim?'rgba(255,240,232,.5)':FC.ink,1,{alpha:al*(dim?.5:1)})});
+ c.restore()}
+function earth(c,t,rise,o={}){const cy=FH+1500-rise*260,cx=FW/2;c.save();const g=c.createRadialGradient(cx,cy,1500,cx,cy,1680);g.addColorStop(0,'rgba(140,202,191,.32)');g.addColorStop(.4,'rgba(220,150,168,.12)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,FW,FH);
+ const g2=c.createLinearGradient(0,cy-1500,0,FH);g2.addColorStop(0,'#1f2a3c');g2.addColorStop(1,'#0b1018');c.fillStyle=g2;c.beginPath();c.arc(cx,cy,1500,0,TAU);c.fill();
+ c.strokeStyle='rgba(169,198,161,.55)';c.lineWidth=2;c.beginPath();c.arc(cx,cy,1500,Math.PI*1.2,Math.PI*1.8);c.stroke();
+ const r=rng(5);for(let i=0;i<140;i++){const a=Math.PI*1.38+r()*Math.PI*.24,rr=1500-8-r()*90;const x=cx+rr*Math.cos(a),y=cy+rr*Math.sin(a);if(y>FH)continue;c.globalAlpha=(.3+.7*r())*(.6+.4*Math.sin(t*2+i));c.fillStyle=r()<.5?FC.champ:'#fff';c.beginPath();c.arc(x,y,r()*1.6+.5,0,TAU);c.fill()}c.globalAlpha=1;c.restore();return cy}
+function baby(c,x,y,s,t,a){if(a<=0)return;c.save();c.globalAlpha=a;c.translate(x,y+Math.sin(t*1.3)*5*s);c.scale(s,s);
+ neb(c,0,10,260,'rgba(243,213,165,.30)');neb(c,0,10,150,'rgba(255,240,226,.20)');
+ c.fillStyle='#c9768c';c.beginPath();c.arc(0,-52,62,0,TAU);c.fill();
+ const bg=c.createLinearGradient(-80,-20,80,140);bg.addColorStop(0,'#f2b7c2');bg.addColorStop(1,'#d98a9f');c.fillStyle=bg;
+ c.beginPath();c.moveTo(-72,-14);c.bezierCurveTo(-96,62,-44,138,0,142);c.bezierCurveTo(44,138,96,62,72,-14);c.bezierCurveTo(56,-40,-56,-40,-72,-14);c.fill();
+ c.fillStyle=FC.skin;c.beginPath();c.arc(0,-50,45,0,TAU);c.fill();
+ c.fillStyle='#e9a3b3';c.beginPath();c.moveTo(-74,-6);c.bezierCurveTo(-30,-30,30,-30,74,-6);c.bezierCurveTo(60,16,-60,16,-74,-6);c.fill();
+ c.strokeStyle='rgba(160,80,104,.55)';c.lineWidth=3;c.lineCap='round';c.beginPath();c.moveTo(-60,30);c.quadraticCurveTo(0,62,58,24);c.stroke();c.beginPath();c.moveTo(-40,80);c.quadraticCurveTo(10,100,46,70);c.stroke();
+ c.strokeStyle='#6b3f4f';c.lineWidth=3;c.beginPath();c.arc(-16,-54,8,.15*Math.PI,.85*Math.PI);c.stroke();c.beginPath();c.arc(16,-54,8,.15*Math.PI,.85*Math.PI);c.stroke();
+ c.beginPath();c.arc(0,-34,6,.2*Math.PI,.8*Math.PI);c.stroke();
+ c.fillStyle='rgba(232,120,140,.35)';c.beginPath();c.arc(-27,-38,9,0,TAU);c.fill();c.beginPath();c.arc(27,-38,9,0,TAU);c.fill();
+ c.strokeStyle='#a0685a';c.lineWidth=3.2;c.beginPath();c.moveTo(-2,-94);c.bezierCurveTo(10,-104,22,-92,12,-84);c.stroke();
+ c.restore()}
+function sparkle(c,x,y,r,a,col=FC.champ){if(a<=0)return;c.save();c.globalAlpha=a;c.translate(x,y);c.fillStyle=col;c.beginPath();for(let i=0;i<4;i++){const an=i*Math.PI/2;c.lineTo(Math.cos(an)*r,Math.sin(an)*r);c.lineTo(Math.cos(an+Math.PI/4)*r*.22,Math.sin(an+Math.PI/4)*r*.22)}c.closePath();c.fill();neb(c,0,0,r*2.2,'rgba(243,213,165,.35)');c.restore()}
+function sunDisc(c,x,y,r,a=1){c.save();c.globalAlpha=a;neb(c,x,y,r*3.2,'rgba(243,213,165,.35)');const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'#fff6e0');g.addColorStop(.6,'#f6d79e');g.addColorStop(1,'#eaa56f');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,TAU);c.fill();c.restore()}
+function moonDisc(c,x,y,r,col='#140b18',a=1){c.save();c.globalAlpha=a;c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,TAU);c.fill();c.restore()}
+function corona(c,x,y,r,a,t){if(a<=0)return;c.save();c.globalAlpha=a;const g=c.createRadialGradient(x,y,r*.95,x,y,r*2.6);g.addColorStop(0,'rgba(255,246,230,.95)');g.addColorStop(.25,'rgba(243,213,165,.45)');g.addColorStop(1,'rgba(220,150,168,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,r*2.6,0,TAU);c.fill();
+ c.strokeStyle='rgba(255,246,230,.5)';c.lineWidth=1.2;for(let i=0;i<36;i++){const an=i/36*TAU+t*.05,l=r*(1.25+.5*Math.abs(Math.sin(i*2.3)));c.beginPath();c.moveTo(x+Math.cos(an)*r*1.02,y+Math.sin(an)*r*1.02);c.lineTo(x+Math.cos(an)*l,y+Math.sin(an)*l);c.stroke()}c.restore();moonDisc(c,x,y,r)}
+function bar(c,x,y,w,h,v,col,a=1){c.save();c.globalAlpha=a;c.fillStyle='rgba(255,240,232,.08)';rr(c,x,y,w,h,h/2);c.fill();if(v>0){const g=c.createLinearGradient(x,0,x+w,0);g.addColorStop(0,FC.champ);g.addColorStop(.5,FC.rose);g.addColorStop(1,col||FC.blush);c.fillStyle=g;rr(c,x,y,w*v,h,h/2);c.fill()}c.restore()}
+function rr(c,x,y,w,h,r){r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function pill(c,s,x,y,a,col=FC.champ){if(a<=0)return;c.save();c.globalAlpha=a;c.font='600 17px '+SAN;const w=c.measureText(s).width+40;rr(c,x-w/2,y-21,w,42,21);c.fillStyle='rgba(26,14,30,.82)';c.fill();c.strokeStyle=col;c.lineWidth=1.2;c.stroke();c.restore();txt(c,s,x,y+1,{size:17,sans:1,weight:600,color:col,alpha:a})}
+function vign(c){const g=c.createRadialGradient(FW/2,FH/2,FH*.35,FW/2,FH/2,FH*.95);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.55)');c.fillStyle=g;c.fillRect(0,0,FW,FH)}
+function fadeBlack(c,a){if(a<=0)return;c.fillStyle='rgba(8,4,10,'+a+')';c.fillRect(0,0,FW,FH)}
+function icon(c,k,x,y,s,col,p){/* simple line icons for life film */c.save();c.translate(x,y);c.scale(s/48,s/48);c.strokeStyle=col;c.lineWidth=2.4;c.lineCap='round';c.lineJoin='round';if(p<1)c.setLineDash([p*220,600]);const P={
+ mountain:'M4 40L18 16l8 12 6-8 12 20Z M15 21l3 3 3-3',shield:'M24 4l16 6v12c0 10-7 17-16 22C15 39 8 32 8 22V10Z',spark:'M24 4v12M24 32v12M4 24h12M32 24h12M10 10l8 8M30 30l8 8M38 10l-8 8M18 30l-8 8',
+ eye:'M4 24s8-14 20-14 20 14 20 14-8 14-20 14S4 24 4 24Z M30 24a6 6 0 1 1-12 0a6 6 0 1 1 12 0Z',rose:'M24 44V24 M24 24c-8 0-12-6-12-12 6 0 12 4 12 12Z M24 24c8 0 12-6 12-12-6 0-12 4-12 12Z M24 24c-4-4-4-12 0-18 4 6 4 14 0 18Z M24 34c-4-4-10-4-12 0 4 2 9 2 12 0Z',
+ heart:'M24 42S6 31 6 18a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 13-18 24-18 24Z',ladder:'M14 44V4M34 44V4M14 12h20M14 22h20M14 32h20',coin:'M42 24a18 18 0 1 1-36 0a18 18 0 1 1 36 0Z M24 14v20M19 18h7a3 3 0 0 1 0 6h-4a3 3 0 0 0 0 6h7'}[k];c.stroke(new Path2D(P));c.restore()}
+
+/* ---------- the films ---------- */
+const FILMS={
+overview:{dur:44,poster:27.6,label:'Watch your chart’s story',caps:[
+ [.8,5.8,'27 December 2000','Towson, Maryland. 1:24 in the afternoon.'],
+ [6.4,12,'Your Sun lands exactly on a star','Kaus Borealis, the top of the Archer’s bow, sits at 6°19′ Capricorn. So does your Sun.'],
+ [12.4,17.6,'Born two days after a solar eclipse','The new moon on 25 December eclipsed the Sun at 4° Capricorn.'],
+ [18,22.8,'The Sun is high over Maryland','Born above the horizon: a day chart, where Saturn works for you.'],
+ [23.2,28.8,'Randy arrives with Taurus rising','Venus rules Taurus, so Venus steers the whole chart.'],
+ [29.2,34.6,'Your sky, drawn exactly','Ten planets, twelve houses, and the angles that connect them.'],
+ [35,40.6,'Capricorn Sun, Capricorn Moon, Taurus rising','Venus and Saturn trade signs. Mars is the strongest planet. The Moon sits on the Midheaven.']],
+ draw(c,t){
+  const fly=t<18?.035:0;sky(c,t);
+  if(t<18)stars(c,t,{speed:fly,alpha:1-seg(t,16,18)});else stars(c,t,{alpha:seg(t,17,19)});
+  shoot(c,t,2.4,200,120,520,180);shoot(c,t,25.5,1050,90,-460,170);
+  // 1 date
+  const a1=win(t,.6,6.2,1.2,.8);txt(c,'27 · XII · 2000',FW/2,FH/2-20,{size:96,alpha:a1,glow:30,glowc:FC.rose,ls:4});txt(c,'TOWSON, MARYLAND  ·  1:24 PM',FW/2,FH/2+62,{size:15,sans:1,weight:600,ls:6,color:FC.rose,alpha:a1});
+  // 2 constellation + sun on star
+  const a2=win(t,6,12.3,1,.8);if(a2>0){const ox=FW/2,oy=FH/2-40;const S=[[-330,-40],[-220,-110],[-90,-70],[40,-120],[170,-90],[300,-130],[250,10],[120,90],[-30,110],[-180,70],[-330,-40]];
+   c.save();c.globalAlpha=a2;c.strokeStyle='rgba(243,213,165,.5)';c.lineWidth=1.3;const q=seg(t,6.6,9.4);c.beginPath();S.forEach((p,i)=>{const k=clamp(q*S.length-i);if(i===0)c.moveTo(ox+p[0],oy+p[1]);else if(k>0){const pr=S[i-1];c.lineTo(ox+lerp(pr[0],p[0],k),oy+lerp(pr[1],p[1],k))}});c.stroke();
+   S.forEach((p,i)=>{if(i<S.length-1){disc(c,ox+p[0],oy+p[1],3.2,'#fff');neb(c,ox+p[0],oy+p[1],18,'rgba(255,246,240,.35)')}});c.restore();
+   txt(c,'Capricorn',ox,oy-200,{size:44,italic:1,alpha:a2*seg(t,7,8),color:FC.champ});glyph(c,'capricorn',ox,oy-150,40,FC.rose,seg(t,7.2,8.6),{alpha:a2,glow:10});
+   c.save();c.globalAlpha=a2*.6;c.strokeStyle='rgba(235,181,156,.4)';c.setLineDash([4,8]);c.beginPath();c.moveTo(0,oy+250);c.quadraticCurveTo(ox,oy+60,FW,oy+210);c.stroke();c.restore();
+   const st=[ox+40,oy-120];sparkle(c,st[0],st[1],14+3*Math.sin(t*4),a2);const sp=Ez.io(seg(t,8.4,11.2));const sx=lerp(-60,st[0],sp),sy=lerp(oy+250,st[1],sp)-Math.sin(sp*Math.PI)*60;sunDisc(c,sx,sy,26,a2);
+   txt(c,'6°19′ CAPRICORN  ·  KAUS BOREALIS',st[0],st[1]+64,{size:16,sans:1,weight:600,ls:2,color:FC.champ,alpha:a2*seg(t,11,11.6)})}
+  // 3 eclipse
+  const a3=win(t,12.2,17.9,.8,.8);if(a3>0){const x=FW/2,y=FH/2-30,r=110;sunDisc(c,x,y,r,a3);const mp=Ez.io(seg(t,12.6,15.2));c.save();c.globalAlpha=a3;
+   if(mp<1)moonDisc(c,x+lerp(330,0,mp),y+lerp(-60,0,mp),r*1.01);else corona(c,x,y,r*1.01,1,t);c.restore();
+   if(mp>=1){const f=seg(t,15.2,15.5)-seg(t,15.6,16.4);neb(c,x-70,y-80,80*f+1,'rgba(255,255,255,'+(.9*f)+')')}
+   txt(c,'25 DECEMBER 2000  ·  4°14′ CAPRICORN',x,y+190,{size:14,sans:1,weight:600,ls:5,color:FC.rose,alpha:a3*seg(t,13,14)})}
+  // 4 earth + clock
+  const a4=win(t,17.8,23.2,.9,.8);if(a4>0){const rise=Ez.io(seg(t,17.8,20));c.save();c.globalAlpha=a4;earth(c,t,rise);sunDisc(c,FW*.72,FH*.24,40,a4);
+   const px=FW*.46,py=FH-246+(1-rise)*260;const drop=Ez.back(seg(t,19.6,20.6));c.fillStyle=FC.rose;c.beginPath();c.arc(px,py-34*drop,10,0,TAU);c.fill();c.beginPath();c.moveTo(px-9,py-30*drop);c.lineTo(px,py-12*drop+12*(1-drop));c.lineTo(px+9,py-30*drop);c.fill();neb(c,px,py,60,'rgba(235,181,156,'+(.5*drop)+')');
+   txt(c,'Towson',px,py-70,{size:30,italic:1,alpha:drop});
+   const cx=FW*.24,cy=FH*.33,cr=74,cp=seg(t,19.8,21.6);c.strokeStyle='rgba(243,213,165,.7)';c.lineWidth=2;c.beginPath();c.arc(cx,cy,cr,-Math.PI/2,-Math.PI/2+TAU*Ez.io(cp));c.stroke();
+   for(let i=0;i<12;i++){const an=i/12*TAU-Math.PI/2;c.globalAlpha=a4*cp;c.beginPath();c.moveTo(cx+Math.cos(an)*cr*.84,cy+Math.sin(an)*cr*.84);c.lineTo(cx+Math.cos(an)*cr*.94,cy+Math.sin(an)*cr*.94);c.stroke()}
+   const hp=Ez.o(seg(t,20.6,21.8));const ha=-Math.PI/2+TAU*(1+24/60)/12*hp,ma=-Math.PI/2+TAU*24/60*hp;c.globalAlpha=a4*cp;c.lineWidth=3;c.strokeStyle=FC.ink;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+Math.cos(ha)*cr*.48,cy+Math.sin(ha)*cr*.48);c.stroke();c.lineWidth=2;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+Math.cos(ma)*cr*.72,cy+Math.sin(ma)*cr*.72);c.stroke();
+   c.restore();txt(c,'1:24 PM',cx,cy+cr+34,{size:18,sans:1,weight:600,ls:3,color:FC.champ,alpha:a4*cp})}
+  // 5 baby
+  const a5=win(t,23,29.2,.9,.8);if(a5>0){neb(c,FW/2,FH/2,520,'rgba(220,150,168,'+(.18*a5)+')');baby(c,FW/2,FH/2+10,1.15*lerp(.85,1,Ez.o(seg(t,23,25))),t,a5);
+   for(let i=0;i<9;i++){const an=i/9*TAU+t*.25,rad=250+20*Math.sin(t+i);sparkle(c,FW/2+Math.cos(an)*rad*1.3,FH/2+Math.sin(an)*rad*.75,6+3*Math.sin(t*3+i),a5*seg(t,23.6+i*.12,24.6+i*.12))}
+   medal(c,'taurus',FW*.18,FH*.32,52,seg(t,25,26.4)*a5);txt(c,'Taurus rising',FW*.18,FH*.32+92,{size:24,italic:1,alpha:a5*seg(t,25.6,26.4)});
+   medal(c,'venus',FW*.82,FH*.32,52,seg(t,25.8,27.2)*a5);txt(c,'ruled by Venus',FW*.82,FH*.32+92,{size:24,italic:1,alpha:a5*seg(t,26.4,27.2)})}
+  // 6 wheel
+  const a6=win(t,28.9,35.2,.8,.9);if(a6>0){neb(c,FW/2,FH/2-20,420,'rgba(235,181,156,'+(.14*a6)+')');chartWheel(c,FW/2,FH/2-30,250*lerp(.9,1,Ez.o(seg(t,29,31))),seg(t,29.1,34),{alpha:a6})}
+  // 7 big three + chips
+  const a7=win(t,34.9,42,.9,1);if(a7>0){const y=FH/2-100;[['sun','capricorn','SUN'],['moon','capricorn','MOON'],['taurus','venus','RISING']].forEach((m,i)=>{const x=FW/2+(i-1)*280,p=seg(t,35.2+i*.35,36.6+i*.35)*a7;medal(c,m[0],x,y,64,p);txt(c,m[2],x,y+100,{size:13,sans:1,weight:600,ls:5,color:FC.dim,alpha:p});glyph(c,m[1],x,y+134,26,FC.rose,p,{alpha:p})});
+   [['Venus and Saturn trade signs',FC.champ],['Mars in Scorpio, strongest',FC.red],['Moon on the Midheaven',FC.teal]].forEach((ch,i)=>pill(c,ch[0],FW/2+(i-1)*330,y+212,seg(t,37.4+i*.5,38.2+i*.5)*a7,ch[1]))}
+  const end=seg(t,41.4,43.2);if(end>0){fadeBlack(c,end*.7);txt(c,'Randy',FW/2,FH/2-24,{size:110,italic:1,alpha:end,glow:40,glowc:FC.rose});txt(c,'EXPLORE YOUR CHART BELOW',FW/2,FH/2+64,{size:14,sans:1,weight:600,ls:6,color:FC.rose,alpha:end})}
+  vign(c)}},
+
+story:{dur:28,poster:15,label:'Watch the story',caps:[
+ [.6,6.4,'July 2000: the longest lunar eclipse since 1859','It fell 17′ from the degree that would become your Midheaven.'],
+ [6.8,12.4,'December: a solar eclipse in Capricorn','The last lunation before you were born, two days earlier.'],
+ [12.8,19.6,'Taste and structure trade places','Venus sits in Saturn’s sign and Saturn in Venus’s. Neither can act without the other.'],
+ [20,26.6,'Underneath it all, a quiet engine','Mars in its own sign, Scorpio: the strongest planet, working privately.']],
+ draw(c,t){sky(c,t);stars(c,t,{alpha:.9});
+  const a1=win(t,0,6.6,.8,.8);if(a1>0){const x=FW/2,y=FH/2-40,r=96;const red=Ez.io(seg(t,1,4));neb(c,x,y,r*3,'rgba(228,141,151,'+(.25*red*a1)+')');c.save();c.globalAlpha=a1;const g=c.createRadialGradient(x-20,y-20,0,x,y,r);g.addColorStop(0,`rgb(${Math.round(lerp(250,214,red))},${Math.round(lerp(240,104,red))},${Math.round(lerp(232,84,red))})`);g.addColorStop(1,`rgb(${Math.round(lerp(200,120,red))},${Math.round(lerp(190,50,red))},${Math.round(lerp(200,60,red))})`);c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,TAU);c.fill();
+   const sh=lerp(-260,0,Ez.io(seg(t,.6,3.2)))+lerp(0,260,Ez.io(seg(t,4.6,6.4)));c.globalAlpha=a1*.5;c.fillStyle='#120812';c.beginPath();c.arc(x+sh,y,r*1.6,0,TAU);c.fill();c.restore();
+   txt(c,'MC',x,y-r-46,{size:16,sans:1,weight:600,ls:4,color:FC.champ,alpha:a1*seg(t,2.6,3.4)});glyph(c,'moon',x+r+70,y,40,FC.red,seg(t,2,3.4),{alpha:a1});
+   txt(c,'16 JULY 2000  ·  1 HOUR 46 MINUTES OF TOTALITY',x,y+r+70,{size:14,sans:1,weight:600,ls:4,color:FC.rose,alpha:a1*seg(t,2,3)})}
+  const a2=win(t,6.6,12.8,.8,.8);if(a2>0){const x=FW/2,y=FH/2-30,r=100;sunDisc(c,x,y,r,a2);const mp=Ez.io(seg(t,7,9.6));c.save();c.globalAlpha=a2;if(mp<1)moonDisc(c,x+lerp(-320,0,mp),y,r*1.01);else corona(c,x,y,r*1.01,1,t);c.restore();glyph(c,'capricorn',x,y+r+120,40,FC.rose,seg(t,9.4,11),{alpha:a2,glow:10})}
+  const a3=win(t,12.6,20,.8,.8);if(a3>0){const sw=Ez.io(seg(t,14.6,17.4));const y=FH/2-40;
+   const vx=lerp(FW*.3,FW*.7,sw),sx=lerp(FW*.7,FW*.3,sw),arc=Math.sin(sw*Math.PI)*90;
+   medal(c,'venus',vx,y-arc,70,seg(t,12.8,14)*a3);medal(c,'saturn',sx,y+arc,70,seg(t,13.1,14.3)*a3);
+   glyph(c,'taurus',FW*.3,y+130,44,FC.earth,seg(t,13.4,14.6),{alpha:a3});glyph(c,'aquarius',FW*.7,y+130,44,FC.air,seg(t,13.4,14.6),{alpha:a3});txt(c,'Venus’s home',FW*.3,y+180,{size:20,italic:1,alpha:a3*seg(t,13.6,14.4)*(1-seg(t,14.6,15.2)),color:FC.dim});txt(c,'Saturn’s home',FW*.7,y+180,{size:20,italic:1,alpha:a3*seg(t,13.6,14.4)*(1-seg(t,14.6,15.2)),color:FC.dim});
+   txt(c,'Saturn in Taurus',FW*.3,y+180,{size:20,italic:1,alpha:a3*seg(t,17.8,18.6),color:FC.dim});txt(c,'Venus in Aquarius',FW*.7,y+180,{size:20,italic:1,alpha:a3*seg(t,17.8,18.6),color:FC.dim});
+   c.save();c.globalAlpha=a3*seg(t,15,16)*(1-seg(t,17.2,17.8));c.strokeStyle=FC.champ;c.lineWidth=1.5;c.setLineDash([6,8]);c.lineDashOffset=-t*30;c.beginPath();c.ellipse(FW/2,y,FW*.2,90,0,0,TAU);c.stroke();c.restore()}
+  const a4=win(t,19.8,28,.8,1.4);if(a4>0){const x=FW/2,y=FH/2-40;for(let i=0;i<4;i++){const ph=(t*.6+i/4)%1;c.save();c.globalAlpha=a4*(1-ph)*.6;c.strokeStyle=FC.red;c.lineWidth=2;c.beginPath();c.arc(x,y,80+ph*260,0,TAU);c.stroke();c.restore()}
+   neb(c,x,y,220,'rgba(228,141,151,'+(.35*a4)+')');medal(c,'mars',x,y,80,seg(t,20,21.4)*a4,FC.red);glyph(c,'scorpio',x,y+140,44,FC.water,seg(t,21,22.6),{alpha:a4});txt(c,'+22',x+150,y-70,{size:60,weight:600,color:FC.red,alpha:a4*seg(t,22,23),glow:20})}
+  vign(c)}},
+
+planets:{dur:31,poster:10.5,label:'Meet your planets',caps:[],
+ draw(c,t){sky(c,t);stars(c,t,{alpha:.8});const L=PLANET_LINES;const cx=FW*.34,cy=FH/2;
+  const a0=seg(t,0,1.2)*(1-seg(t,29.6,31));c.save();c.globalAlpha=a0;
+  for(let i=0;i<10;i++){const r=40+i*27;c.strokeStyle='rgba(242,205,186,'+(.09+.05*(i%2))+')';c.lineWidth=1;c.beginPath();c.ellipse(cx,cy,r*1.25,r*.62,-.12,0,TAU);c.stroke()}
+  sunDisc(c,cx,cy,22,a0);
+  L.forEach((p,i)=>{if(i===0)return;const r=40+i*27,an=t*(.5/Math.sqrt(i))+i*1.7;const x=cx+Math.cos(an)*r*1.25*Math.cos(-.12)-Math.sin(an)*r*.62*Math.sin(-.12),y=cy+Math.sin(an)*r*.62+Math.cos(an)*r*1.25*Math.sin(-.12);
+   const act=Math.floor((t-1.4)/2.75)===i;disc(c,x,y,act?9:5,act?FC.champ:'rgba(255,240,232,.6)');if(act)neb(c,x,y,40,'rgba(243,213,165,.5)')});c.restore();
+  const i=Math.floor((t-1.4)/2.75);if(i>=0&&i<10){const p=L[i],lt=(t-1.4)-i*2.75,a=Math.min(seg(lt,0,.5),1-seg(lt,2.35,2.75));const x=FW*.74,y=FH/2-70;
+   medal(c,p[0],x,y,72,Ez.o(seg(lt,0,.8))*a);txt(c,p[1],x,y+118,{size:46,weight:600,alpha:a});glyph(c,p[2],x-82,y+178,30,FC.rose,seg(lt,.2,1),{alpha:a});
+   txt(c,p[3],x-56,y+179,{size:18,sans:1,weight:600,ls:2,color:FC.champ,alpha:a,align:'left'})}
+  const e=seg(t,28.4,30.6);if(e>0){fadeBlack(c,e*.6);txt(c,'Ten planets. One story.',FW/2,FH/2,{size:64,italic:1,alpha:e,glow:30,glowc:FC.rose})}
+  const s=win(t,0,1.6,.4,.5);txt(c,'YOUR PLANETS',FW/2,FH/2,{size:20,sans:1,weight:600,ls:10,color:FC.champ,alpha:s});vign(c)}},
+
+houses:{dur:30,poster:19,label:'Tour the twelve houses',caps:[
+ [.6,5.6,'Twelve houses, twelve rooms of life','The houses say where each planet’s story plays out.'],
+ [5.8,11.4,'Houses 1 to 4: self, money, voice, home','Saturn and Jupiter sit in the 1st. The North Node sits in the 3rd.'],
+ [11.6,17.2,'Houses 5 to 8: pleasure, craft, partners, depth','Mars works in the 6th. Pluto and Chiron sit in the 8th.'],
+ [17.4,23,'Houses 9 to 12: belief, career, community, solitude','The 9th and 10th are packed: Sun, Mercury, Moon, Uranus, Neptune.'],
+ [23.4,29,'Vocation is the loudest theme in the chart','The Moon sits on the Midheaven, and the Midheaven’s ruler trines it.']],
+ draw(c,t){sky(c,t);stars(c,t,{alpha:.7});const cx=FW/2,cy=FH/2-10,R=270;const a=seg(t,0,1)*(1-seg(t,29,30));
+  const occ={1:['saturn','jupiter'],3:['node'],6:['mars'],7:[],8:['pluto','chiron'],9:['sun','mercury'],10:['moon','uranus','neptune','lilith'],11:['venus']};
+  const names=['Self','Money','Voice','Home','Pleasure','Craft','Partners','Depth','Belief','Career','Community','Solitude'];
+  c.save();c.globalAlpha=a;const sweep=t<5.8?-1:t<23.2?Math.floor((t-5.8)/1.45):-2;
+  for(let i=0;i<12;i++){const l0=FCUSP[i],l1=FCUSP[(i+1)%12]+(i===11?360:0);const appear=seg(t,.4+i*.08,1.2+i*.08);if(appear<=0)continue;
+   const on=sweep===i||(sweep===-2&&[0,8,9].includes(i)),dimF=sweep===-2&&!on;c.beginPath();const steps=20;for(let s=0;s<=steps;s++){const [x,y]=pxy(cx,cy,lerp(l0,l1,s/steps),R);s?c.lineTo(x,y):c.moveTo(x,y)}for(let s=steps;s>=0;s--){const [x,y]=pxy(cx,cy,lerp(l0,l1,s/steps),R*.42);c.lineTo(x,y)}c.closePath();
+   c.globalAlpha=a*appear;c.fillStyle=on?'rgba(235,181,156,.32)':(i%2?'rgba(255,240,232,.05)':'rgba(255,240,232,.025)');c.fill();c.strokeStyle='rgba(242,205,186,.25)';c.lineWidth=1;c.stroke();
+   const mid=(l0+l1)/2,[nx,ny]=pxy(cx,cy,mid,R*.52);txt(c,String(i+1),nx,ny,{size:on?30:22,weight:600,color:on?FC.champ:FC.dim,alpha:a*appear*(dimF?.4:1)});
+   const [lx,ly]=pxy(cx,cy,mid,R*1.13);txt(c,names[i],lx,ly,{size:on?24:17,italic:1,color:on?FC.ink:FC.dim,alpha:a*appear*(dimF?.35:.9)});
+   const o=occ[i+1]||[];o.forEach((k,j)=>{const [gx,gy]=pxy(cx,cy,lerp(l0,l1,(j+1)/(o.length+1)),o.length>2?(j%2?R*.66:R*.86):R*.78);const pp=sweep===-1?appear:(sweep>=i||sweep===-2)?1:.35;disc(c,gx,gy,20,'rgba(24,13,28,.92)',on?FC.rose:'rgba(242,205,186,.3)');glyph(c,k,gx,gy,24,on?FC.ink:'rgba(255,240,232,.7)',1,{alpha:a*pp})})}
+  c.restore();
+  if(t>23.2){const p=seg(t,23.6,25);const [mx,my]=pxy(cx,cy,FMC,R*1.02);c.save();c.globalAlpha=a*p;c.strokeStyle=FC.champ;c.lineWidth=2.4;c.beginPath();const [x0,y0]=pxy(cx,cy,FMC,R*.42);c.moveTo(x0,y0);c.lineTo(mx,my);c.stroke();c.restore();sparkle(c,mx,my,16,a*p);txt(c,'MC',mx+30,my-20,{size:20,sans:1,weight:600,color:FC.champ,alpha:a*p})}
+  vign(c)}},
+
+aspects:{dur:30,poster:6,label:'See the aspects come alive',caps:[
+ [.6,4.6,'Aspects are conversations between planets','Each line is an angle. The tighter it is, the louder it speaks.'],
+ [4.8,9.4,'1 · Venus square Saturn','The chart ruler pushes against the governor, and they trade signs. Friction that builds mastery.'],
+ [9.6,14.2,'2 · Sun conjunct Mercury','At 1°08′, your thinking and your identity are fused.'],
+ [14.4,19,'3 · Moon trine Saturn','Saturn holds the Moon from the 1st house: steadiness under pressure.'],
+ [19.2,23.8,'4 · Venus conjunct Uranus','The chart ruler fused with Uranus: original taste, freedom in love.'],
+ [24,29.2,'The whole web','Red lines push, green lines flow, gold lines fuse.']],
+ draw(c,t){sky(c,t);stars(c,t,{alpha:.7});const cx=FW/2,cy=FH/2-14,R=250;const a=seg(t,0,1)*(1-seg(t,29,30));
+  const TOPA=[["venus","saturn","h","square",12.1],["sun","mercury","n0","conj",11.1],["moon","saturn","e","trine",9.6],["venus","uranus","n0","conj",8.9]];
+  const k=t<4.8?-1:t<24?Math.floor((t-4.8)/4.8):9;c.save();c.globalAlpha=a;c.strokeStyle='rgba(242,205,186,.22)';c.lineWidth=1.2;c.beginPath();c.arc(cx,cy,R,0,TAU);c.stroke();
+  if(k===9)FASP.forEach((x,i)=>{const q=seg(t,24.2+i*.12,25+i*.12);const A=FPL.find(z=>z[0]===x[0]),B=FPL.find(z=>z[0]===x[1]);const [x1,y1]=pxy(cx,cy,A[1],R),[x2,y2]=pxy(cx,cy,B[1],R);c.strokeStyle=ACOL[x[2]];c.globalAlpha=a*.8;c.lineWidth=1.6;c.beginPath();c.moveTo(x1,y1);c.lineTo(lerp(x1,x2,q),lerp(y1,y2,q));c.stroke()});
+  TOPA.forEach((x,i)=>{if(i>k&&k!==9)return;const A=FPL.find(z=>z[0]===x[0]),B=FPL.find(z=>z[0]===x[1]);const [x1,y1]=pxy(cx,cy,A[1],R),[x2,y2]=pxy(cx,cy,B[1],R);const q=Ez.io(seg(t,4.8+i*4.8+.3,4.8+i*4.8+1.6));const cur=i===k;
+   c.globalAlpha=a*(cur?1:k===9?0:.3);c.strokeStyle=ACOL[x[2]];c.lineWidth=cur?3:1.5;c.shadowColor=ACOL[x[2]];c.shadowBlur=cur?18:0;c.beginPath();c.moveTo(x1,y1);c.lineTo(lerp(x1,x2,q),lerp(y1,y2,q));c.stroke();c.shadowBlur=0});
+  const curK=k>=0&&k<4?TOPA[k]:null;FPL.forEach(([p,l],i)=>{const [x,y]=pxy(cx,cy,l+(p==='mercury'?5:p==='sun'?-5:p==='uranus'?-2:p==='venus'?4:p==='jupiter'?3:p==='saturn'?-3:p==='moon'?-1:0),R);const on=curK&&(curK[0]===p||curK[1]===p);const ap=seg(t,.4+i*.1,1+i*.1);
+   c.globalAlpha=a*ap*(curK&&!on?.4:1);disc(c,x,y,on?30:22,'rgba(24,13,28,.95)',on?FC.champ:'rgba(242,205,186,.35)',on?2:1.2);if(on)neb(c,x,y,70,'rgba(243,213,165,.3)');glyph(c,p,x,y,on?34:24,on?FC.ink:'rgba(255,240,232,.8)',1,{alpha:a*ap*(curK&&!on?.4:1)})});c.restore();
+  if(curK){const lt=t-4.8-k*4.8,al=Math.min(seg(lt,.2,.8),1-seg(lt,4.2,4.8))*a;const y=cy;glyph(c,curK[0],cx-70,y,46,FC.ink,seg(lt,.3,1.2),{alpha:al,glow:10});glyph(c,curK[3],cx,y,40,ACOL[curK[2]],seg(lt,.6,1.4),{alpha:al,glow:14});glyph(c,curK[1],cx+70,y,46,FC.ink,seg(lt,.9,1.8),{alpha:al,glow:10});
+   txt(c,(curK[4]*Ez.o(seg(lt,.8,2.4))).toFixed(1),cx,y+70,{size:28,weight:600,sans:1,color:FC.champ,alpha:al});txt(c,'POTENCY',cx,y+98,{size:11,sans:1,weight:600,ls:4,color:FC.dim,alpha:al})}
+  vign(c)}},
+
+strength:{dur:24,poster:12,label:'Watch the scores rise',caps:[
+ [.6,5,'Which planet is strongest?','Each planet is scored on William Lilly’s 17th-century scale: sign dignity plus placement.'],
+ [5.2,12.4,'Mars wins by a wide margin','+22: in its own sign, its own element and its own face, and in its joy in the 6th.'],
+ [12.6,18,'Venus scores +17 with help','On its own Venus is weak in Aquarius. Its exchange with Saturn lifts it to second place.'],
+ [18.2,23.4,'Saturn is the quiet governor','It doesn’t score highest, but it rules seven of the chart’s main factors.']],
+ draw(c,t){sky(c,t);stars(c,t,{alpha:.6});const a=seg(t,0,1)*(1-seg(t,23,24));const S=[["mars",22],["venus",17],["saturn",6],["moon",5],["mercury",0],["sun",-1],["jupiter",-1]];
+  const x0=FW*.22,w=FW*.6,top=150,gap=66;c.save();c.globalAlpha=a;const zx=x0+w*(8/30);
+  c.strokeStyle='rgba(255,240,232,.25)';c.setLineDash([4,6]);c.beginPath();c.moveTo(zx,top-30);c.lineTo(zx,top+gap*7-20);c.stroke();c.setLineDash([]);txt(c,'0',zx,top-44,{size:14,sans:1,color:FC.dim,alpha:a});
+  S.forEach(([k,v],i)=>{const y=top+i*gap,p=Ez.o(seg(t,1+i*.35,3.4+i*.35));glyph(c,k,x0-60,y+9,30,FC.ink,seg(t,.6+i*.2,1.6+i*.2),{alpha:a});
+   const bw=w*(Math.abs(v)/30)*p,bx=v>=0?zx:zx-bw;const hl=(k==='mars'&&t>5.2&&t<12.4)||(k==='venus'&&t>12.6&&t<18)||(k==='saturn'&&t>18.2);
+   c.globalAlpha=a;rr(c,x0,y,w,18,9);c.fillStyle='rgba(255,240,232,.06)';c.fill();
+   if(bw>0){const g=c.createLinearGradient(bx,0,bx+bw,0);g.addColorStop(0,v<0?'#a85a66':FC.champ);g.addColorStop(1,v<0?'#c46a78':k==='mars'?FC.red:FC.rose);c.fillStyle=g;if(hl){c.shadowColor=FC.rose;c.shadowBlur=24}rr(c,bx,y,bw,18,9);c.fill();c.shadowBlur=0}
+   txt(c,(v>0?'+':'')+Math.round(v*p),x0+w+40,y+9,{size:24,weight:600,sans:1,color:hl?FC.champ:FC.ink,alpha:a})});
+  const cr=seg(t,5.4,6.4);if(cr>0){const x=x0+w+40,y=top-30;c.globalAlpha=a*cr;c.fillStyle=FC.champ;c.beginPath();c.moveTo(x-16,y+10);c.lineTo(x-16,y-6);c.lineTo(x-8,y+2);c.lineTo(x,y-12);c.lineTo(x+8,y+2);c.lineTo(x+16,y-6);c.lineTo(x+16,y+10);c.closePath();c.fill();neb(c,x,y,40,'rgba(243,213,165,.4)')}
+  c.restore();if(t>12.8&&t<18){const p=seg(t,13.2,14.4)*Math.min(1,1-seg(t,17.4,18));const y1=top+gap+9,y2=top+gap*2+9;c.save();c.globalAlpha=a*p;c.strokeStyle=FC.champ;c.lineWidth=2;c.beginPath();c.arc(x0-86,(y1+y2)/2,(y2-y1)/2,Math.PI/2,Math.PI*1.5);c.stroke();c.restore()}
+  vign(c)}},
+
+points:{dur:26,poster:5,label:'Watch the points light up',caps:[
+ [.6,6.2,'Your North Node points to Cancer','Growth comes through warmth, belonging and plain, honest words, away from Capricorn’s comfort zone.'],
+ [6.4,12.6,'Chiron sits on the healer’s star','22° Sagittarius, 24′ from Rasalhague in Ophiuchus. It sextiles your chart ruler within 12′.'],
+ [12.8,18.8,'Lilith sits at the top of the chart','In Aquarius in the 10th, conjunct Neptune: a public image that won’t be defined by others.'],
+ [19,25,'Fortune lands on Jupiter','The Lot of Fortune at 3° Gemini, conjunct Jupiter: luck through ideas and versatility.']],
+ draw(c,t){sky(c,t);stars(c,t,{alpha:.8});const cx=FW/2,cy=FH/2-10,R=250;const a=seg(t,0,1)*(1-seg(t,25,26));
+  c.save();c.globalAlpha=a*.6;chartWheel(c,cx,cy,R,1,{alpha:.35,asp:[]});c.restore();
+  const pts=[["node",105.468,0,6.4],["chiron",262.055,6.4,12.8],["lilith",303.528,12.8,19],["fortune",63.47,19,25.4]];
+  pts.forEach(([k,l,t0,t1],i)=>{const on=t>=t0&&t<t1,p=seg(t,t0,t0+1);const [x,y]=pxy(cx,cy,l,R*.68);
+   if(k==='node'&&p>0){const [sx,sy]=pxy(cx,cy,l+180,R*.68);c.save();c.globalAlpha=a*(on?1:.4)*p;c.strokeStyle=FC.champ;c.lineWidth=2;c.setLineDash([8,8]);c.lineDashOffset=-t*25;c.beginPath();c.moveTo(sx,sy);c.lineTo(x,y);c.stroke();c.restore();disc(c,sx,sy,18,'rgba(24,13,28,.95)',FC.rose);txt(c,'S',sx,sy+1,{size:16,sans:1,weight:600,color:FC.rose,alpha:a*p})}
+   if(p<=0)return;if(on)neb(c,x,y,120,'rgba(243,213,165,.35)');c.globalAlpha=1;medal(c,k,x,y,on?46:26,a*(on?1:.55)*p);
+   if(on){const lp=Math.min(seg(t,t0+.6,t0+1.4),1-seg(t,t1-.6,t1));const sg=FSIGN[Math.floor(l/30)];txt(c,{node:'North Node',chiron:'Chiron',lilith:'Black Moon Lilith',fortune:'Lot of Fortune'}[k],x,y+(y>cy?78:-78),{size:34,italic:1,alpha:a*lp,glow:16,glowc:FC.rose});glyph(c,sg,x,y+(y>cy?118:-118),28,FC.rose,lp,{alpha:a*lp})}
+   if(k==='chiron'&&on)sparkle(c,x+60,y-40,12+4*Math.sin(t*4),a*seg(t,7.4,8.2))});
+  vign(c)}},
+
+rare:{dur:26,poster:4.5,label:'See what’s rare',caps:[
+ [.6,6.2,'Mercury out of bounds','Mercury travels beyond the Sun’s widest path. True in about 13% of births: an independent, unconventional mind.'],
+ [6.4,12.2,'Mars in its first degrees of Scorpio','About 2.4% of births. Mars at full strength, early in its own sign.'],
+ [12.4,18.2,'Venus and Saturn in each other’s signs','About 2.7% of births. The exchange that runs your whole chart.'],
+ [18.4,25.2,'A star on the Sun, an eclipse before birth','The Sun sits on Kaus Borealis to the minute, and only about 9% of people are born after an eclipse lunation.']],
+ draw(c,t){sky(c,t);stars(c,t,{speed:.012,alpha:.9});const a=seg(t,0,1)*(1-seg(t,25,26));const ST=[["mercury",12.6,'%'],["mars",2.37,'%'],["venus",2.74,'%'],["sun",9,'%']];
+  const k=Math.min(3,Math.floor(t/6.1));const lt=t-k*6.1;const al=Math.min(seg(lt,0,.7),1-seg(lt,5.4,6.1))*a;const [g,v,u]=ST[k];const cx=FW/2,cy=FH/2-50,r=150;
+  const pr=Ez.o(seg(lt,.5,2.6)),lit=v*pr,gx=cx-330,gy=cy-130,sp=28;c.save();c.globalAlpha=al;
+  for(let n=0;n<100;n++){const x=gx+(n%10)*sp,y=gy+Math.floor(n/10)*sp,f=clamp(lit-n);disc(c,x,y,8,'rgba(255,240,232,.09)');if(f>0){c.globalAlpha=al*f;neb(c,x,y,22,'rgba(243,213,165,.45)');disc(c,x,y,8,FC.champ);c.globalAlpha=al}}c.restore();
+  const tx=cx+190;glyph(c,g,tx,cy-118,44,FC.champ,seg(lt,.3,1.3),{alpha:al,glow:12});
+  txt(c,(v*pr).toFixed(v<10&&v%1?2:1).replace(/\.0+$/,'').replace(/(\.\d)0$/,'$1')+u,tx,cy-24,{size:92,weight:600,alpha:al,glow:20,glowc:FC.rose});txt(c,'OF BIRTHS',tx,cy+36,{size:13,sans:1,weight:600,ls:5,color:FC.dim,alpha:al});
+  txt(c,'about 1 in '+Math.round(100/v),tx,cy+76,{size:26,italic:1,color:FC.rose,alpha:al*seg(lt,2,2.8)});
+  if(k===3){sparkle(c,gx+sp*9+70,gy-30,16+5*Math.sin(t*5),al);txt(c,'Kaus Borealis on the Sun',gx+sp*4.5,gy+sp*10+20,{size:22,italic:1,alpha:al,color:FC.dim})}
+  vign(c)}},
+
+life:{dur:28,poster:7,label:'See what it means for your life',caps:[],
+ draw(c,t){sky(c,t);stars(c,t,{alpha:.7});const a=seg(t,0,1)*(1-seg(t,27,28));const L=LIFE_LINES;const cx=FW/2,cy=FH/2-20,R=220;
+  const k=Math.floor((t-1.4)/3.1);L.forEach((x,i)=>{const an=-Math.PI/2+i/8*TAU,px=cx+Math.cos(an)*R*1.35,py=cy+Math.sin(an)*R*.92;const ap=seg(t,.3+i*.12,1+i*.12);const on=i===k;
+   c.save();c.globalAlpha=a*ap*(k>=0&&k<8&&!on?.35:1);disc(c,px,py,on?40:30,'rgba(24,13,28,.92)',on?FC.champ:'rgba(242,205,186,.3)',on?2:1.2);if(on)neb(c,px,py,90,'rgba(243,213,165,.35)');c.restore();
+   icon(c,x[0],px-(on?22:16),py-(on?22:16),on?44:32,on?FC.champ:FC.ink,1)});
+  if(k>=0&&k<8){const x=L[k],lt=t-1.4-k*3.1,al=Math.min(seg(lt,0,.5),1-seg(lt,2.6,3.1))*a;icon(c,x[0],cx-46,cy-96,92,FC.champ,seg(lt,0,1.4));txt(c,x[1],cx,cy+40,{size:54,weight:600,alpha:al})}
+  const e=seg(t,26,27.6);txt(c,'WHAT IT MEANS FOR YOU',cx,cy,{size:20,sans:1,weight:600,ls:9,color:FC.champ,alpha:win(t,0,1.6,.4,.5)});vign(c)}},
+
+timing:{dur:28,poster:13,label:'Play your timeline',caps:[
+ [.6,5,'Your chart runs on a clock','Planets take turns in charge. Here’s where you are now.'],
+ [5.2,10.6,'2018 to 2031: Mercury’s chapter','A 13-year period run by the mind: learning, teaching, words and trade.'],
+ [10.8,16.2,'Now: Mars takes the sub-period','From June 2026 to April 2028 your strongest planet co-rules. Expect intensity and decisive moves.'],
+ [16.4,21.8,'2026 to 2027: Pluto crosses your Neptune','Old ideas of what the career should be dissolve, and a stronger vision replaces them.'],
+ [22,27.4,'2029 to 2030: the Saturn return','Saturn comes back to 24°47′ Taurus. The structure you built gets tested, then confirmed as yours.']],
+ draw(c,t){sky(c,t);stars(c,t,{alpha:.7});const a=seg(t,0,1)*(1-seg(t,27,28));const y0=FH/2+110,x0=110,x1=FW-110,Y0=lerp(2000,2016,Ez.io(seg(t,4.4,6.6))),X=yr=>lerp(x0,x1,(yr-Y0)/(2032-Y0));
+  const ph=t<5.2?2000+seg(t,1,5)*18:t<10.8?lerp(2018,2026.4,Ez.io(seg(t,5.2,8))):t<16.4?2026.4:t<22?lerp(2026.4,2027.5,seg(t,16.4,19)):lerp(2027.5,2029.8,Ez.io(seg(t,22,24.6)));
+  c.save();c.globalAlpha=a;c.strokeStyle='rgba(255,240,232,.2)';c.lineWidth=2;c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y0);c.stroke();
+  const g=c.createLinearGradient(x0,0,X(ph),0);g.addColorStop(0,'rgba(243,213,165,.2)');g.addColorStop(1,FC.rose);c.strokeStyle=g;c.lineWidth=4;c.beginPath();c.moveTo(x0,y0);c.lineTo(X(ph),y0);c.stroke();
+  const stp=Y0>2010?2:4;for(let yr=2000;yr<=2032;yr+=stp){const xx=X(yr);if(xx<x0-2)continue;c.fillStyle='rgba(255,240,232,.35)';c.fillRect(xx-1,y0+10,2,10);txt(c,String(yr),xx,y0+40,{size:14,sans:1,color:FC.dim,alpha:a})}
+  const bands=[[2018.99,2031.99,'MERCURY',FC.air,5.2],[2026.42,2028.27,'MARS',FC.red,10.8],[2026.2,2027.95,'PLUTO ON NEPTUNE',FC.violet,16.4],[2029.3,2030.4,'SATURN RETURN',FC.champ,22]];
+  bands.forEach(([s,e,n,col,ts],i)=>{const p=Ez.o(seg(t,ts,ts+1.2));if(p<=0)return;const yy=y0-86-i*62,bw=Math.max(4,(X(e)-X(s))*p),xs=Math.max(x0,X(s));c.globalAlpha=a*p;rr(c,xs,yy,bw-(xs-X(s)),36,18);c.fillStyle=col+'40';c.fill();c.strokeStyle=col;c.lineWidth=1.4;c.stroke();c.font='600 13px '+SAN;const fits=c.measureText(n).width+30<bw;txt(c,n,fits?xs+16:X(e)+14,yy+19,{size:13,sans:1,weight:600,ls:2,color:col,align:'left',alpha:a*p})});
+  c.globalAlpha=a;disc(c,X(ph),y0,9,FC.champ);neb(c,X(ph),y0,40,'rgba(243,213,165,.5)');c.restore();
+  txt(c,t>10.8&&t<16.4?'YOU ARE HERE':String(Math.floor(ph)),X(ph),y0-(t>10.8&&t<16.4?0:0)+(t>10.8&&t<16.4?78:78),{size:14,sans:1,weight:600,ls:4,color:FC.champ,alpha:a});
+  glyph(c,'saturn',X(2029.85),y0-330,44,FC.champ,seg(t,22.6,24),{alpha:a,glow:14});vign(c)}}
+};
+const PLANET_LINES=[["sun","Sun","capricorn","6°19′ CAPRICORN · 9TH","A teacher’s light: mastery that people trust"],["moon","Moon","capricorn","28°30′ CAPRICORN · 10TH","Feelings carried in public, steady under pressure"],["mercury","Mercury","capricorn","7°27′ CAPRICORN · 9TH","A strategist’s mind, out of bounds"],["venus","Venus","aquarius","22°15′ AQUARIUS · 11TH","The chart ruler: original, magnetic taste"],["mars","Mars","scorpio","2°27′ SCORPIO · 6TH","The strongest planet: private, relentless drive"],["jupiter","Jupiter","gemini","2°33′ GEMINI · 1ST","Luck through ideas, if you prune the options"],["saturn","Saturn","taurus","24°47′ TAURUS · 1ST","The governor: discipline worn as presence"],["uranus","Uranus","aquarius","18°27′ AQUARIUS · 10TH","A career that breaks the pattern"],["neptune","Neptune","aquarius","5°11′ AQUARIUS · 10TH","Vision and imagination in public life"],["pluto","Pluto","sagittarius","13°37′ SAGITTARIUS · 8TH","Depth and power around belief and trust"]];
+const LIFE_LINES=[["mountain","Strengths","Effort compounds into reputation"],["shield","Challenges","Standards that can turn punishing"],["spark","Gifts","Making the new, and making it well"],["eye","Intuition","Pattern-reading, not vague feelings"],["rose","Beauty","Taurus rising, ruled by Venus"],["heart","Love","Friendship first, loyalty once given"],["ladder","Career","The chart’s most emphasized topic"],["coin","Money","Earned through ideas and expertise"]];
+(function(){const pc=[];let t0=1.4;PLANET_LINES.forEach(p=>{pc.push([t0+.2,t0+2.6,p[4],'']);t0+=2.75});FILMS.planets.caps=pc;
+ const lc=[];t0=1.4;LIFE_LINES.forEach(p=>{lc.push([t0+.2,t0+2.9,p[2],'']);t0+=3.1});FILMS.life.caps=lc})();
+
+
+window.__TOP=[
  {k:"venus-saturn",a:"♀",s:"□",b:"♄",t:"Venus square Saturn",o:"2°32′ applying",sc:12.1,ch:["chart ruler","mutual reception","applying","also square by sign"],
   how:"A square joins planets 90° apart, usually in signs of the same modality. It creates friction that demands action. Nothing settles until something gets built.",
   you:"The chart ruler squares the planet that rules seven factors, and each sits in the other's sign. The friction is the chart's engine: taste pushes structure, structure disciplines taste. Venus overcomes Saturn by sign, so the aesthetic leads.",
@@ -1235,16 +1673,51 @@ const TOP=[
   you:"An articulate presence: you sound the way you look. Mercury rules the 2nd house, so speaking ties to earning.",
   cmp:"Mild alone. Together with Sun trine Ascendant it makes your self-presentation unusually coherent."}
 ];
-const list=document.getElementById('aspList');
-TOP.forEach((x,i)=>{const d=document.createElement('details');d.className='asp';d.id='asp-'+x.k;if(i===0)d.open=true;
- d.innerHTML='<summary><span class="rk">'+(i+1)+'</span><div><div class="tt"><span class="g">'+x.a+'︎</span>'+x.s+'<span class="g">'+(x.b.length>1?x.b:x.b+'︎')+'</span> '+x.t+'</div><div class="meta">'+x.o+'</div></div><div class="sc"><b>'+x.sc.toFixed(1)+'</b><div class="mini"><i style="width:'+(x.sc/12.1*100)+'%"></i></div></div></summary>'+
- '<div class="body"><div class="chips">'+x.ch.map(c=>'<span class="chip gold">'+c+'</span>').join('')+'</div><div class="three"><div><b>How it works</b>'+x.how+'</div><div><b>In your chart</b>'+x.you+'</div><div><b>Compared with the usual</b>'+x.cmp+'</div></div></div>';
- list.appendChild(d)});
-const note=document.createElement('p');note.className='small muted';note.innerHTML='The tightest aspect in the chart, Mars quincunx Jupiter at 0°06′, ranks 16th: quincunxes carry less weight than major aspects. Find it in the grid below.';list.appendChild(note);
+(function(){
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+const NS="http://www.w3.org/2000/svg";
+const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const icon=(k,cls)=>GL[k]?'<svg class="'+(cls||'gi')+'" viewBox="0 0 24 24" aria-hidden="true"><path d="'+GL[k]+'"/></svg>':'';
+const TABS=["overview","story","planets","houses","aspects","strength","points","rare","life","timing","reference"];
 
-/* ---------- matrix ---------- */
-const G=["☉","☽","☿","♀","♂","♃","♄","♅","♆","♇","AC","MC"];
-const N=["Sun","Moon","Mercury","Venus","Mars","Jupiter","Saturn","Uranus","Neptune","Pluto","Ascendant","Midheaven"];
+/* ---------- theme ---------- */
+function setTheme(t){document.documentElement.dataset.theme=t;$$('.themes button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));try{localStorage.setItem('chartTheme',t)}catch(e){}}
+let saved='venus';try{saved=localStorage.getItem('chartTheme')||'venus'}catch(e){}
+setTheme(saved);
+$$('.themes button').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.t)));
+
+/* ---------- data ---------- */
+const SN=["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
+const SK=SN.map(s=>s.toLowerCase());
+const ELEM=["Fire","Earth","Air","Water"],MODE=["Cardinal","Fixed","Mutable"];
+const RULER=["Mars","Venus","Mercury","Moon","Sun","Mercury","Venus","Mars","Jupiter","Saturn","Saturn","Jupiter"];
+const ASC=41.2667,MC=294.0347;
+const CUSP=[41.2667,70.4667,92.6333,114.0347,139.25,174.1833,221.2667,250.4667,272.6333,294.0347,319.25,354.1833];
+const ord=n=>n+(n===1?"st":n===2?"nd":n===3?"rd":"th");
+const dm=l=>{const d=l%30,D=Math.floor(d),M=Math.floor((d-D)*60+1e-6);return D+"°"+String(M).padStart(2,"0")+"′"};
+const PD={
+ sun:{n:"Sun",l:276.318,h:9,w:9,sc:-1,link:"planets/sun",ess:"Identity built on knowledge. The Sun sits in the 9th, its joy, exactly on the star Kaus Borealis. You become yourself by mastering a field and teaching it."},
+ moon:{n:"Moon",l:298.514,h:10,w:9,sc:5,link:"planets/moon",ess:"Steady feelings, in full view. The Moon is in detriment, but it sits on the Midheaven and is held by Saturn, so emotion shows in your public life and holds under pressure."},
+ mercury:{n:"Mercury",l:277.449,h:9,w:9,sc:0,link:"planets/mercury",ess:"An independent, strategic mind. Mercury is out of bounds and fused with the Sun, so your thinking travels off the usual paths and carries the weight of who you are."},
+ venus:{n:"Venus",l:322.255,h:11,w:10,sc:17,link:"planets/venus",ess:"The planet that steers your life. Venus rules your Taurus rising and sits high in Aquarius beside Uranus: original taste, aimed at public work."},
+ mars:{n:"Mars",l:212.454,h:6,w:7,sc:22,link:"planets/mars",ess:"Your strongest planet. Mars in its own sign scores +22. The drive is deep, private and relentless, and it works against the grain of a day chart."},
+ jupiter:{n:"Jupiter",l:62.556,h:1,w:2,sc:-1,rx:1,link:"planets/jupiter",ess:"Luck through ideas, once you prune. Jupiter is in detriment and retrograde, and it sits 0°06′ from a quincunx to Mars: you take on too much, then edit."},
+ saturn:{n:"Saturn",l:54.788,h:1,w:1,sc:6,rx:1,link:"planets/saturn",ess:"The governor. Saturn rules seven of your main factors, rises in the 1st and trades signs with Venus, so discipline is the backbone of your taste."},
+ uranus:{n:"Uranus",l:318.449,h:10,w:10,link:"planets/uranus",ess:"Reinvention at the top. Uranus in its own sign sits beside Venus near the Midheaven: a career that keeps changing form."},
+ neptune:{n:"Neptune",l:305.180,h:10,w:10,link:"planets/neptune",ess:"Vision at the top. Neptune in the 10th is squared by Mars, so your energy rises and falls with how much the work means to you."},
+ pluto:{n:"Pluto",l:253.616,h:8,w:8,link:"planets/pluto",ess:"Depth in shared life. Pluto in the 8th gives power through research, intimacy and what you hold with other people."},
+ node:{n:"North Node",l:105.468,h:3,w:3,link:"points",ess:"Growth through warmth and voice. The North Node in Cancer in the 3rd asks you to bring feeling into everyday speech and connection."},
+ chiron:{n:"Chiron",l:262.055,h:8,w:8,link:"points",ess:"Healing through beauty. Chiron sits on Rasalhague, the healer's star, and sextiles Venus within 12′."},
+ lilith:{n:"Black Moon Lilith",l:303.528,h:10,w:10,link:"points",ess:"Refuses outside definition. Lilith beside Neptune in the 10th gives a public image that's magnetic and a little unsettling."}
+};
+const HE=["Self, body, direction","Money, resources, values","Voice, siblings, daily ties","Home, roots, family","Pleasure, creativity, children","Work, health, craft","Partners, rivals, contracts","Shared resources, depth, intimacy","Belief, study, travel, teaching","Career, reputation, vocation","Friends, community, hopes","The hidden, solitude, retreat"];
+const HN=["Saturn and Jupiter rise here: a serious, substantial presence that people read quickly.","Ruled by Mercury in the 9th, so income follows knowledge and teaching.","The North Node's house. Growth comes through plain, warm, everyday speech.","Ruled by the Moon on the Midheaven, so home and career are tied together.","An empty house, but it's the open leg of your T-square: creative output releases the chart's tension.","Mars is in its joy here. Work and craft are where your strongest planet performs.","Ruled by Mars, so partners and rivals meet your full force.","Pluto and Chiron: depth, trust and healing in shared life.","Sun and Mercury: identity through learning, belief and teaching.","The chart's most emphasized house: Moon, Uranus, Neptune and Lilith, on an eclipse degree.","The chart ruler Venus lives here by Placidus: success through networks and audiences.","The Lot of Spirit: intentions are worked out privately before they show."];
+const houseOf=l=>{for(let i=0;i<12;i++){const a=CUSP[i],b=CUSP[(i+1)%12],w=((b-a)+360)%360;if(((l-a)+360)%360<w)return i+1}return 1};
+
+/* aspects table: indices Sun0..Pluto9, AC10, MC11 */
+const KEYS=["sun","moon","mercury","venus","mars","jupiter","saturn","uranus","neptune","pluto","ac","mc"];
+const NAMES=["Sun","Moon","Mercury","Venus","Mars","Jupiter","Saturn","Uranus","Neptune","Pluto","Ascendant","Midheaven"];
 const A=[
  [0,2,"☌","conjunct","1°08′ separating","n0","Mind and identity fused. Opinions carry the authority of the self.","sun-mercury"],
  [0,4,"⚹","sextile","3°52′ separating","e","Will backed by stamina: the chart's strongest planet supports the identity."],
@@ -1275,52 +1748,291 @@ const A=[
  [8,10,"□","square","6°05′","h","Wide. First impressions can blur; people project onto you."],
  [9,11,"N","novile","0°26′","q","A fine link between depth and vocation."]
 ];
+const symHTML=s=>CH[s]?icon(CH[s]):'<span class="sx">'+s+'</span>';
+const keyHTML=i=>i>9?'<span class="sx">'+(i===10?"AC":"MC")+'</span>':icon(KEYS[i]);
+
+/* ---------- router ---------- */
+function showSub(group,key){
+ const panels=$$('[id^="'+group+'-"]').filter(e=>e.classList.contains('sub'));
+ if(!panels.length)return;
+ if(!panels.some(p=>p.id===group+'-'+key))key=panels[0].id.slice(group.length+1);
+ panels.forEach(p=>p.classList.toggle('on',p.id===group+'-'+key));
+ $$('.subnav[data-group="'+group+'"] button').forEach(b=>b.classList.toggle('on',b.dataset.sub===key));
+}
+let curTab=null;
+function route(){
+ let [tab,sub]=(location.hash.slice(1)||"overview").split("/");
+ if(!TABS.includes(tab))tab="overview";
+ const changed=tab!==curTab;curTab=tab;
+ $$('.tab').forEach(t=>t.classList.toggle('on',t.id==='t-'+tab));
+ $$('nav.tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+tab));
+ if(tab==="planets")showSub("planets",sub||"sun");
+ if(tab==="life")showSub("life",sub||"strengths");
+ if(changed){players.forEach(p=>{if(p.tab!==tab)p.pause()});const p=players.find(p=>p.tab===tab);if(p&&!p.seen){p.seen=true;if(!RM)setTimeout(()=>p.play(),350)}}
+ if(tab==="houses"&&sub){selectHouse(+sub,true);}
+ if(tab==="aspects"&&sub){const d=document.getElementById('asp-'+sub);if(d){d.open=true;setTimeout(()=>d.scrollIntoView({behavior:"smooth",block:"center"}),80);return}}
+ const on=$('nav.tabs a.on');if(on&&on.scrollIntoView)on.scrollIntoView({inline:"center",block:"nearest"});
+ if(changed||sub){const nav=$('nav.tabs');const top=nav?nav.offsetTop:0;if(window.scrollY>top)window.scrollTo({top:top})}
+ revealScan();
+}
+$$('.subnav').forEach(n=>n.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;location.hash=n.dataset.group+'/'+b.dataset.sub}));
+
+/* ---------- bars ---------- */
+const SC=[["Mars",11,11],["Venus",-5,22],["Saturn",3,3],["Moon",-5,10],["Mercury",-5,5],["Sun",-5,4],["Jupiter",-4,3]];
+const MIN=-8,MAX=24,pct=v=>(v-MIN)/(MAX-MIN)*100,Z=pct(0);
+function bar(el,lo,hi,color,top,h){const i=document.createElement('i');i.style.left=pct(Math.min(lo,hi))+'%';i.style.width=(pct(Math.max(lo,hi))-pct(Math.min(lo,hi)))+'%';i.style.background=color;if(top!=null){i.style.top=top+'px';i.style.bottom='auto';i.style.height=h+'px'}el.appendChild(i)}
+function rows(id,fn){const root=document.getElementById(id);if(!root)return;SC.forEach(([n,e,a])=>{const r=document.createElement('div');r.className='brow';r.innerHTML='<span class="name">'+n+'</span><span class="btrack"><span class="zero" style="left:'+Z+'%"></span></span><span class="v">'+((e+a)>0?'+':'')+(e+a)+'</span>';fn(r.querySelector('.btrack'),e,a);root.appendChild(r)})}
+rows('miniBars',(t,e,a)=>bar(t,0,e+a,(e+a)>=0?'var(--grad)':'var(--rose)'));
+rows('scoreBars',(t,e,a)=>{t.style.height='18px';bar(t,0,e,'var(--accent)',2,6);bar(t,0,a,'var(--teal)',10,6)});
+function simple(id,data,max){const root=document.getElementById(id);if(!root)return;data.forEach(([n,v,c,who])=>{const r=document.createElement('div');r.className='brow';r.style.gridTemplateColumns='92px 1fr 30px';r.innerHTML='<span class="name">'+n+'</span><span class="btrack" title="'+who+'"><i style="left:0;width:'+(v/max*100)+'%;background:'+c+'"></i></span><span class="v">'+v+'</span>';root.appendChild(r)})}
+simple('elemBars',[["Earth",6,"var(--earth)","Sun, Moon, Mercury, Saturn, Asc, MC"],["Air",2,"var(--air)","Venus, Jupiter"],["Water",1,"var(--water)","Mars"],["Fire",0,"var(--fire)","none"]],6);
+simple('modeBars',[["Fixed",6,"var(--violet)","Venus, Mars, Saturn, Uranus, Neptune, Asc"],["Cardinal",4,"var(--accent)","Sun, Moon, Mercury, MC"],["Mutable",2,"var(--teal)","Jupiter, Pluto"]],6);
+
+/* ---------- ranked aspects ---------- */
+const TOP=window.__TOP||[];
+const list=document.getElementById('aspList');
+if(list){TOP.forEach((x,i)=>{const d=document.createElement('details');d.className='asp';d.id='asp-'+x.k;if(i===0)d.open=true;
+ d.innerHTML='<summary><span class="rk">'+(i+1)+'</span><div><div class="tt"><span class="gg">'+x.a+x.s+x.b+'</span>'+x.t+'</div><div class="meta">'+x.o+'</div></div><div class="sc"><b>'+x.sc.toFixed(1)+'</b><div class="mini"><i style="width:'+(x.sc/12.1*100)+'%"></i></div></div></summary>'+
+ '<div class="body"><div class="chips">'+x.ch.map(c=>'<span class="chip gold">'+c+'</span>').join('')+'</div><div class="three"><div><b>How it works</b>'+x.how+'</div><div><b>In your chart</b>'+x.you+'</div><div><b>Compared with the usual</b>'+x.cmp+'</div></div></div>';
+ list.appendChild(d)});
+ const note=document.createElement('p');note.className='small muted';note.textContent='The tightest aspect in the chart, Mars quincunx Jupiter at 0°06′, ranks 16th, because quincunxes carry less weight than major aspects. You can find it in the grid below.';list.appendChild(note)}
+
+/* ---------- matrix ---------- */
 const mx=document.getElementById('matrix'),out=document.getElementById('mxout');
 const idx={};A.forEach(x=>{idx[Math.min(x[0],x[1])+'-'+Math.max(x[0],x[1])]=x});
-let html='';
-for(let r=0;r<G.length;r++){html+='<tr>';
- for(let c=0;c<r;c++){const x=idx[c+'-'+r];html+=x?'<td class="c on '+x[5]+'" data-k="'+c+'-'+r+'" title="'+N[x[0]]+' '+x[3]+' '+N[x[1]]+'">'+(x[2].length>1?'<span style="font:600 10px Inter,sans-serif">'+x[2]+'</span>':x[2])+'</td>':'<td class="c"></td>'}
- html+='<th title="'+N[r]+'">'+(G[r].length>1?'<span style="font:600 11px Inter,sans-serif">'+G[r]+'</span>':G[r]+'︎')+'</th></tr>'}
-mx.innerHTML=html;
-mx.addEventListener('click',e=>{const td=e.target.closest('td.on');if(!td)return;$$('#matrix td.sel').forEach(t=>t.classList.remove('sel'));td.classList.add('sel');const x=idx[td.dataset.k];
- out.innerHTML='<h4>'+x[3]+'</h4><h3 style="margin-top:0">'+N[x[0]]+' '+x[3]+' '+N[x[1]]+'</h3><p class="small muted">'+x[4]+'</p><p>'+x[6]+'</p>'+(x[7]?'<a href="#aspects/'+x[7]+'">Read the full analysis</a>':'')});
+if(mx){let html='';
+ for(let r=0;r<12;r++){html+='<tr>';
+  for(let c=0;c<r;c++){const x=idx[c+'-'+r];html+=x?'<td class="c on '+x[5]+'" data-k="'+c+'-'+r+'" title="'+NAMES[x[0]]+' '+x[3]+' '+NAMES[x[1]]+'">'+symHTML(x[2])+'</td>':'<td class="c"></td>'}
+  html+='<th title="'+NAMES[r]+'">'+keyHTML(r)+'</th></tr>'}
+ mx.innerHTML=html;
+ mx.addEventListener('click',e=>{const td=e.target.closest('td.on');if(!td)return;$$('#matrix td.sel').forEach(t=>t.classList.remove('sel'));td.classList.add('sel');const x=idx[td.dataset.k];
+  out.innerHTML='<div class="swap"><h4>'+x[3]+'</h4><h3 style="margin-top:0">'+NAMES[x[0]]+' '+x[3]+' '+NAMES[x[1]]+'</h3><p class="small muted">'+x[4]+'</p><p>'+x[6]+'</p>'+(x[7]?'<a href="#aspects/'+x[7]+'">Read the full analysis</a>':'')+'</div>'})}
 
-/* ---------- wheel ---------- */
-const NS="http://www.w3.org/2000/svg",svg=document.getElementById("wheel");
-if(svg){
- const C=300,R1=272,R2=236,R3=196,R4=116,ASC=41.2667,MC=294.0347;
- const cusps=[41.2667,70.4667,92.6333,114.0347,139.25,174.1833,221.2667,250.4667,272.6333,294.0347,319.25,354.1833];
- const signs=["♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓"],SN=["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
- const elemCol=["#dc8a64","#b99c6b","#8fb6d8","#6f9fc6"],GF="Segoe UI Symbol,Noto Sans Symbols 2,Apple Symbols,DejaVu Sans,sans-serif";
- const P=[["☉","sun",276.318],["☽","moon",298.514],["☿","mercury",277.449],["♀","venus",322.255],["♂","mars",212.454],["♃","jupiter",62.556],["♄","saturn",54.788],["♅","uranus",318.449],["♆","neptune",305.180],["♇","pluto",253.616],["☊","node",105.468],["⚷","chiron",262.055],["⚸","lilith",303.529]];
- const ang=l=>(180+(l-ASC))*Math.PI/180,xy=(l,r)=>[C+r*Math.cos(ang(l)),C-r*Math.sin(ang(l))];
- const el=(t,a,p=svg)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
- const txt=(x,y,s,a,p)=>{const t=el("text",Object.assign({x,y,"text-anchor":"middle","dominant-baseline":"central"},a),p);t.textContent=s;return t};
- el("circle",{cx:C,cy:C,r:R1,fill:"#121620",stroke:"#2f3647"});el("circle",{cx:C,cy:C,r:R2,fill:"#0f121a",stroke:"#2f3647"});
- el("circle",{cx:C,cy:C,r:R3,fill:"none",stroke:"#242a38"});el("circle",{cx:C,cy:C,r:R4,fill:"#0b0d13",stroke:"#2f3647"});
- for(let i=0;i<12;i++){const l=i*30,[x1,y1]=xy(l,R2),[x2,y2]=xy(l,R1);el("line",{x1,y1,x2,y2,stroke:"#2f3647"});
-  for(let d=5;d<30;d+=5){const [a,b]=xy(l+d,R2),[c,e]=xy(l+d,R2+(d%10?4:7));el("line",{x1:a,y1:b,x2:c,y2:e,stroke:"#3a4258"})}
-  const [tx,ty]=xy(l+15,(R1+R2)/2);txt(tx,ty,signs[i]+"︎",{fill:elemCol[i%4],"font-size":22,"font-family":GF})}
- cusps.forEach((c,i)=>{const an=i%3===0,[x1,y1]=xy(c,R4),[x2,y2]=xy(c,an?R1+6:R2);el("line",{x1,y1,x2,y2,stroke:an?"#cfa95f":"#353d52","stroke-width":an?1.5:1});
-  const nx=cusps[(i+1)%12],mid=c+(((nx-c)+360)%360)/2,[hx,hy]=xy(mid,R4+13);txt(hx,hy,String(i+1),{fill:"#5f6070","font-size":10.5,"font-family":"Inter,sans-serif"})});
- [["AC",ASC],["MC",MC],["DC",ASC+180],["IC",MC+180]].forEach(([n,l])=>{const [x,y]=xy(l,R1+15);if(x>8&&x<592&&y>8&&y<592)txt(x,y,n,{fill:"#cfa95f","font-size":11,"font-weight":600,"font-family":"Inter,sans-serif"})});
- const sorted=P.map(p=>({g:p[0],k:p[1],l:p[2],d:p[2]})).sort((a,b)=>a.l-b.l);
- for(let it=0;it<80;it++)for(let i=0;i<sorted.length;i++){const a=sorted[i],b=sorted[(i+1)%sorted.length];const gap=((b.d-a.d)+360)%360;if(gap<10){const p=(10-gap)/2;a.d-=p;b.d+=p}}
- const AS=[[60,"#78bfb2"],[90,"#d98f8f"],[120,"#78bfb2"],[150,"#cfa95f"],[180,"#d98f8f"]],ORB={60:5,90:7,120:7,150:3,180:8};
- const lines=el("g",{}),main=P.slice(0,10),L=[];
- for(let i=0;i<main.length;i++)for(let j=i+1;j<main.length;j++){let d=Math.abs(main[i][2]-main[j][2]);d=Math.min(d,360-d);
-  for(const [a,col] of AS)if(Math.abs(d-a)<=ORB[a]){const [x1,y1]=xy(main[i][2],R4),[x2,y2]=xy(main[j][2],R4);L.push({a:main[i][1],b:main[j][1],e:el("line",{x1,y1,x2,y2,stroke:col,"stroke-width":1.1,opacity:.7},lines)})}}
- sorted.forEach(p=>{const g=el("g",{class:"pl"});
-  const [mx,my]=xy(p.l,R2),[mx2,my2]=xy(p.l,R2-7);el("line",{x1:mx,y1:my,x2:mx2,y2:my2,stroke:"#cfa95f"},g);
-  const [gx,gy]=xy(p.d,R3+18);el("circle",{cx:gx,cy:gy,r:13,fill:"transparent"},g);txt(gx,gy,p.g+"︎",{fill:"#ebe6db","font-size":22,"font-family":GF},g);
-  const [dx,dy]=xy(p.d,R3-8);txt(dx,dy,Math.floor(p.l%30)+"°",{fill:"#878595","font-size":9.5,"font-family":"Inter,sans-serif"},g);
-  const t=document.createElementNS(NS,"title");t.textContent=p.k[0].toUpperCase()+p.k.slice(1)+" "+Math.floor(p.l%30)+"°"+String(Math.floor((p.l%1)*60)).padStart(2,"0")+"′ "+SN[Math.floor(p.l/30)];g.appendChild(t);
-  const planet=["sun","moon","mercury","venus","mars","jupiter","saturn","uranus","neptune","pluto"].includes(p.k);
-  g.addEventListener("click",()=>{location.hash=planet?"planets/"+p.k:"points"});
-  g.addEventListener("mouseenter",()=>L.forEach(x=>x.e.setAttribute("opacity",(x.a===p.k||x.b===p.k)?1:.12)));
-  g.addEventListener("mouseleave",()=>L.forEach(x=>x.e.setAttribute("opacity",.7)))});
+/* ---------- glyph replacement ---------- */
+const GRE=new RegExp("["+Object.keys(CH).join("").replace(/[\]\\^-]/g,"\\$&")+"]\uFE0E?","g");
+function glyphify(root){
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode;if(!p||p.closest('svg,script,style,title,canvas,textarea,.film'))return NodeFilter.FILTER_REJECT;GRE.lastIndex=0;return GRE.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP}});
+ const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+ nodes.forEach(n=>{const span=document.createElement('span');span.innerHTML=n.nodeValue.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(GRE,m=>icon(CH[m[0]]));n.replaceWith(...span.childNodes)});
+ $$('.g,.pg').forEach(e=>{if(!e.querySelector('svg'))e.textContent=e.textContent.replace(/\uFE0E/g,'')});
 }
+
+/* ---------- why: collapsible reasoning ---------- */
+function whys(){
+ const seen=new Set();
+ $$('div.why').forEach(w=>{if(seen.has(w))return;const group=[w];let n=w.nextElementSibling;while(n&&n.matches('div.why')){group.push(n);n=n.nextElementSibling}
+  group.forEach(g=>seen.add(g));
+  const d=document.createElement('details');d.className='why';
+  d.innerHTML='<summary>The reasoning<em>'+(group.length>1?group.length+' points':'1 point')+'</em></summary><div class="wb"></div>';
+  const wb=d.querySelector('.wb');w.before(d);
+  group.forEach(g=>{const p=document.createElement('div');p.className='wi';p.innerHTML=g.innerHTML;wb.appendChild(p);g.remove()});
+ });
+}
+
+/* ---------- planet gauges ---------- */
+function gauges(){
+ Object.entries(PD).forEach(([k,p])=>{if(p.sc==null)return;const ph=$('#planets-'+k+' .ph');if(!ph)return;
+  const f=(p.sc-MIN)/(MAX-MIN),a0=Math.PI,a1=Math.PI-f*Math.PI,cx=43,cy=44,r=36;
+  const pt=a=>[cx+r*Math.cos(a),cy-r*Math.sin(a)];const [x0,y0]=pt(a0),[x1,y1]=pt(a1),[xe,ye]=pt(0);
+  const g=document.createElement('div');g.className='gauge';
+  g.innerHTML='<svg viewBox="0 0 86 50"><path d="M'+x0+' '+y0+'A'+r+' '+r+' 0 0 1 '+xe+' '+ye+'" fill="none" stroke="var(--line2)" stroke-width="6" stroke-linecap="round"/><path d="M'+x0+' '+y0+'A'+r+' '+r+' 0 0 1 '+x1.toFixed(2)+' '+y1.toFixed(2)+'" fill="none" stroke="'+(p.sc>=0?'var(--accent)':'var(--rose)')+'" stroke-width="6" stroke-linecap="round"/><text x="43" y="42" text-anchor="middle" style="font:600 15px var(--serif);fill:var(--ink)">'+(p.sc>0?'+':'')+p.sc+'</text></svg>Strength';
+  ph.appendChild(g)});
+}
+
+/* ---------- interactive wheel ---------- */
+function buildWheel(){
+ const svg=document.getElementById('wheel'),panel=document.getElementById('wpanel'),tip=document.getElementById('wtip');
+ if(!svg)return;
+ const C=320,R1=302,R2=258,RP=224,RD=196,R4=168,R5=146;
+ const ang=l=>(180+(l-ASC))*Math.PI/180,xy=(l,r)=>[C+r*Math.cos(ang(l)),C-r*Math.sin(ang(l))];
+ const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
+ const wedge=(a,b,ri,ro)=>{const [x1,y1]=xy(a,ro),[x2,y2]=xy(b,ro),[x3,y3]=xy(b,ri),[x4,y4]=xy(a,ri);const lg=(((b-a)+360)%360)>180?1:0;return 'M'+x1+' '+y1+'A'+ro+' '+ro+' 0 '+lg+' 0 '+x2+' '+y2+'L'+x3+' '+y3+'A'+ri+' '+ri+' 0 '+lg+' 1 '+x4+' '+y4+'Z'};
+ const ecol=["var(--fire)","var(--earth)","var(--air)","var(--water)"];
+ svg.setAttribute('viewBox','0 0 640 640');svg.innerHTML='';
+ el('circle',{cx:C,cy:C,r:R1,class:'center',style:'fill:var(--bg2);opacity:.55'});
+ /* zodiac */
+ for(let i=0;i<12;i++){const g=el('g',{class:'zseg','data-s':i});
+  el('path',{d:wedge(i*30,i*30+30,R2,R1),class:'zbg',fill:ecol[i%4]},g);
+  const [x,y]=xy(i*30+15,(R1+R2)/2);
+  el('path',{d:GL[SK[i]],class:'zg',stroke:ecol[i%4],transform:'translate('+(x-10.8)+' '+(y-10.8)+') scale(.9)'},g);
+  const t=document.createElementNS(NS,'title');t.textContent=SN[i];g.appendChild(t);
+  for(let d=0;d<30;d+=5){const [a,b]=xy(i*30+d,R2),[c,e]=xy(i*30+d,R2+(d===0?0:d%10?4:7));if(d)el('line',{x1:a,y1:b,x2:c,y2:e,class:'tick'})}
+  const [a,b]=xy(i*30,R2),[c,e]=xy(i*30,R1);el('line',{x1:a,y1:b,x2:c,y2:e,class:'ring'})}
+ [R1,R2,R4,R5].forEach(r=>el('circle',{cx:C,cy:C,r,class:'ring'}));
+ el('circle',{cx:C,cy:C,r:R5,class:'center'});
+ /* houses */
+ CUSP.forEach((c,i)=>{const an=i%3===0,[x1,y1]=xy(c,R5),[x2,y2]=xy(c,an?R1+10:R2);el('line',{x1,y1,x2,y2,class:an?'axis':'cusp'});
+  const nx=CUSP[(i+1)%12],mid=c+(((nx-c)+360)%360)/2,[hx,hy]=xy(mid,(R4+R5)/2);
+  const g=el('g',{class:'hn','data-h':i+1,style:'cursor:pointer'});el('circle',{cx:hx,cy:hy,r:10,fill:'transparent'},g);
+  const t=el('text',{x:hx,y:hy,class:'hnum','text-anchor':'middle','dominant-baseline':'central'},g);t.textContent=i+1});
+ [["AC",ASC],["MC",MC],["DC",ASC+180],["IC",MC+180]].forEach(([n,l])=>{const [x,y]=xy(l,R1+20);const t=el('text',{x,y,class:'alab','text-anchor':'middle','dominant-baseline':'central'});t.textContent=n});
+ /* aspects */
+ const lonOf=i=>i===10?ASC:i===11?MC:PD[KEYS[i]].l;
+ const ag=el('g',{});
+ A.forEach((x,n)=>{const [x1,y1]=xy(lonOf(x[0]),R5),[x2,y2]=xy(lonOf(x[1]),R5);const len=Math.hypot(x2-x1,y2-y1);
+  el('line',{x1,y1,x2,y2,class:'asp '+x[5],'data-a':KEYS[x[0]],'data-b':KEYS[x[1]],style:'--len:'+len.toFixed(1)+';--d:'+(0.3+n*0.045).toFixed(2)+'s'},ag)});
+ /* planets with spread */
+ const items=Object.entries(PD).map(([k,p])=>({k,l:p.l,d:p.l})).sort((a,b)=>a.l-b.l);
+ const MINSEP=7.6;
+ for(let it=0;it<200;it++){let moved=false;for(let i=0;i<items.length;i++){const a=items[i],b=items[(i+1)%items.length];const gap=((b.d-a.d+540)%360)-180;if(gap<MINSEP){const p=(MINSEP-gap)/2+.01;a.d-=p;b.d+=p;moved=true}}if(!moved)break}
+ const pg=el('g',{});
+ items.forEach((p,n)=>{const g=el('g',{class:'pl','data-k':p.k,tabindex:0,role:'button','aria-label':PD[p.k].n,style:'--d:'+(0.1+n*0.06).toFixed(2)+'s'},pg);
+  const [mx1,my1]=xy(p.l,R2),[mx2,my2]=xy(p.l,R2-9);el('line',{x1:mx1,y1:my1,x2:mx2,y2:my2,class:'mark'},g);
+  const [gx,gy]=xy(p.d,RP);
+  if(Math.abs(p.d-p.l)>1.5){const [ex,ey]=xy(p.l,R2-9),[fx,fy]=xy(p.d,RP+15);el('line',{x1:ex,y1:ey,x2:fx,y2:fy,class:'tick'},g)}
+  el('circle',{cx:gx,cy:gy,r:21,class:'halo'},g);el('circle',{cx:gx,cy:gy,r:14.5,class:'disc'},g);
+  el('path',{d:GL[p.k],class:'pg',transform:'translate('+(gx-9)+' '+(gy-9)+') scale(.75)'},g);
+  const [dx,dy]=xy(p.d,RD);const t=el('text',{x:dx,y:dy,class:'deg','text-anchor':'middle','dominant-baseline':'central'},g);t.textContent=Math.floor(p.l%30)+'°'+(PD[p.k].rx?'℞':'')});
+ /* interaction */
+ const wrap=svg.closest('.wheelcard');
+ let sel=null,filt='';
+ const lines=$$('#wheel line.asp'),pls=$$('#wheel .pl');
+ function focus(k){
+  svg.classList.toggle('focus',!!k);
+  const hot=new Set([k]);
+  lines.forEach(l=>{const on=k&&(l.dataset.a===k||l.dataset.b===k);l.classList.toggle('hot',!!on);if(on){hot.add(l.dataset.a);hot.add(l.dataset.b)}});
+  pls.forEach(p=>p.classList.toggle('hot',hot.has(p.dataset.k)));
+ }
+ function showTip(e,html){if(!tip)return;const r=wrap.getBoundingClientRect();tip.innerHTML=html;tip.style.left=(e.clientX-r.left)+'px';tip.style.top=(e.clientY-r.top)+'px';tip.classList.add('on')}
+ const hideTip=()=>tip&&tip.classList.remove('on');
+ const posTxt=p=>dm(p.l)+' '+SN[Math.floor(p.l/30)];
+ function planetPanel(k){const p=PD[k];const ix=KEYS.indexOf(k);
+  const asps=ix<0?[]:A.filter(x=>x[0]===ix||x[1]===ix).map(x=>{const o=x[0]===ix?x[1]:x[0];return '<li>'+symHTML(x[2])+'<span>'+x[3]+' '+NAMES[o]+'</span><span class="o">'+x[4].split(' ')[0]+'</span></li>'}).join('');
+  const hs=p.h===p.w?ord(p.h)+' house':ord(p.h)+' house <span class="muted">('+ord(p.w)+' by whole sign)</span>';
+  return '<div class="swap"><div class="top"><div class="big">'+icon(k)+'</div><div><h3>'+p.n+'</h3><div class="pos">'+posTxt(p)+(p.rx?' · retrograde':'')+'</div></div></div>'+
+  '<div class="stats"><div><b>Sign</b>'+icon(SK[Math.floor(p.l/30)])+' '+SN[Math.floor(p.l/30)]+'</div><div><b>House</b>'+hs+'</div>'+(p.sc!=null?'<div><b>Strength</b>'+(p.sc>0?'+':'')+p.sc+' (Lilly)</div>':'')+'<div><b>Sign ruler</b>'+RULER[Math.floor(p.l/30)]+'</div></div>'+
+  '<p class="essence">'+p.ess+'</p>'+(asps?'<ul>'+asps+'</ul>':'')+'<a class="go" href="#'+p.link+'">Read the full '+p.n+' reading →</a></div>'}
+ function signPanel(i){const inside=Object.entries(PD).filter(([k,p])=>Math.floor(p.l/30)===i);const ws=((i-1)+12)%12+1;
+  return '<div class="swap"><div class="top"><div class="big">'+icon(SK[i])+'</div><div><h3>'+SN[i]+'</h3><div class="pos">'+ELEM[i%4]+' · '+MODE[i%3]+' · ruled by '+RULER[i]+'</div></div></div>'+
+  '<div class="stats"><div><b>Whole sign house</b>'+ord(ws)+': '+HE[ws-1]+'</div><div><b>Planets here</b>'+(inside.length?inside.map(([k,p])=>p.n).join(', '):'None')+'</div></div>'+
+  (inside.length?'<ul>'+inside.map(([k,p])=>'<li>'+icon(k)+'<span>'+p.n+'</span><span class="o">'+dm(p.l)+'</span></li>').join('')+'</ul>':'')+'<p class="hint">Click a planet for its reading.</p></div>'}
+ function housePanel(h){const inside=Object.entries(PD).filter(([k,p])=>p.h===h);const c=CUSP[h-1];
+  return '<div class="swap"><div class="top"><div class="big"><span style="font:600 28px var(--serif)">'+h+'</span></div><div><h3>'+ord(h)+' house</h3><div class="pos">'+HE[h-1]+' · cusp '+dm(c)+' '+SN[Math.floor(c/30)]+'</div></div></div>'+
+  '<p class="essence">'+HN[h-1]+'</p>'+(inside.length?'<ul>'+inside.map(([k,p])=>'<li>'+icon(k)+'<span>'+p.n+'</span><span class="o">'+dm(p.l)+' '+SN[Math.floor(p.l/30)]+'</span></li>').join('')+'</ul>':'')+
+  '<a class="go" href="#houses/'+h+'">Read the full '+ord(h)+' house →</a></div>'}
+ const defPanel=()=>'<div class="swap"><div class="top"><div class="big">'+icon('venus')+'</div><div><h3>Your chart</h3><div class="pos">Taurus rising, ruled by Venus</div></div></div>'+
+  '<div class="stats"><div><b>Sun</b>'+icon('capricorn')+' 6°19′ · 9th</div><div><b>Moon</b>'+icon('capricorn')+' 28°30′ · 10th</div><div><b>Rising</b>'+icon('taurus')+' 11°16′</div><div><b>Strongest</b>'+icon('mars')+' Mars +22</div></div>'+
+  '<p class="essence">A day chart steered by Venus and governed by Saturn, with everything pointing at the Midheaven.</p><p class="hint">Hover a planet to see its aspects. Click a planet, a sign or a house number to read about it here.</p></div>';
+ const setPanel=h=>{if(panel){panel.innerHTML=h}};
+ function select(k){sel=k;pls.forEach(p=>p.classList.toggle('sel',p.dataset.k===k));focus(k);setPanel(k?planetPanel(k):defPanel())}
+ pls.forEach(p=>{const k=p.dataset.k;
+  p.addEventListener('mouseenter',e=>{focus(k);showTip(e,'<b>'+PD[k].n+'</b>'+posTxt(PD[k])+' · '+ord(PD[k].h)+' house')});
+  p.addEventListener('mousemove',e=>showTip(e,tip.innerHTML));
+  p.addEventListener('mouseleave',()=>{hideTip();focus(sel)});
+  p.addEventListener('click',e=>{e.stopPropagation();hideTip();select(sel===k?null:k)});
+  p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(k)}})});
+ $$('#wheel .zseg').forEach(z=>z.addEventListener('click',e=>{e.stopPropagation();select(null);setPanel(signPanel(+z.dataset.s))}));
+ $$('#wheel .hn').forEach(z=>z.addEventListener('click',e=>{e.stopPropagation();select(null);setPanel(housePanel(+z.dataset.h))}));
+ svg.addEventListener('click',()=>select(null));
+ $$('.wfilter button').forEach(b=>b.addEventListener('click',()=>{filt=b.dataset.f;$$('.wfilter button').forEach(x=>x.classList.toggle('on',x===b));svg.classList.remove('f-e','f-h');if(filt)svg.classList.add('f-'+filt)}));
+ setPanel(defPanel());
+ const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){svg.classList.add('drawn');io.disconnect()}},{threshold:.2});io.observe(svg);
+}
+
+/* ---------- house dial ---------- */
+let selectHouse=()=>{};
+function buildDial(){
+ const host=document.getElementById('hdial'),grid=document.getElementById('houseGrid');if(!host||!grid)return;
+ const cards=$$('#houseGrid .house');cards.forEach((c,i)=>c.id='house-'+(i+1));
+ const C=200,RO=190,RI=82;
+ const ang=l=>(180+(l-ASC))*Math.PI/180,xy=(l,r)=>[C+r*Math.cos(ang(l)),C-r*Math.sin(ang(l))];
+ let s='<svg viewBox="0 0 400 400" role="img" aria-label="House dial">';
+ CUSP.forEach((a,i)=>{const b=CUSP[(i+1)%12],w=((b-a)+360)%360;const [x1,y1]=xy(a,RO),[x2,y2]=xy(b,RO),[x3,y3]=xy(b,RI),[x4,y4]=xy(a,RI);
+  const mid=a+w/2,[tx,ty]=xy(mid,(RO+RI)/2+18),[nx,ny]=xy(mid,RI+22);
+  const occ=Object.entries(PD).filter(([k,p])=>p.h===i+1);
+  let gl='';occ.forEach(([k],j)=>{const [gx,gy]=xy(a+w*(j+1)/(occ.length+1),RO-30);gl+='<path d="'+GL[k]+'" transform="translate('+(gx-7.2)+' '+(gy-7.2)+') scale(.6)" style="fill:none;stroke:var(--accent2);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"/>'});
+  s+='<g class="sl" data-h="'+(i+1)+'" tabindex="0" role="button" aria-label="House '+(i+1)+'"><path d="M'+x1+' '+y1+'A'+RO+' '+RO+' 0 0 0 '+x2+' '+y2+'L'+x3+' '+y3+'A'+RI+' '+RI+' 0 0 1 '+x4+' '+y4+'Z" style="fill:transparent;stroke:var(--line2)"/>'+
+   '<text x="'+nx+'" y="'+ny+'" text-anchor="middle" dominant-baseline="central" style="font:600 16px var(--serif);fill:var(--ink)">'+(i+1)+'</text>'+gl+'</g>'});
+ s+='<circle cx="200" cy="200" r="'+RI+'" style="fill:var(--bg2);stroke:var(--line2)"/><text x="200" y="192" text-anchor="middle" style="font:600 10px var(--sans);letter-spacing:.18em;fill:var(--muted)">TAP A</text><text x="200" y="212" text-anchor="middle" style="font:600 10px var(--sans);letter-spacing:.18em;fill:var(--muted)">HOUSE</text></svg>';
+ host.innerHTML=s+'<div id="hpanel"></div>';
+ const hp=document.getElementById('hpanel');
+ selectHouse=(h,fromRoute)=>{if(!(h>=1&&h<=12))return;$$('#hdial .sl').forEach(x=>x.classList.toggle('on',+x.dataset.h===h));const c=document.getElementById('house-'+h);if(!c)return;
+  hp.innerHTML='';const cl=c.cloneNode(true);cl.removeAttribute('id');cl.classList.add('swap');hp.appendChild(cl);
+  if(fromRoute)setTimeout(()=>host.scrollIntoView({behavior:'smooth',block:'start'}),60)};
+ $$('#hdial .sl').forEach(x=>{const go=()=>selectHouse(+x.dataset.h);x.addEventListener('click',go);x.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+ selectHouse(10);
+ const btn=document.getElementById('hlist');if(btn)btn.addEventListener('click',()=>{const on=grid.style.display==='none';grid.style.display=on?'':'none';btn.textContent=on?'Hide the list':'Show all twelve as a list'});
+}
+
+/* ---------- film player ---------- */
+let AC=null,pad=null;
+function audioOn(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();if(pad)return;
+ const g=AC.createGain();g.gain.value=0;g.gain.linearRampToValueAtTime(.05,AC.currentTime+2);const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=900;f.connect(g);g.connect(AC.destination);
+ const os=[110,164.81,220,277.18,329.63].map((fr,i)=>{const o=AC.createOscillator();o.type=i%2?'triangle':'sine';o.frequency.value=fr;o.detune.value=(i-2)*4;const og=AC.createGain();og.gain.value=i?0.5:0.8;o.connect(og);og.connect(f);o.start();return o});
+ pad={g,os}}catch(e){}}
+function audioOff(){if(!pad||!AC)return;const p=pad;pad=null;p.g.gain.cancelScheduledValues(AC.currentTime);p.g.gain.setValueAtTime(p.g.gain.value,AC.currentTime);p.g.gain.linearRampToValueAtTime(0,AC.currentTime+.6);setTimeout(()=>p.os.forEach(o=>o.stop()),800)}
+function bell(){if(!pad||!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=880;g.gain.value=.0001;g.gain.exponentialRampToValueAtTime(.05,AC.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+2.2);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+2.3)}
+let soundOn=false;
+const SVGI={play:'<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>',again:'<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg>',snd:'<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>',mute:'<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>'};
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const players=[];
+class Player{
+ constructor(el){this.el=el;this.k=el.dataset.film;this.f=FILMS[this.k];this.tab=(el.closest('.tab')||{id:''}).id.slice(2);this.t=this.f.poster||0;this.playing=false;this.ci=-1;this.seen=false;
+  el.innerHTML='<canvas aria-hidden="true"></canvas><div class="cap"><div class="t"></div><div class="s"></div></div>'+
+   '<button class="big" aria-label="Play the film"><span>'+SVGI.play+'</span><em>'+this.f.label+' · '+fmt(this.f.dur)+'</em></button>'+
+   '<div class="bar"><button class="pp" aria-label="Play">'+SVGI.play+'</button><div class="prog" role="slider" aria-label="Seek" tabindex="0"><i></i></div><span class="time">0:00 / '+fmt(this.f.dur)+'</span><button class="snd" aria-label="Sound">'+SVGI.mute+'</button></div>';
+  el.setAttribute('role','region');el.setAttribute('aria-label',this.f.label+' film');
+  this.cv=el.querySelector('canvas');this.c=this.cv.getContext('2d');this.cap=el.querySelector('.cap');this.ct=el.querySelector('.cap .t');this.cs=el.querySelector('.cap .s');
+  this.pi=el.querySelector('.prog i');this.time=el.querySelector('.time');this.ppb=el.querySelector('.pp');this.sndb=el.querySelector('.snd');
+  el.querySelector('.big').addEventListener('click',()=>this.play());
+  this.ppb.addEventListener('click',()=>this.playing?this.pause():this.play());
+  this.cv.addEventListener('click',()=>this.playing?this.pause():this.play());
+  this.sndb.addEventListener('click',()=>{soundOn=!soundOn;players.forEach(p=>p.syncSnd());if(soundOn&&players.some(p=>p.playing))audioOn();else audioOff()});
+  const prog=el.querySelector('.prog');
+  const seek=e=>{const r=prog.getBoundingClientRect();this.t=Math.max(0,Math.min(this.f.dur-.01,(e.clientX-r.left)/r.width*this.f.dur));this.el.classList.add('started');this.render()};
+  let drag=false;prog.addEventListener('pointerdown',e=>{drag=true;prog.setPointerCapture(e.pointerId);seek(e)});prog.addEventListener('pointermove',e=>{if(drag)seek(e)});prog.addEventListener('pointerup',()=>drag=false);
+  prog.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){this.t=Math.min(this.f.dur-.01,this.t+3);this.render()}if(e.key==='ArrowLeft'){this.t=Math.max(0,this.t-3);this.render()}});
+  this.loop=this.loop.bind(this);this.size();
+  if(window.ResizeObserver)new ResizeObserver(()=>{this.size();this.render()}).observe(el);
+  new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting&&this.playing)this.pause()})},{threshold:.15}).observe(el);
+  this.render();
+ }
+ syncSnd(){this.sndb.innerHTML=soundOn?SVGI.snd:SVGI.mute;this.sndb.classList.toggle('on',soundOn)}
+ size(){const w=this.el.clientWidth||960,d=Math.min(2,window.devicePixelRatio||1);this.cv.width=Math.round(w*d);this.cv.height=Math.round(w*9/16*d);this.sc=this.cv.width/FW}
+ render(){const c=this.c;c.setTransform(this.sc,0,0,this.sc,0,0);c.clearRect(0,0,FW,FH);try{this.f.draw(c,this.t)}catch(e){}
+  const caps=this.f.caps||[];let ci=-1;for(let i=0;i<caps.length;i++)if(this.t>=caps[i][0]&&this.t<caps[i][1]){ci=i;break}
+  if(ci!==this.ci){this.ci=ci;this.cap.classList.remove('on');if(ci>=0){this.ct.textContent=caps[ci][2];this.cs.textContent=caps[ci][3]||'';void this.cap.offsetWidth;this.cap.classList.add('on');if(this.playing)bell()}}
+  this.pi.style.width=(this.t/this.f.dur*100)+'%';this.time.textContent=fmt(this.t)+' / '+fmt(this.f.dur)}
+ play(){players.forEach(p=>{if(p!==this)p.pause()});if(this.t>=this.f.dur-.05||!this.el.classList.contains('started'))this.t=0;this.playing=true;this.el.classList.add('playing','started');this.ppb.innerHTML=SVGI.pause;this.ppb.setAttribute('aria-label','Pause');this.last=performance.now();if(soundOn)audioOn();requestAnimationFrame(this.loop)}
+ pause(){if(!this.playing)return;this.playing=false;this.el.classList.remove('playing');this.ppb.innerHTML=SVGI.play;this.ppb.setAttribute('aria-label','Play');if(!players.some(p=>p.playing))audioOff()}
+ loop(now){if(!this.playing)return;const dt=Math.min(.1,(now-this.last)/1000);this.last=now;this.t+=dt;
+  if(this.t>=this.f.dur){this.t=this.f.dur-.01;this.render();this.pause();this.el.classList.remove('started');const em=this.el.querySelector('.big em');em.textContent='Watch again';this.el.querySelector('.big span').innerHTML=SVGI.again;return}
+  this.render();requestAnimationFrame(this.loop)}
+}
+
+/* ---------- hero sky ---------- */
+function heroSky(){
+ const cv=document.getElementById('sky');if(!cv)return;const c=cv.getContext('2d');let W,H,D;
+ const r=rng(7);const S=Array.from({length:260},()=>({x:r(),y:r(),s:r()*1.3+.3,p:r()*6.28,v:r()*.6+.2}));
+ const size=()=>{D=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D};size();addEventListener('resize',size);
+ let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!RM)requestAnimationFrame(draw)}).observe(cv);
+ function draw(ms){const t=(ms||0)/1000;c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,W,H);
+  const st=getComputedStyle(document.documentElement);const ink=st.getPropertyValue('--star').trim()||'#fff6f0';
+  const g=c.createRadialGradient(W*.78,H*.32,0,W*.78,H*.32,Math.max(W,H)*.55);g.addColorStop(0,st.getPropertyValue('--accent-soft').trim()||'rgba(235,181,156,.18)');g.addColorStop(1,'transparent');c.fillStyle=g;c.fillRect(0,0,W,H);
+  S.forEach(s=>{const a=.35+.45*Math.sin(t*s.v*1.6+s.p);c.globalAlpha=Math.max(0,a);c.fillStyle=ink;c.beginPath();c.arc(s.x*W,((s.y*H+t*s.v*3)%H),s.s,0,6.283);c.fill()});
+  const ph=(t%9)/9;if(ph<.12){const k=ph/.12,x=W*(.15+.6*k),y=H*(.12+.25*k);const gr=c.createLinearGradient(x-120,y-50,x,y);gr.addColorStop(0,'transparent');gr.addColorStop(1,ink);c.globalAlpha=Math.sin(k*Math.PI)*.8;c.strokeStyle=gr;c.lineWidth=1.4;c.beginPath();c.moveTo(x-120,y-50);c.lineTo(x,y);c.stroke()}
+  c.globalAlpha=1;if(vis&&!RM)requestAnimationFrame(draw)}
+ draw(0);
+}
+
+/* ---------- reveal on scroll ---------- */
+let rio=null;
+function revealScan(){if(RM||!window.IntersectionObserver)return;if(!rio)rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+ $$('.tab.on .card:not(.reveal),.tab.on .key:not(.reveal),.tab.on .asp:not(.reveal),.tab.on .tw:not(.reveal)').forEach(e=>{e.classList.add('reveal');rio.observe(e)})}
+
+/* ---------- boot ---------- */
+whys();
+glyphify(document.body);
+gauges();
+buildWheel();
+buildDial();
+$$('.film[data-film]').forEach(el=>{if(FILMS[el.dataset.film])players.push(new Player(el))});
+players.forEach(p=>p.syncSnd());
+heroSky();
+addEventListener('hashchange',route);
 route();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>players.forEach(p=>p.render()));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)players.forEach(p=>p.pause())});
 })();
 </script>
 </body>
