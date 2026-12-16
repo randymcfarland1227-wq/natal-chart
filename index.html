@@ -114,7 +114,7 @@ td.n{white-space:nowrap}
 .asp{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);margin:0 0 12px;overflow:hidden}
 .asp summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:16px 18px}
 .asp summary::-webkit-details-marker{display:none}
-.asp .rk{font:600 24px/1 var(--serif);color:var(--gold);text-align:center}
+.asp .rk{font:600 20px/1 var(--sans);color:var(--gold);text-align:center}
 .asp .tt{font:600 19px/1.25 var(--serif)}
 .asp .tt .g{font-size:16px;margin:0 3px;color:var(--gold)}
 .asp .meta{font-size:12.5px;color:var(--muted);margin-top:2px}
@@ -145,7 +145,7 @@ td.n{white-space:nowrap}
 /* house cards */
 .house{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
 .house .hh{display:flex;align-items:baseline;gap:12px;margin-bottom:4px}
-.house .num{font:600 34px/1 var(--serif);color:var(--gold);min-width:40px}
+.house .num{font:600 28px/1 var(--sans);color:var(--gold);min-width:40px}
 .house .hn{font:600 19px/1.2 var(--serif)}
 .house .hs{font-size:12.5px;color:var(--muted)}
 .house dl{display:grid;grid-template-columns:96px 1fr;gap:4px 12px;margin:12px 0;font-size:13px}
@@ -232,7 +232,7 @@ ol.num{padding-left:20px}ol.num li{margin:8px 0}
   <tr><td>Thinking</td><td>Practical, traditional</td><td class="you">Strategic but unorthodox. Mercury is out of bounds, past the Sun's furthest declination, which marks a self-taught mind that works outside consensus.</td></tr>
  </table></div>
 
- <h3>Five things that set this chart apart</h3>
+ <h3>Three things that set this chart apart</h3>
  <div class="grid3">
   <div class="card"><h4>Exact star</h4><p>The Sun sits on Kaus Borealis, the Archer's bow, to the arc-minute.</p><a class="small" href="#rare">Rare signatures</a></div>
   <div class="card"><h4>Eclipse frame</h4><p>You were born two days after a solar eclipse in Capricorn, and the last lunar eclipse fell on your Midheaven.</p><a class="small" href="#rare">Rare signatures</a></div>
@@ -668,7 +668,7 @@ ol.num{padding-left:20px}ol.num li{margin:8px 0}
  <div class="split">
   <div class="card" style="overflow-x:auto"><table class="mx" id="matrix"></table>
    <div class="legend" style="margin-top:12px"><span><i style="background:var(--gold)"></i>conjunction</span><span><i style="background:var(--rose)"></i>square, opposition</span><span><i style="background:var(--teal)"></i>trine, sextile</span><span><i style="background:var(--violet)"></i>quincunx, minor</span></div></div>
-  <div class="card" id="mxout"><h4>Select an aspect</h4><p class="muted small">The grid reads like a mileage chart: find one planet on the row and the other on the column.</p></div>
+  <div class="card" id="mxout"><h4>Select an aspect</h4><p class="muted small">Each planet sits on the diagonal. Read along its row to the left, and up its column, to find its aspects.</p></div>
  </div>
 
  <h3>Patterns</h3>
@@ -1176,7 +1176,7 @@ function route(){
  if(tab==="life")showSub("life",sub||"strengths");
  if(tab==="aspects"&&sub){const d=document.getElementById('asp-'+sub);if(d){d.open=true;setTimeout(()=>d.scrollIntoView({behavior:"smooth",block:"center"}),60);return}}
  const on=$('nav.tabs a.on'); if(on&&on.scrollIntoView)on.scrollIntoView({inline:"center",block:"nearest"});
- window.scrollTo({top:0});
+ const hdr=document.querySelector('header.top');const h=hdr?hdr.offsetHeight:0;if(window.scrollY>h)window.scrollTo({top:h});
 }
 $$('.subnav').forEach(n=>n.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;location.hash=n.dataset.group+'/'+b.dataset.sub}));
 window.addEventListener('hashchange',route);
@@ -1278,9 +1278,9 @@ const A=[
 const mx=document.getElementById('matrix'),out=document.getElementById('mxout');
 const idx={};A.forEach(x=>{idx[Math.min(x[0],x[1])+'-'+Math.max(x[0],x[1])]=x});
 let html='';
-for(let r=0;r<G.length;r++){html+='<tr><th>'+(G[r].length>1?'<span style="font:600 11px Inter,sans-serif">'+G[r]+'</span>':G[r]+'︎')+'</th>';
+for(let r=0;r<G.length;r++){html+='<tr>';
  for(let c=0;c<r;c++){const x=idx[c+'-'+r];html+=x?'<td class="c on '+x[5]+'" data-k="'+c+'-'+r+'" title="'+N[x[0]]+' '+x[3]+' '+N[x[1]]+'">'+(x[2].length>1?'<span style="font:600 10px Inter,sans-serif">'+x[2]+'</span>':x[2])+'</td>':'<td class="c"></td>'}
- html+='</tr>'}
+ html+='<th title="'+N[r]+'">'+(G[r].length>1?'<span style="font:600 11px Inter,sans-serif">'+G[r]+'</span>':G[r]+'︎')+'</th></tr>'}
 mx.innerHTML=html;
 mx.addEventListener('click',e=>{const td=e.target.closest('td.on');if(!td)return;$$('#matrix td.sel').forEach(t=>t.classList.remove('sel'));td.classList.add('sel');const x=idx[td.dataset.k];
  out.innerHTML='<h4>'+x[3]+'</h4><h3 style="margin-top:0">'+N[x[0]]+' '+x[3]+' '+N[x[1]]+'</h3><p class="small muted">'+x[4]+'</p><p>'+x[6]+'</p>'+(x[7]?'<a href="#aspects/'+x[7]+'">Read the full analysis</a>':'')});
@@ -1300,19 +1300,19 @@ if(svg){
  el("circle",{cx:C,cy:C,r:R3,fill:"none",stroke:"#242a38"});el("circle",{cx:C,cy:C,r:R4,fill:"#0b0d13",stroke:"#2f3647"});
  for(let i=0;i<12;i++){const l=i*30,[x1,y1]=xy(l,R2),[x2,y2]=xy(l,R1);el("line",{x1,y1,x2,y2,stroke:"#2f3647"});
   for(let d=5;d<30;d+=5){const [a,b]=xy(l+d,R2),[c,e]=xy(l+d,R2+(d%10?4:7));el("line",{x1:a,y1:b,x2:c,y2:e,stroke:"#3a4258"})}
-  const [tx,ty]=xy(l+15,(R1+R2)/2);txt(tx,ty,signs[i]+"︎",{fill:elemCol[i%4],"font-size":20,"font-family":GF})}
+  const [tx,ty]=xy(l+15,(R1+R2)/2);txt(tx,ty,signs[i]+"︎",{fill:elemCol[i%4],"font-size":22,"font-family":GF})}
  cusps.forEach((c,i)=>{const an=i%3===0,[x1,y1]=xy(c,R4),[x2,y2]=xy(c,an?R1+6:R2);el("line",{x1,y1,x2,y2,stroke:an?"#cfa95f":"#353d52","stroke-width":an?1.5:1});
   const nx=cusps[(i+1)%12],mid=c+(((nx-c)+360)%360)/2,[hx,hy]=xy(mid,R4+13);txt(hx,hy,String(i+1),{fill:"#5f6070","font-size":10.5,"font-family":"Inter,sans-serif"})});
  [["AC",ASC],["MC",MC],["DC",ASC+180],["IC",MC+180]].forEach(([n,l])=>{const [x,y]=xy(l,R1+15);if(x>8&&x<592&&y>8&&y<592)txt(x,y,n,{fill:"#cfa95f","font-size":11,"font-weight":600,"font-family":"Inter,sans-serif"})});
  const sorted=P.map(p=>({g:p[0],k:p[1],l:p[2],d:p[2]})).sort((a,b)=>a.l-b.l);
- for(let it=0;it<80;it++)for(let i=0;i<sorted.length;i++){const a=sorted[i],b=sorted[(i+1)%sorted.length];const gap=((b.d-a.d)+360)%360;if(gap<9){const p=(9-gap)/2;a.d-=p;b.d+=p}}
+ for(let it=0;it<80;it++)for(let i=0;i<sorted.length;i++){const a=sorted[i],b=sorted[(i+1)%sorted.length];const gap=((b.d-a.d)+360)%360;if(gap<10){const p=(10-gap)/2;a.d-=p;b.d+=p}}
  const AS=[[60,"#78bfb2"],[90,"#d98f8f"],[120,"#78bfb2"],[150,"#cfa95f"],[180,"#d98f8f"]],ORB={60:5,90:7,120:7,150:3,180:8};
  const lines=el("g",{}),main=P.slice(0,10),L=[];
  for(let i=0;i<main.length;i++)for(let j=i+1;j<main.length;j++){let d=Math.abs(main[i][2]-main[j][2]);d=Math.min(d,360-d);
   for(const [a,col] of AS)if(Math.abs(d-a)<=ORB[a]){const [x1,y1]=xy(main[i][2],R4),[x2,y2]=xy(main[j][2],R4);L.push({a:main[i][1],b:main[j][1],e:el("line",{x1,y1,x2,y2,stroke:col,"stroke-width":1.1,opacity:.7},lines)})}}
  sorted.forEach(p=>{const g=el("g",{class:"pl"});
   const [mx,my]=xy(p.l,R2),[mx2,my2]=xy(p.l,R2-7);el("line",{x1:mx,y1:my,x2:mx2,y2:my2,stroke:"#cfa95f"},g);
-  const [gx,gy]=xy(p.d,R3+18);el("circle",{cx:gx,cy:gy,r:13,fill:"transparent"},g);txt(gx,gy,p.g+"︎",{fill:"#ebe6db","font-size":18,"font-family":GF},g);
+  const [gx,gy]=xy(p.d,R3+18);el("circle",{cx:gx,cy:gy,r:13,fill:"transparent"},g);txt(gx,gy,p.g+"︎",{fill:"#ebe6db","font-size":22,"font-family":GF},g);
   const [dx,dy]=xy(p.d,R3-8);txt(dx,dy,Math.floor(p.l%30)+"°",{fill:"#878595","font-size":9.5,"font-family":"Inter,sans-serif"},g);
   const t=document.createElementNS(NS,"title");t.textContent=p.k[0].toUpperCase()+p.k.slice(1)+" "+Math.floor(p.l%30)+"°"+String(Math.floor((p.l%1)*60)).padStart(2,"0")+"′ "+SN[Math.floor(p.l/30)];g.appendChild(t);
   const planet=["sun","moon","mercury","venus","mars","jupiter","saturn","uranus","neptune","pluto"].includes(p.k);
